@@ -5,6 +5,10 @@
 // A project picks its logo by name, or by a "logo" key in content.json.
 (function (root) {
   var L = {
+    // a dumbbell: two pairs of plates, and the bar that takes the load
+    muscledeck:
+      '<path d="M9 16v16M15 11v26M33 11v26M39 16v16"/><path d="M4 24h5M39 24h5"/>' +
+      '<path class="a" d="M15 24h18"/>',
     // a tower with floors, and a bolt through it
     powertower:
       '<path d="M15 42V15l9-9 9 9v27z"/><path d="M15 24h5M28 24h5M15 33h5M28 33h5"/>' +

@@ -66,6 +66,19 @@
   },
   "projects": [
     {
+      "name": "MuscleDeck",
+      "desc": "A 3D muscle atlas: click a muscle to see the exercises that work it, or an exercise to see every muscle it trains and how much.",
+      "topics": [
+        "anatomy",
+        "3d",
+        "fitness"
+      ],
+      "url": "https://github.com/offport/MuscleDeck",
+      "live": "https://offport.github.io/MuscleDeck/",
+      "lang": "JavaScript",
+      "langColor": "#f1e05a"
+    },
+    {
       "name": "Rebind",
       "desc": "Remap keyboard shortcuts on Windows by clicking a picture of the keyboard.",
       "topics": [
