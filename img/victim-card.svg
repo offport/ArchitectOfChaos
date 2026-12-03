@@ -25,7 +25,7 @@
 <path d="M126 184H314" stroke="var(--line,#3b3936)" stroke-width="1" stroke-dasharray="1 4"/>
 <path d="M126 196H314" stroke="var(--dim,#8f8c87)" stroke-width="1"/>
 <text x="126" y="226" font-size="9.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="var(--ink,#eceae6)">TOTAL DUE</text>
-<text x="314" y="230" font-size="28" font-weight="700" letter-spacing="0" text-anchor="end" fill="var(--red,#dc1422)" filter="url(#vc-gr)">0.00</text>
-<path d="M0 -11c6 9 9 13 9 18a9 9 0 0 1-18 0c0-5 3-9 9-18z" transform="translate(132 250) scale(.75)" fill="var(--red,#dc1422)" filter="url(#vc-gr)"/>
+<text x="314" y="230" font-size="28" font-weight="700" letter-spacing="0" text-anchor="end" fill="var(--red,#f01818)" filter="url(#vc-gr)">0.00</text>
+<path d="M0 -11c6 9 9 13 9 18a9 9 0 0 1-18 0c0-5 3-9 9-18z" transform="translate(132 250) scale(.75)" fill="var(--red,#f01818)" filter="url(#vc-gr)"/>
 <text x="146" y="256" font-size="9" font-weight="400" letter-spacing="1.4" text-anchor="start" fill="var(--dim,#8f8c87)">PAID WITH TEARS</text>
 </svg>

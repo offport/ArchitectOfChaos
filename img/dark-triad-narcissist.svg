@@ -5,7 +5,7 @@
 </defs>
 <rect x="50" y="30" width="8" height="8" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/>
 <text x="66" y="38" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">APPLAUSE</text>
-<path d="M150 34H172" stroke="var(--red,#dc1422)" stroke-width="2.2" filter="url(#vc-gr)"/><text x="180" y="38" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">SELF-IMAGE</text>
+<path d="M150 34H172" stroke="var(--red,#f01818)" stroke-width="2.2" filter="url(#vc-gr)"/><text x="180" y="38" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">SELF-IMAGE</text>
 <path d="M50 240H392" stroke="var(--dim,#8f8c87)" stroke-width="1"/>
 <rect x="62" y="170" width="15" height="70" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/>
 <rect x="89" y="148" width="15" height="92" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/>
@@ -21,7 +21,7 @@
 <rect x="359" y="234" width="15" height="6" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1"/>
 <path d="M244 62V240" stroke="var(--dim,#8f8c87)" stroke-width="1" stroke-dasharray="3 4"/>
 <text x="250" y="70" font-size="8.5" font-weight="500" letter-spacing="1.6" text-anchor="start" fill="var(--ink,#eceae6)">YOU STOP CLAPPING</text>
-<path d="M69.5 144.0 L96.5 122.0 L123.5 132.0 L150.5 110.0 L177.5 118.0 L204.5 102.0 L231.5 112.0 L258.5 152.0 L285.5 196.0 L312.5 218.0 L339.5 228.0 L366.5 232.0" fill="none" stroke="var(--red,#dc1422)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" filter="url(#vc-gr)"/>
-<rect x="362.5" y="228" width="8" height="8" fill="var(--red,#dc1422)" filter="url(#vc-gr)"/>
-<text x="300" y="168" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="start" fill="var(--red,#dc1422)">WITHDRAWAL</text>
+<path d="M69.5 144.0 L96.5 122.0 L123.5 132.0 L150.5 110.0 L177.5 118.0 L204.5 102.0 L231.5 112.0 L258.5 152.0 L285.5 196.0 L312.5 218.0 L339.5 228.0 L366.5 232.0" fill="none" stroke="var(--red,#f01818)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" filter="url(#vc-gr)"/>
+<rect x="362.5" y="228" width="8" height="8" fill="var(--red,#f01818)" filter="url(#vc-gr)"/>
+<text x="300" y="168" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="start" fill="var(--red,#f01818)">WITHDRAWAL</text>
 </svg>

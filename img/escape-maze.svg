@@ -3,7 +3,7 @@
 <filter id="vc-gw" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="vc-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<path d="M188.6 44.0A108 108 0 0 1 213.6 52.1M247.0 76.3A108 108 0 0 1 262.5 97.6M275.2 136.8A108 108 0 0 1 275.2 163.2M262.5 202.4A108 108 0 0 1 247.0 223.7M213.6 247.9A108 108 0 0 1 188.6 256.0M147.4 256.0A108 108 0 0 1 122.4 247.9M89.0 223.7A108 108 0 0 1 73.5 202.4M60.8 163.2A108 108 0 0 1 60.8 136.8M73.5 97.6A108 108 0 0 1 89.0 76.3M122.4 52.1A108 108 0 0 1 147.4 44.0" fill="none" stroke="var(--red,#dc1422)" stroke-width="2.2" stroke-linecap="round" filter="url(#vc-gr)"/>
+<path d="M188.6 44.0A108 108 0 0 1 213.6 52.1M247.0 76.3A108 108 0 0 1 262.5 97.6M275.2 136.8A108 108 0 0 1 275.2 163.2M262.5 202.4A108 108 0 0 1 247.0 223.7M213.6 247.9A108 108 0 0 1 188.6 256.0M147.4 256.0A108 108 0 0 1 122.4 247.9M89.0 223.7A108 108 0 0 1 73.5 202.4M60.8 163.2A108 108 0 0 1 60.8 136.8M73.5 97.6A108 108 0 0 1 89.0 76.3M122.4 52.1A108 108 0 0 1 147.4 44.0" fill="none" stroke="var(--red,#f01818)" stroke-width="2.2" stroke-linecap="round" filter="url(#vc-gr)"/>
 <rect x="158.0" y="32.0" width="20" height="20" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/><text x="168.0" y="45.3" font-size="9" font-weight="700" text-anchor="middle" fill="var(--bg,#0a0a0b)">01</text>
 <rect x="221.5" y="52.6" width="20" height="20" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/><text x="231.5" y="65.9" font-size="9" font-weight="700" text-anchor="middle" fill="var(--bg,#0a0a0b)">02</text>
 <rect x="260.7" y="106.6" width="20" height="20" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/><text x="270.7" y="119.9" font-size="9" font-weight="700" text-anchor="middle" fill="var(--bg,#0a0a0b)">03</text>
@@ -14,7 +14,7 @@
 <rect x="55.3" y="173.4" width="20" height="20" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/><text x="65.3" y="186.7" font-size="9" font-weight="700" text-anchor="middle" fill="var(--bg,#0a0a0b)">08</text>
 <rect x="55.3" y="106.6" width="20" height="20" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/><text x="65.3" y="119.9" font-size="9" font-weight="700" text-anchor="middle" fill="var(--bg,#0a0a0b)">09</text>
 <rect x="94.5" y="52.6" width="20" height="20" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/><text x="104.5" y="65.9" font-size="9" font-weight="700" text-anchor="middle" fill="var(--bg,#0a0a0b)">10</text>
-<text x="168" y="158" font-size="50" font-weight="700" letter-spacing="0" text-anchor="middle" fill="var(--red,#dc1422)" filter="url(#vc-gr)">X</text>
+<text x="168" y="158" font-size="50" font-weight="700" letter-spacing="0" text-anchor="middle" fill="var(--red,#f01818)" filter="url(#vc-gr)">X</text>
 <text x="168" y="180" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="middle" fill="var(--dim,#8f8c87)">STILL THERE</text>
 <path d="M206 126H318" stroke="var(--ink,#eceae6)" stroke-width="2" filter="url(#vc-gw)"/>
 <path d="M-7 -7L0 0L-7 7" transform="translate(322 126) rotate(0)" fill="none" stroke="var(--ink,#eceae6)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>

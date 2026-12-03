@@ -12,12 +12,12 @@
   --ink:#eceae6;
   --dim:#8f8c87;
   --line:#3b3936;
-  --red:#dc1422;
-  --red-soft:rgba(220,20,34,.16);
+  --red:#f01818;
+  --red-soft:rgba(240,24,24,.16);
   --hot:#ffe9e4;                       /* the white-hot core of the attractor */
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --glow-w:0 0 14px rgba(255,255,255,.55),0 0 34px rgba(255,255,255,.18);
-  --glow-r:0 0 12px rgba(220,20,34,.6);
+  --glow-r:0 0 12px rgba(240,24,24,.6);
   --tint:rgba(255,255,255,.06);
   --soft:rgba(255,255,255,.45);
   --gut:max(16px,env(safe-area-inset-left,0px));
@@ -26,9 +26,9 @@
 :root[data-mode="light"]{
   color-scheme:light;
   --bg:#f2f0eb; --panel:#e8e5de; --ink:#151517; --dim:#66635e; --line:#cbc7bf;
-  --red:#a80f1c; --red-soft:rgba(168,15,28,.1); --hot:transparent;
+  --red:#d01212; --red-soft:rgba(208,18,18,.1); --hot:transparent;
   --glow-w:0 3px 12px rgba(0,0,0,.22);
-  --glow-r:0 0 10px rgba(168,15,28,.28);
+  --glow-r:0 0 10px rgba(208,18,18,.28);
   --tint:rgba(0,0,0,.04); --soft:rgba(0,0,0,.25);
 }
 :root[data-mode="light"] body::before{filter:invert(1);opacity:.1}
@@ -212,7 +212,7 @@ a.hm-line:hover .k,a.hm-line:focus-visible .k{color:var(--red)}
 .tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
 .tl li{position:relative;padding-left:40px;display:flex;flex-direction:column;gap:3px}
 .tl li::before{content:"";position:absolute;left:0;top:5px;width:15px;height:15px;background:var(--ink);box-shadow:none;transition:background-color .2s ease,box-shadow .2s ease}
-.tl li.now::before{background:var(--red);box-shadow:0 0 14px var(--red),0 0 34px rgba(220,20,34,.45);animation:tlpulse 2.4s ease-in-out infinite}
+.tl li.now::before{background:var(--red);box-shadow:0 0 14px var(--red),0 0 34px rgba(240,24,24,.45);animation:tlpulse 2.4s ease-in-out infinite}
 .tl li.old::before{background:var(--bg);border:1px solid var(--dim);box-shadow:none}
 .tl time{color:var(--ink)}
 .tl li.now time{color:var(--red)}
@@ -223,7 +223,7 @@ a.hm-line:hover .k,a.hm-line:focus-visible .k{color:var(--red)}
 .tl cite::before{content:"— ";color:var(--red)}
 .tl p strong{color:var(--red)}
 .tl p a,.reader-body a{text-decoration-color:var(--red);text-underline-offset:3px}
-@keyframes tlpulse{50%{box-shadow:0 0 6px var(--red),0 0 14px rgba(220,20,34,.3)}}
+@keyframes tlpulse{50%{box-shadow:0 0 6px var(--red),0 0 14px rgba(240,24,24,.3)}}
 
 /* ── writing ───────────────────────────────────────────────────────────── */
 .feature{border:1px solid var(--ink);padding:18px;box-shadow:inset 0 0 28px var(--tint);display:flex;flex-direction:column;gap:12px;cursor:pointer}
