@@ -3,12 +3,12 @@
 <filter id="vc-gw" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="vc-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect x="186" y="110" width="204" height="44" fill="var(--red-soft,rgba(255,75,58,.16))" stroke="var(--red,#ff4b3a)" stroke-width="1.5" filter="url(#vc-gr)"/>
+<rect x="186" y="110" width="204" height="44" fill="var(--red-soft,rgba(220,20,34,.16))" stroke="var(--red,#dc1422)" stroke-width="1.5" filter="url(#vc-gr)"/>
 <rect x="50" y="110" width="136" height="44" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/>
 <path d="M186 96V170" stroke="var(--ink,#eceae6)" stroke-width="1.5"/><text x="186" y="86" font-size="11" font-weight="500" letter-spacing="1.6" text-anchor="middle" fill="var(--ink,#eceae6)">“I’M DONE”</text>
 <path d="M50 162v9M84 162v5M118 162v5M152 162v5M186 162v5M220 162v9M254 162v5M288 162v5M322 162v5M356 162v5M390 162v9" stroke="var(--dim,#8f8c87)" stroke-width="1"/>
 <text x="50" y="196" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="start" fill="var(--ink,#eceae6)">40% USED</text>
-<text x="390" y="196" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="end" fill="var(--red,#ff4b3a)">60% STILL IN THE TANK</text>
+<text x="390" y="196" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="end" fill="var(--red,#dc1422)">60% STILL IN THE TANK</text>
 <text x="50" y="212" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">WHERE THE MIND STOPS</text>
 <text x="390" y="212" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="end" fill="var(--dim,#8f8c87)">WHERE THE BODY STOPS</text>
 </svg>

@@ -23,7 +23,7 @@
   }
 
   var CSS_VARS = { ink: "var(--ink)", red: "var(--red)", dim: "var(--dim)", line: "var(--line)", bg: "var(--bg)", hot: "var(--hot)" };
-  var FIXED = { ink: "#eceae6", red: "#ff4b3a", dim: "#8f8c87", line: "#3b3936", bg: "#0a0a0b", hot: "#ffe9e4" };
+  var FIXED = { ink: "#eceae6", red: "#dc1422", dim: "#8f8c87", line: "#3b3936", bg: "#0a0a0b", hot: "#ffe9e4" };
   var uid = 0;
 
   /* opts: frame (brackets, the ticked dial, grid), text (wordmark + numeral), w (stroke weight

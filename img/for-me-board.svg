@@ -4,13 +4,13 @@
 <filter id="vc-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <text x="36" y="168" font-size="46" font-weight="500" letter-spacing="0" text-anchor="start" fill="var(--ink,#eceae6)">1 + 1 =</text>
-<path d="M222 142C236 120 238 104 248 96" fill="none" stroke="var(--red,#ff4b3a)" stroke-width="2" filter="url(#vc-gr)"/>
-<path d="M-7 -7L0 0L-7 7" transform="translate(250 94) rotate(-42)" fill="none" stroke="var(--red,#ff4b3a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="256" y="50" width="76" height="76" fill="var(--red,#ff4b3a)" filter="url(#vc-gr)"/><text x="294" y="105" font-size="46" font-weight="700" letter-spacing="0" text-anchor="middle" fill="var(--bg,#0a0a0b)">3</text>
-<text x="346" y="84" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="start" fill="var(--red,#ff4b3a)">FOR ME</text>
-<path d="M0 9C-15 -2 -11 -15 0 -6C11 -15 15 -2 0 9Z" transform="translate(354 104) scale(.75)" fill="none" stroke="var(--red,#ff4b3a)" stroke-width="2.2"/>
+<path d="M222 142C236 120 238 104 248 96" fill="none" stroke="var(--red,#dc1422)" stroke-width="2" filter="url(#vc-gr)"/>
+<path d="M-7 -7L0 0L-7 7" transform="translate(250 94) rotate(-42)" fill="none" stroke="var(--red,#dc1422)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="256" y="50" width="76" height="76" fill="var(--red,#dc1422)" filter="url(#vc-gr)"/><text x="294" y="105" font-size="46" font-weight="700" letter-spacing="0" text-anchor="middle" fill="var(--bg,#0a0a0b)">3</text>
+<text x="346" y="84" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="start" fill="var(--red,#dc1422)">FOR ME</text>
+<path d="M0 9C-15 -2 -11 -15 0 -6C11 -15 15 -2 0 9Z" transform="translate(354 104) scale(.75)" fill="none" stroke="var(--red,#dc1422)" stroke-width="2.2"/>
 <rect x="256" y="170" width="76" height="76" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1.2" stroke-dasharray="4 4"/><text x="294" y="225" font-size="46" font-weight="500" letter-spacing="0" text-anchor="middle" fill="var(--dim,#8f8c87)">2</text>
-<path d="M250 240 338 176" stroke="var(--red,#ff4b3a)" stroke-width="2" filter="url(#vc-gr)"/>
+<path d="M250 240 338 176" stroke="var(--red,#dc1422)" stroke-width="2" filter="url(#vc-gr)"/>
 <text x="346" y="204" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">CHECKED</text>
 <text x="346" y="218" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">DISCARDED</text>
 </svg>

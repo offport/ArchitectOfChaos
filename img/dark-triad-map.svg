@@ -4,7 +4,7 @@
 <filter id="vc-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <clipPath id="tv-a"><circle cx="220" cy="112" r="78"/></clipPath><clipPath id="tv-b"><circle cx="172" cy="190" r="78"/></clipPath>
-<g clip-path="url(#tv-a)"><g clip-path="url(#tv-b)"><circle cx="268" cy="190" r="78" fill="var(--red-soft,rgba(255,75,58,.16))" stroke="var(--red,#ff4b3a)" stroke-width="4" filter="url(#vc-gr)"/></g></g>
+<g clip-path="url(#tv-a)"><g clip-path="url(#tv-b)"><circle cx="268" cy="190" r="78" fill="var(--red-soft,rgba(220,20,34,.16))" stroke="var(--red,#dc1422)" stroke-width="4" filter="url(#vc-gr)"/></g></g>
 <circle cx="220" cy="112" r="78" fill="none" stroke="var(--ink,#eceae6)" stroke-width="1.5"/>
 <circle cx="172" cy="190" r="78" fill="none" stroke="var(--ink,#eceae6)" stroke-width="1.5"/>
 <circle cx="268" cy="190" r="78" fill="none" stroke="var(--ink,#eceae6)" stroke-width="1.5"/>
@@ -14,6 +14,6 @@
 <text x="138" y="236" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="middle" fill="var(--dim,#8f8c87)">APPLAUSE</text>
 <text x="302" y="222" font-size="9.5" font-weight="500" letter-spacing="1.6" text-anchor="middle" fill="var(--ink,#eceae6)">PSYCHOPATH</text>
 <text x="302" y="236" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="middle" fill="var(--dim,#8f8c87)">ADRENALINE</text>
-<text x="220" y="160" font-size="9.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" fill="var(--red,#ff4b3a)">USING</text>
-<text x="220" y="173" font-size="9.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" fill="var(--red,#ff4b3a)">PEOPLE</text>
+<text x="220" y="160" font-size="9.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" fill="var(--red,#dc1422)">USING</text>
+<text x="220" y="173" font-size="9.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" fill="var(--red,#dc1422)">PEOPLE</text>
 </svg>

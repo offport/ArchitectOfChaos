@@ -4,7 +4,7 @@
 <filter id="vc-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <text x="170" y="52" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">FILED</text>
-<text x="400" y="52" font-size="8.5" font-weight="500" letter-spacing="1.6" text-anchor="end" fill="var(--red,#ff4b3a)">USED</text>
+<text x="400" y="52" font-size="8.5" font-weight="500" letter-spacing="1.6" text-anchor="end" fill="var(--red,#dc1422)">USED</text>
 <path d="M170 60H400M170 60v6M216 60v6M262 60v6M308 60v6M354 60v6M400 60v6" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1"/>
 <text x="40" y="97" font-size="8.5" font-weight="400" letter-spacing="1.2" text-anchor="start" fill="var(--dim,#8f8c87)">YOUR BIRTHDAY</text>
 <rect x="170" y="86" width="196" height="14" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/>
@@ -14,7 +14,7 @@
 <rect x="232" y="162" width="134" height="14" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/>
 <text x="238" y="192" font-size="7.5" font-weight="400" letter-spacing="1.2" text-anchor="start" fill="var(--dim,#8f8c87)">IN CONFIDENCE, IN MARCH</text>
 <path d="M366 72V246" stroke="var(--dim,#8f8c87)" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="40" y="221" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="start" fill="var(--red,#ff4b3a)">THE ASK</text>
-<rect x="366" y="210" width="34" height="14" fill="var(--red,#ff4b3a)" filter="url(#vc-gr)"/>
+<text x="40" y="221" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="start" fill="var(--red,#dc1422)">THE ASK</text>
+<rect x="366" y="210" width="34" height="14" fill="var(--red,#dc1422)" filter="url(#vc-gr)"/>
 <text x="360" y="262" font-size="8.5" font-weight="500" letter-spacing="1.6" text-anchor="end" fill="var(--ink,#eceae6)">THE DAY IT’S USEFUL</text>
 </svg>

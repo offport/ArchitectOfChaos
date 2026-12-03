@@ -3,22 +3,22 @@
 <filter id="vc-gw" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="vc-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<path d="M62 150H170" fill="none" stroke="var(--red,#ff4b3a)" stroke-width="2" filter="url(#vc-gr)"/>
+<path d="M62 150H170" fill="none" stroke="var(--red,#dc1422)" stroke-width="2" filter="url(#vc-gr)"/>
 <path d="M188 150C246 150 236 62 290 62" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1.5" stroke-dasharray="4 6"/>
 <path d="M-7 -7L0 0L-7 7" transform="translate(294 62) rotate(0)" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M188 150C246 150 236 238 290 238" fill="none" stroke="var(--red,#ff4b3a)" stroke-width="2.4" filter="url(#vc-gr)"/>
-<path d="M-7 -7L0 0L-7 7" transform="translate(294 238) rotate(0)" fill="none" stroke="var(--red,#ff4b3a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="28" y="133" width="34" height="34" fill="var(--red,#ff4b3a)" filter="url(#vc-gr)"/><text x="45" y="190" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="middle" fill="var(--red,#ff4b3a)">THE BILL</text>
+<path d="M188 150C246 150 236 238 290 238" fill="none" stroke="var(--red,#dc1422)" stroke-width="2.4" filter="url(#vc-gr)"/>
+<path d="M-7 -7L0 0L-7 7" transform="translate(294 238) rotate(0)" fill="none" stroke="var(--red,#dc1422)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="133" width="34" height="34" fill="var(--red,#dc1422)" filter="url(#vc-gr)"/><text x="45" y="190" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="middle" fill="var(--red,#dc1422)">THE BILL</text>
 <text x="45" y="204" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="middle" fill="var(--dim,#8f8c87)">ARRIVES</text>
 <rect x="170" y="141" width="18" height="18" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/>
 <text x="179" y="128" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="middle" fill="var(--ink,#eceae6)">TAP</text>
-<path d="M0 -11c6 9 9 13 9 18a9 9 0 0 1-18 0c0-5 3-9 9-18z" transform="translate(179 182) scale(.8)" fill="var(--red,#ff4b3a)" filter="url(#vc-gr)"/>
+<path d="M0 -11c6 9 9 13 9 18a9 9 0 0 1-18 0c0-5 3-9 9-18z" transform="translate(179 182) scale(.8)" fill="var(--red,#dc1422)" filter="url(#vc-gr)"/>
 <rect x="302" y="40" width="112" height="44" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1.2" stroke-dasharray="4 4"/>
 <text x="358" y="60" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="middle" fill="var(--dim,#8f8c87)">THE ONE</text>
 <text x="358" y="74" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="middle" fill="var(--dim,#8f8c87)">WHO DID IT</text>
-<rect x="302" y="216" width="112" height="44" fill="var(--red-soft,rgba(255,75,58,.16))" stroke="var(--red,#ff4b3a)" stroke-width="1.6" filter="url(#vc-gr)"/>
+<rect x="302" y="216" width="112" height="44" fill="var(--red-soft,rgba(220,20,34,.16))" stroke="var(--red,#dc1422)" stroke-width="1.6" filter="url(#vc-gr)"/>
 <text x="358" y="236" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="middle" fill="var(--ink,#eceae6)">THE ONE</text>
 <text x="358" y="250" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="middle" fill="var(--ink,#eceae6)">WHO ASKED</text>
 <text x="228" y="86" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="middle" fill="var(--dim,#8f8c87)">WAS HEADING HERE</text>
-<text x="228" y="222" font-size="8.5" font-weight="500" letter-spacing="1.6" text-anchor="middle" fill="var(--red,#ff4b3a)">LANDS HERE</text>
+<text x="228" y="222" font-size="8.5" font-weight="500" letter-spacing="1.6" text-anchor="middle" fill="var(--red,#dc1422)">LANDS HERE</text>
 </svg>
