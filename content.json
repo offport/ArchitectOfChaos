@@ -1,0 +1,403 @@
+{
+  "site": {
+    "name": "TheArchitectOfChaos",
+    "title": "The Architect of Chaos",
+    "github": "https://github.com/offport",
+    "description": "Chaos engineered. Order manifested. Systems, sayings, articles and exhibits by The Architect of Chaos."
+  },
+  "profile": {
+    "eyebrow": "The Architect of Chaos",
+    "h1a": "*Chaos* Engineered.",
+    "h1b": "*Order* Manifested.",
+    "lede": "Nothing on this page is accidental.\nI build systems which serve a purpose.\nI write articles which take a thought apart until only its structure is left.\nI draw conclusions which survived the analysis.\nNone of it is impulse.\nNone of it is ego-driven.\nNone of it is to please anyone.\nHere I have chaos engineered.",
+    "meta": [
+      {
+        "dt": "Discipline",
+        "dd": "Systems Engineering. Cyber Security. Philosophy."
+      },
+      {
+        "dt": "Projects",
+        "dd": "Problem. System. Solution.",
+        "to": "#work"
+      },
+      {
+        "dt": "Sayings",
+        "dd": "Pattern. Insight. Statement.",
+        "to": "#sayings"
+      },
+      {
+        "dt": "Articles",
+        "dd": "Idea. Dissection. Structure.",
+        "to": "#articles"
+      },
+      {
+        "dt": "Exhibits",
+        "dd": "Concept. Map. Clarity.",
+        "to": "#exhibits"
+      },
+      {
+        "dt": "GitHub ↗",
+        "dd": "github.com/offport",
+        "to": "https://github.com/offport"
+      }
+    ]
+  },
+  "sections": {
+    "projects": {
+      "tag": "Projects",
+      "h2": "Systems built by me",
+      "p": ""
+    },
+    "signals": {
+      "tag": "Sayings",
+      "h2": "Short, sharp, deliberate",
+      "p": ""
+    },
+    "writing": {
+      "tag": "Articles",
+      "h2": "Reasoned to the end",
+      "p": ""
+    },
+    "exhibits": {
+      "tag": "Exhibits",
+      "h2": "One page, one idea",
+      "p": "Ideas that would not fit in an article, drawn instead of written."
+    }
+  },
+  "projects": [
+    {
+      "name": "Rebind",
+      "desc": "Remap keyboard shortcuts on Windows by clicking a picture of the keyboard.",
+      "topics": [
+        "windows",
+        "keyboard",
+        "shortcuts"
+      ],
+      "url": "https://github.com/offport/rebind",
+      "lang": "Python",
+      "langColor": "#3572A5"
+    },
+    {
+      "name": "Shelf",
+      "desc": "Books condensed into single interactive HTML guides, kept on one shelf you can search, filter and read offline.",
+      "topics": [
+        "books",
+        "reading",
+        "offline"
+      ],
+      "url": "https://github.com/offport/shelf",
+      "live": "https://offport.github.io/shelf/",
+      "lang": "HTML",
+      "langColor": "#e34c26"
+    },
+    {
+      "name": "Atlas",
+      "desc": "A small library of things worth understanding: an interactive learning hub (Big Bang timeline, Human Family Tree, Countries Atlas, 3D Solar System).",
+      "topics": [
+        "learning",
+        "3d",
+        "interactive"
+      ],
+      "url": "https://github.com/offport/atlas",
+      "live": "https://offport.github.io/atlas/",
+      "lang": "HTML",
+      "langColor": "#e34c26"
+    },
+    {
+      "name": "HeadPrint",
+      "desc": "Static, serverless idea-triage app: park, bank, or bin each idea — stored only in your browser.",
+      "topics": [
+        "pwa",
+        "localstorage",
+        "offline"
+      ],
+      "url": "https://github.com/offport/headprint",
+      "live": "https://offport.github.io/headprint/",
+      "lang": "HTML",
+      "langColor": "#e34c26"
+    },
+    {
+      "name": "Nudge",
+      "desc": "Two-person accountability: build and break habits as daily streaks, encrypted in your browser, Telegram nudges to your partner. No server.",
+      "topics": [
+        "habits",
+        "accountability",
+        "telegram"
+      ],
+      "url": "https://github.com/offport/Nudge",
+      "live": "https://offport.github.io/Nudge/",
+      "lang": "HTML",
+      "langColor": "#e34c26"
+    },
+    {
+      "name": "PowerTower",
+      "desc": "Portable Windows security workbench: 22 tools in one exe, no installer.",
+      "topics": [
+        "security",
+        "windows",
+        "toolkit"
+      ],
+      "url": "https://github.com/offport/PowerTower",
+      "lang": "C#",
+      "langColor": "#178600"
+    },
+    {
+      "name": "Meridian",
+      "desc": "Minimal world clock: a UTC dial you scrub to see what every zone reads at that hour, any city or IANA zone, day-difference badges, half-hour zones and DST via Intl. Single static file, no accounts, no tracking.",
+      "topics": [
+        "time zones",
+        "utc",
+        "single file"
+      ],
+      "url": "https://github.com/offport/meridian",
+      "live": "https://offport.github.io/meridian/",
+      "lang": "HTML",
+      "langColor": "#e34c26"
+    },
+    {
+      "name": "Kryptonite Profile",
+      "desc": "Local-first crypto and stock backtest: log the buys you actually made (BTC, ETH, XRP, SOL, PAXG, XAUT, PANW, S&P 500), see what each is worth now in AED, CAD and USDT, with price and portfolio charts. Static page, AES-256-GCM vault in the browser, no backend.",
+      "topics": [
+        "crypto",
+        "portfolio",
+        "encrypted"
+      ],
+      "url": "https://github.com/offport/kryptonite-profile",
+      "live": "https://offport.github.io/kryptonite-profile/",
+      "lang": "HTML",
+      "langColor": "#e34c26"
+    },
+    {
+      "name": "MarkdownPad",
+      "desc": "A complete offline markdown notepad in a single HTML file. No install, no account, no network.",
+      "topics": [
+        "markdown",
+        "notes",
+        "offline"
+      ],
+      "url": "https://github.com/offport/markdownpad",
+      "lang": "HTML",
+      "langColor": "#e34c26"
+    }
+  ],
+  "signals": [
+    {
+      "text": "Driven by the curiosity to confront the darkest parts on the way to overself."
+    },
+    {
+      "text": "He who fights with monsters should be careful lest he thereby become a monster. If you gaze long into an abyss, the abyss also gazes into you!",
+      "by": "Friedrich Nietzsche"
+    },
+    {
+      "text": "Men would rather choose a void for purpose than live void of purpose."
+    },
+    {
+      "text": "Veni. Vidi. Vici.",
+      "by": "Julius Caesar"
+    },
+    {
+      "text": "You deserve a break.\nStop healing.\nEmbrace chaos.\nChoose violence.\nGo insane.\nDo it for the plot."
+    },
+    {
+      "text": "I wage war with myself and I will destroy myself, or I will be reborn, that is all.",
+      "by": "Albert Camus"
+    },
+    {
+      "text": "Just because they want it, does not mean that you have to want it."
+    },
+    {
+      "text": "Sharpen the blade you plan to put against your neck before shaving."
+    },
+    {
+      "text": "It is necessary for evil to exist. Faith cannot be tested without despair."
+    },
+    {
+      "text": "You cannot play a serious chess game if you do not know the difference between a pawn and a queen."
+    },
+    {
+      "text": "Above all, do not lie to yourself. The man who lies to himself cannot distinguish the truth within him or around him and loses respect for himself and others.",
+      "by": "Fyodor Dostoevsky"
+    },
+    {
+      "text": "To think is to risk offending people. To speak is to risk being misunderstood."
+    },
+    {
+      "text": "The more conscious a man becomes, the less capable he is of happiness.",
+      "by": "Fyodor Dostoevsky"
+    },
+    {
+      "text": "هوس المعرفة\nجنون الاستمرارية\nجحيم الوعي"
+    },
+    {
+      "text": "When a man trusts you, he feels safe to give you the best version of him.\nWhen a woman trusts you, she feels safe to give you the worst version of herself."
+    },
+    {
+      "text": "If you understand the things you chase, you will stop chasing most of them."
+    },
+    {
+      "text": "It was just about killing who I used to be. Becoming what I am was a side effect."
+    },
+    {
+      "text": "Masculinity..toxic\nEgo..fragile\nConfidence..delusional"
+    },
+    {
+      "text": "Before I play the hero in your story, I need you to know what characters I played in other people’s stories."
+    },
+    {
+      "text": "Red cape? Villains don’t wear red capes."
+    },
+    {
+      "text": "S stands for Chaos where I came from."
+    },
+    {
+      "text": "Sex is great but have you ever f*cked the system."
+    },
+    {
+      "text": "Hello friend. Friend? Where are you now? A hero for a woman or a villain because of one?"
+    },
+    {
+      "text": "I only knew how to deal with the devil after being friends with demons."
+    },
+    {
+      "text": "I became a combination of a monster I would fear and a man I would be jealous of."
+    },
+    {
+      "text": "Everything in the world is about sex except sex. Sex is about power."
+    },
+    {
+      "text": "To offend a strong man, tell him a lie. To offend a weak man, tell him the truth.",
+      "by": "Marcus Aurelius"
+    },
+    {
+      "text": "Truth is not discovered; it is made and imposed by force."
+    },
+    {
+      "text": "Freedom is a beautiful illusion, crafted by the powerful to quiet the cries of the weak."
+    },
+    {
+      "text": "Morality is not absolute; it is a tool for the survival of groups."
+    },
+    {
+      "text": "Reason is not a ruler; it is a servant of our desires."
+    },
+    {
+      "text": "Love is not pure; it is a set of unspoken deals."
+    },
+    {
+      "text": "Order is the known: routine, structure, tradition. Chaos is the unknown: novelty, possibility, danger."
+    },
+    {
+      "text": "We’re prisoners of the present, forever stuck in transition between our inaccessible past and our unknowable future.",
+      "by": "Neil deGrasse Tyson"
+    },
+    {
+      "text": "The only secure system is a system no one can use."
+    }
+  ],
+  "writing": [
+    {
+      "id": "labeling-people",
+      "title": "The Art of Labeling People",
+      "date": "Nov 25, 2026",
+      "read": "5 min",
+      "tags": [
+        "#self-awareness",
+        "#psychology",
+        "#society"
+      ],
+      "pinned": false,
+      "dek": "How one word can win an argument you never got to have.",
+      "lead": "How one word can win an argument you never got to have.",
+      "body": "![**Labeled.** Stick enough words on top and nobody reads what’s underneath.](img/labeling-people.svg)\n\nWant to win an argument without having one?\n\nDon’t answer the point. Name the person.\n\nOne word, said with enough confidence, and the room stops asking whether you’re right. It starts asking whether you’re one of *those*.\n\n## What a label really is\n\nA label is a shortcut. Instead of judging what you said, people judge what you are.\n\nIt starts as a description and ends as an identity. People tend to grow into the names they’re given. Call a kid “troubled” long enough and the kid starts auditioning for the role.\n\n## Why it hurts so much\n\nBeing labeled isn’t just embarrassing. It’s a threat to your place in the group.\n\nFor most of human history, being pushed out of the tribe was a death sentence. Your brain still remembers. Brain scans show that being socially excluded lights up the same alarm system as physical pain.\n\nSo your body doesn’t hear an insult. It hears: *you’re about to be thrown out.*\n\n**That’s why people will tolerate almost anything to avoid being called something.**\n\n## The control mechanism\n\nHere’s the play:\n\n1. Take a word everyone agrees is ugly.\n2. Stretch it until it covers anyone who disagrees with you.\n3. Wait.\n\nNobody has to win the argument anymore. They just make disagreeing more expensive than staying quiet. That’s how you get a society that quietly tolerates what it privately stands against.\n\n## Just add “-phobe”\n\nA phobia is an irrational fear. Spiders. Heights. Elevators.\n\nNow watch the magic. Disagree with homosexuality on religious or moral grounds? You’re not someone with a different belief. You’re a *homophobe*: diagnosed, afraid, irrational. Case closed, no conversation needed.\n\nNotice the move. Disagreement became a disorder.\n\nAnd once the suffix works, why stop?\n\nDon’t want to date a smoker? Smokephobe. Don’t like pineapple on pizza? Fruitphobe. Absurd, sure. The real ones work the same way. They just sound more official.\n\n## How “toxic” got glued to masculinity\n\nThe phrase was born in a men’s movement in the 1980s. The man credited with it grew up under a harsh military father, and he meant something narrow: the abusive part of the male psyche. Behavior that diminishes women, children and other men.\n\nThe point was to separate the poison from the man. Abuse is toxic. Masculinity isn’t.\n\nThen the word left the room. By the 2010s it was being stamped on traditional masculine norms in general. Today:\n\n- Want to provide for your family? Toxic.\n- Don’t cry in public? Toxic.\n- Competitive? Toxic.\n- Protective of your partner? Possessive. Toxic.\n- Fix it yourself instead of asking for help? Toxic independence.\n\nThe adjective ate the noun. A term built to protect men from abuse now teaches boys that being a man *is* the abuse.\n\n“Toxic” was meant to be the warning label on one bottle. Now it’s printed on the whole shelf.\n\n## How criticizing a woman became “misogyny”\n\nMisogyny means hatred of women. It’s real: men who hit women, treat them as property, or believe they’re lesser.\n\nNow watch it stretch. Tell your girlfriend her flirting with your friend bothers you? Misogynist. Tell a female coworker her report is late? Misogynist. Criticize a woman’s behavior, any behavior, and the conversation flips from what she did to what you are.\n\nCriticizing a woman isn’t hating women, any more than criticizing a man is hating men. If a behavior is wrong when he does it, it’s wrong when she does it.\n\nThat’s not misogyny. That’s equality, applied in both directions.\n\n## The pop-psychology menu\n\nTherapy words were built to help people heal. Now they’re thrown like grenades:\n\n- Don’t accept your partner’s past? **Insecure.**\n- Criticize promiscuous behavior? **Incel.**\n- Need space? **Avoidant.**\n- Need company? **Anxiously attached.**\n- Have standards? **Narcissist.**\n- Ask questions? **Conspiracy theorist.**\n\nIt cuts both ways. A woman who wants a provider is a “gold digger.” One who stays home is a “tradwife.”\n\nEveryone gets a label. A population busy defending its labels has no time left to defend its views.\n\n## Nobody reads the label\n\nHere’s the worst part: most people throwing these words couldn’t define them.\n\nAsk what “gaslighting” means and you’ll hear “lying” or “disagreeing with me.” Ask what “narcissist” means and you’ll hear “selfish.” Psychologists even have a name for this: concept creep. Words for real harm slowly stretch to cover milder and milder things.\n\nThat’s how it spreads like a cancer. Someone copies the word without the meaning. Every careless use stretches it further. And a stretched word can’t protect anyone. When everything is abuse, nothing is, and the real abusers, real narcissists and real misogynists disappear into the noise.\n\n## The fine print\n\nSome labels are earned.\n\nIf someone actually hates people for who they are, mocks them, hurts them or denies them basic decency, the label fits, and they should wear it.\n\nThe problem isn’t labels. It’s labels used instead of evidence. One is a diagnosis. The other is a muzzle.\n\n**If you tolerate everything, you stand for nothing.** Tolerance only means something when there’s something you disagree with. You can respect a person and still reject their view. Those were never the same thing.\n\n## How to respond when they label you\n\nIf I cook a meal, does that make me a chef?  \nIf I trim my beard, does that make me a barber?\n\nOne act isn’t an identity. One opinion isn’t a disorder.\n\n- **Ask for the definition.** “What does that word mean, and where exactly did I do it?” Most labels fall apart the moment someone has to explain them.\n- **Separate the act from the identity.** “I disagreed with you once. That doesn’t make me a -phobe. It makes me someone who disagrees.”\n- **Bring it back to the point.** “Call me whatever you want. Now answer the question.”\n- **Don’t audition.** Over-explaining tells them the label worked. Say it once, calmly, and stop.\n- **Check if it fits.** Be honest. If there’s a pattern of real cruelty behind it, fix that, not the word.\n- **Hold your line.** Calm isn’t weak. Quiet isn’t agreement.\n\nA label is what people reach for when they’ve run out of arguments.\n\nMake them find one."
+    },
+    {
+      "id": "for-me-syndrome",
+      "title": "The “For Me” Syndrome",
+      "date": "Nov 25, 2026",
+      "read": "5 min",
+      "tags": [
+        "#society",
+        "#psychology",
+        "#self-improvement"
+      ],
+      "pinned": false,
+      "dek": "Why your feelings don’t do math.",
+      "lead": "Why your feelings don’t do math.",
+      "body": "![**“For me, it’s 3.”** The checked answer is discarded. The felt one gets the heart.](img/for-me-board.svg)\n\nYou show them the receipt. The screenshot. The date. The math.\n\nThey look at it, nod slowly, and say the two magic words:\n\n“For me…”\n\nAnd just like that, reality becomes a matter of taste.\n\n## The symptoms\n\nYou catch someone being wrong. Not “different perspective” wrong. Wrong wrong. The kind with evidence attached.\n\nThey don’t argue with the evidence. They walk around it.\n\n“To me, that’s not what happened.”  \n“That’s my opinion, and I’m entitled to it.”  \n“So now I’m not allowed to have a voice? That’s suppression.”\n\nNotice what just happened. You walked in with a fact. You walked out as a censor.\n\n## The entitlement\n\nEntitlement is believing you’re owed something you never earned. Respect you didn’t build. Agreement you didn’t argue for.\n\nThe “for me” crowd believes their opinion deserves a seat next to the facts, simply because it’s theirs.\n\n**You’re entitled to an opinion. You’re not entitled to have it taken seriously.**\n\n## Why they won’t let go\n\nNobody defends a wrong opinion because it’s right. They defend it because of what it protects.\n\n- **Ego.** Admit the opinion was wrong and they fear the person was wrong too.\n- **Sunk cost.** They said it out loud, repeated it, built on it. Walking it back brings the whole tower down.\n- **Identity.** “I’m the kind of person who believes this.” Now it isn’t an idea. It’s a limb. Touch it and they bleed.\n- **Tribe.** Their people believe it. Agreeing with you means eating alone.\n- **Control.** If reality is negotiable, nobody can ever corner them. “For me” is a permanent exit door.\n\n## Fact vs. opinion\n\nAn opinion is about you. It can’t be wrong, because it only reports your taste. “Pineapple on pizza is disgusting.”\n\nA fact is about the world. It can be checked, and it doesn’t care about your taste. “Pineapple on pizza contains pineapple.”\n\nThe “for me” trick dresses a fact in opinion clothes so nobody can check it.\n\n“The radar says you were doing 140.”  \n“For me, it felt like 100.”\n\nThe speeding ticket doesn’t care how it felt.\n\n## Where opinions don’t get a vote\n\nSome questions really are up for debate. Whether a 15% tip is enough. Whether a movie was any good. Whether jazz is music or noise.\n\nOthers aren’t:\n\n- Taking money from someone’s account without asking is stealing. “For me, it was a loan” doesn’t make it one.\n- Hitting your partner is abuse. “For me, it was just a reaction” doesn’t change what it was.\n- Cheating while promising to be faithful is betrayal. “For me, it didn’t mean anything” doesn’t change what happened.\n\nWhether you like your steak rare is up for debate. Whether you paid for it isn’t.\n\nSome lines aren’t preferences. They’re load-bearing walls.\n\nFacts don’t give a sh*t how you feel about them.\n\n## Exhibit A: 1+1=3\n\nThe cute one. “One man plus one woman makes three. A baby. Checkmate, math.”\n\nAdorable. Also not addition. That’s biology, it takes nine months, and it needs a lot more than two numbers.\n\nChanging the question so you can win the answer isn’t an opinion. It’s a dodge with a bow on it.\n\n## Exhibit B: 1+1=11\n\nThe cosmic one. In numerology, 11 is a “master number” tied to intuition and spiritual awakening. In twin-flame circles, the two 1s standing side by side are read as two souls meeting as mirrors, so 1+1 doesn’t make 2. It makes 11: a union.\n\nBelieve it if you like. It’s your evening. But the moment that logic shows up in a budget, a contract or an argument with evidence, you’ve stopped being spiritual and started being wrong.\n\n**Meaning is an opinion. Arithmetic isn’t.**\n\n## Exhibit C: 1+1=10\n\nHere’s the twist. This one is right.\n\nIn binary, the system every computer runs on, there is no “2.” You count 0, 1, and then roll over to 10. So 1+1=10, and every device you own agrees.\n\nWhy is this fine when the others aren’t? Binary didn’t change the answer. It changed the system, said so out loud, and then followed the rules exactly.\n\nYou’re allowed to change the system. You’re not allowed to change the answer because you feel like it.\n\nThat’s the whole difference between context and “for me.”\n\n![**Three exhibits.** Two change the answer. One changes the system, and says so.](img/for-me-exhibits.svg)\n\n## How to deal with a “for me” person\n\n- **Ask which one it is.** “Is that an opinion or a fact? If it’s a fact, we can check it.” Then watch them pick.\n- **Agree on the referee first.** “What would change your mind?” If the answer is “nothing,” you’re not in a debate. You’re in a hostage situation.\n- **Separate the feeling from the claim.** “Feel however you want about it. The date is still the 12th.”\n- **Don’t take the censor bait.** “Nobody’s stopping you from saying it. I’m just not agreeing with it.” Disagreement isn’t suppression.\n- **Say it once, then stop.** You can’t drag someone to a truth they’ve welded to their identity. Chasing them just feeds it.\n- **Let the small ones go.** If being wrong costs nothing, like which movie was better or whose turn it is to pick the restaurant, let them keep their “for me.” Winning buys you nothing.\n- **Hold the line on the big ones.** If being wrong costs money, health or safety, like who owes what, whether two medicines are safe to take together, or what the contract says, their feelings don’t get a vote. The facts decide.\n- **Check your own “for me.”** Everyone has one. Find yours before someone else does.\n\nSay “for me” as often as you like.\n\nIt’s still 2."
+    },
+    {
+      "id": "victim-card",
+      "title": "The Victim Card: Tap to Not Pay",
+      "date": "Nov 21, 2026",
+      "read": "5 min",
+      "tags": [
+        "#psychology",
+        "#self-improvement"
+      ],
+      "pinned": false,
+      "dek": "A guide to never paying for anything you did. No credit check, no limit, accepted almost everywhere, and the hidden fee is you.",
+      "lead": "A guide to never paying for anything you did.",
+      "body": "![**The statement.** Everything waived, nothing due. Paid with tears.](img/victim-card.svg)\n\nWant to skip the apology? Dodge the deadline? Turn a fight you started into a fight you’re winning?\n\nNow you can. With the Victim Card, you never pay for anything again. Just tap, tear up, and walk out with everything you came for.\n\nNo credit check. No limit. Accepted almost everywhere.\n\n## What is the Victim Card?\n\nIt’s the move where your pain becomes your payment. You did something. Someone wants to talk about it. Suddenly the conversation is about how much *you* are suffering.\n\nReal victims exist. This guide isn’t about them. It’s about the people who noticed that hurt gets sympathy, and sympathy gets things: forgiveness, money, attention, a free pass.\n\n**The card works because decent people can’t charge someone who’s crying.**\n\n## When can it be played?\n\nAny time the bill arrives: you’re about to be held responsible, lose the argument, or get told no.\n\nRule of thumb: if the conversation is heading toward you, reroute it through your feelings.\n\n## Accepted at: relationships\n\n**Her version.** He finds the messages. Before he finishes the sentence, she’s on the floor. “You went through my phone? Do you know how violated I feel right now?” Ten minutes later, he’s apologizing for snooping. Nobody mentions the messages again.\n\n**His version.** She asks why he missed dinner. Again. He sighs, rubs his face. “You have no idea the pressure I’m under. I do all of this for us, and this is what I get?” She ends up comforting the man who stood her up.\n\nSame card. Different wallet.\n\n## Accepted at: work\n\nDeadline missed. The manager asks what happened.\n\n“Honestly? I’ve been carrying this whole team and nobody sees it. I’m burned out, and now I’m being attacked?”\n\nThe meeting about the late project becomes a meeting about their well-being. The project stays late. Someone else quietly picks it up.\n\n## Accepted at: the universe\n\nFor the big spenders. The system’s rigged. The economy’s sh*t. Your parents, your boss, society and the algorithm all teamed up against you personally.\n\n“I’d have started that business, but people like me never get a chance.” Translation: I’d rather be robbed than tried.\n\n## Print a partial receipt\n\nNever show the full statement. Just the line that hurts.\n\n“He screamed at me in front of everyone.” True. You skip the twenty minutes you spent poking him until he did.\n\nEvery word you say is accurate. The lie lives in what you leave out. Nobody can fact-check a story with the bad chapters torn out.\n\n## Add authorized users\n\nOne listener is a conversation. Ten is a verdict.\n\nTell your version first, tell it often, and tell it to everyone you both know. Same details. Same pause. Same tremble on the same line.\n\nBy the time the other person hears about it, the jury’s already out. Repeat a story to enough people and it stops being your side. It becomes what happened.\n\n## Premium tier: the public breakdown\n\nThe card now comes with a camera.\n\nProp the phone on the dashboard. Hit record. Cry. Caption: “Not sure why I’m posting this.” You know exactly why.\n\nStrangers flood the comments with hearts. Authorized users, by the thousand. Pain has a view count now, and views are currency.\n\n![**Where the bill goes.** It was heading for the one who did it. One tap, and it lands on the one who asked.](img/victim-card-approved.svg)\n\n## How to activate: tears on demand\n\nReal tears are unreliable. Professionals don’t wait for them. Actors have this down, and it’s embarrassingly mechanical:\n\n- Stare at one point and don’t blink. Around thirty seconds in, your eyes water on their own. They don’t care why.\n- Open your eyes a little too wide. Dry eyes tear up faster.\n- Breathe like a crier: short, shaky inhales, a hitch in the chest, a long, uneven exhale.\n- Look down and away. Then back up, glassy, straight at them.\n\nCongratulations. You can now cry about anything, including nothing.\n\nThe giveaway: the drama shows up on cue, peaks the moment someone says no, and dries up the second they give in. Real grief doesn’t take requests.\n\n## The masterclass: DARVO\n\nThe Victim Card is the final move of a three-step combo: Deny, Attack, Reverse Victim and Offender.\n\n- **Deny:** “That never happened.”\n- **Attack:** “You’re always looking for something to blame me for.”\n- **Reverse:** Tears. “I can’t do this anymore. You’re destroying me.”\n\nThe person who walked in hurt walks out apologizing. You came in as the offender. You leave as the victim, with a receipt.\n\n## Hidden fees\n\nRead the fine print. Nobody does.\n\nEvery tap charges your identity. Play the victim enough times and your brain stops filing it as a move. It files it as a fact. You replay old wounds on loop. You need everyone to confirm your pain. You’re the only good person in every room, and you’ve got no patience left for anyone else’s hurt.\n\nThen the part nobody warns you about: you can no longer tell when you’re actually being hurt and when you’re performing it. The real alarms and the fake ones sound exactly the same.\n\nYou set out to make everyone else pay. You made yourself the victim. For real this time.\n\n**The card’s last victim is the cardholder.**\n\n## How to decline the card\n\nIf you’re the one at the register:\n\n- **Don’t feed it.** The card runs on attention. Stay calm, brief and boring.\n- **Separate the tears from the topic.** “I can see you’re upset. We’re still talking about what happened.”\n- **Don’t argue with the performance.** You’ll never out-cry a professional.\n- **Pause, don’t fold.** “Let’s pick this up when you’re ready.” Then actually pick it up.\n- **Never apologize for what they did.**\n- **Ask for the full statement.** If a story reaches you with one clean villain, find the missing pages before you pick a side.\n- **Watch the pattern, not the moment.** Once is a bad day. Every time is a strategy.\n\nAnd if you’re the one holding the card: unf*ck your life and cut it up. Say what you did, take the hit and pay the bill.\n\nIt’s cheaper than you think. The interest on the card is you."
+    },
+    {
+      "id": "dark-triad",
+      "title": "The Dark Triad: A Field Guide to the Three People Wrecking Your Life",
+      "date": "Nov 21, 2026",
+      "read": "3 min",
+      "tags": [
+        "#narcissism",
+        "#psychology"
+      ],
+      "pinned": false,
+      "dek": "You hired one, dated one, and you’re not as innocent as you think.",
+      "lead": "You hired one, dated one, and you’re not as innocent as you think.",
+      "body": "You’ve already met all three. You promoted one. You dated one. The third borrowed your car and came back with a story.\n\nPsychology calls the set the dark triad: narcissism, Machiavellianism and psychopathy. Three personality traits with one shared hobby, which is using people. It’s not a diagnosis. It’s a dial, and everybody has one. Most people keep theirs low. This is a field guide to the ones who don’t.\n\n![**The dark triad.** Three appetites, one overlap.](img/dark-triad-map.svg)\n\n## 1. The Narcissist: Needs an Audience\n\n“Enough about me. What do *you* think about me?”\n\n![**The Narcissist.** The self-image rides on the applause. Stop clapping and it drops.](img/dark-triad-narcissist.svg)\n\nThey tell the story of the team’s big win, and somehow the team isn’t in it. Compliment them and they’ll correct you for aiming too low.\n\nThe mechanism is simple. Their self-image is a balloon, and your admiration is the air.\n\nStop clapping and you become the enemy. **You’ll call it a mood. It’s withdrawal.**\n\n## 2. The Machiavellian: Plays the Long Game\n\n“People are tools. Be a good craftsman.”\n\n![**The Machiavellian.** Everything is filed. The long game ends the day it gets used.](img/dark-triad-machiavellian.svg)\n\nThey remember your birthday, your kid’s name, and the thing you admitted in confidence back in March. All of it is filed. They’re never rude, because rude is inefficient.\n\nEvery relationship is a chessboard to them. You’re a piece who thinks you’re a player.\n\nYou won’t notice being used. You’ll thank them for it. That’s the craft.\n\n## 3. The Psychopath: Wants It Now, Feels Nothing\n\n“I want it. Who pays isn’t my department.”\n\n![**The Psychopath.** Same moment, two readings. Theirs is on mute.](img/dark-triad-psychopath.svg)\n\nThey lie when the truth would’ve worked fine. They’re bored by lunch. They’ll tell you about the job they torched and the person they wrecked in the tone of a weather report.\n\nYou know that flinch you get when someone gets hurt? Theirs is on mute. From the outside, no brakes looks a lot like courage.\n\nThe first two will ruin your year. This one doesn’t give a sh*t how long it takes.\n\n## 4. Same Species, Different Appetite\n\nThe motives differ. One wants applause, one wants advantage, one wants adrenaline.\n\nThe core doesn’t. To all three, other people are furniture: useful, movable, replaceable.\n\nHere’s a quick way to tell them apart. Offer a small reward today or a big one next year. The schemer waits. The cold one grabs. **The narcissist asks which one people will see.**\n\n## 5. Why They Keep Winning\n\nNow the ugly part. We pick them.\n\nConfidence looks like competence. Charm looks like kindness. Fearless looks like leadership. So they nail the interview, get the promotion, and get the second date.\n\n**You didn’t get fooled. You got impressed.**\n\nThe bill shows up later: stolen credit, bent rules, and a team that quietly stops talking.\n\n## 6. The Wannabes\n\nThere’s a corner of the internet selling all this as a lifestyle. Be colder. Care less. Win.\n\nCongratulations. You’ve studied three ways to end up alone and called it strategy.\n\nThese traits win the room. Then they empty it.\n\n## 7. The One You Skipped\n\nYou read the first three sections with a face in mind. An ex. A boss. That one friend.\n\nNotice whose face never came up.\n\nYou’ve fished for a compliment. You’ve been warm to someone because you needed something from them. You’ve known a thing would hurt somebody and done it anyway, because you wanted it.\n\nThat’s all three. The dial isn’t the problem. Where you leave it is.\n\nSo ask three questions before you trust someone:\n\n- Do they need to be admired?\n- Are they playing a long game?\n- Do they simply not care?\n\nThe answers tell you what to do. Manage the first one’s ego. Get the second one’s promises in writing. Keep your distance from the third.\n\nThen ask the same three questions about yourself, and don’t lie.\n\n**The dark triad isn’t three kinds of monster. It’s three things you do when nobody’s keeping score.**"
+    },
+    {
+      "id": "get-away-with-anything",
+      "title": "How to Get Away with Anything: A Guide to Escaping Accountability",
+      "date": "Nov 21, 2026",
+      "read": "5 min",
+      "tags": [
+        "#self-awareness",
+        "#psychology",
+        "#self-improvement"
+      ],
+      "pinned": false,
+      "dek": "A practical guide for people who never do anything wrong.",
+      "lead": "A practical guide for people who never do anything wrong.",
+      "body": "![**Ten techniques, one loop.** Each leads to the next, and X is still in the middle. The exit is one sentence.](img/escape-maze.svg)\n\nThere are two words that can end almost any argument in under ten seconds. This is a guide to never saying them.\n\nSo you did something wrong. Let’s call it X.\n\nMaybe you lied. Maybe you broke a promise, said something cruel, or crossed a line you knew was there. Now someone’s looking at you, waiting for those two words: “I’m sorry.”\n\nDon’t say them. Saying sorry means admitting X happened, and admitting it means you might have to change. This guide gives you the proven alternatives. Partners, parents, bosses and friends use them every day, and they work beautifully, for a while.\n\nFollow each step closely. Read the side effects too. Nobody ever does.\n\n## The techniques\n\n## 1. Apologize without apologizing\n\nIf you truly must say sorry, make it cost nothing. “I’m sorry you feel that way.” “I’m sorry if anything I did upset you.” “Mistakes were made.”\n\nNotice that none of these say what you did, or that you did it.\n\n**Side effect:** they hear exactly what’s missing. A non-apology reopens the wound and confirms you won’t own it.\n\n## 2. Give it a nicer name\n\nWords are flexible. Use that. Lying becomes “not sharing everything yet.” Yelling becomes “being passionate.” Cheating becomes “an entanglement.”\n\nSoften the name enough and the act starts to feel soft too.\n\n**Side effect:** people see straight through a relabel. The new name doesn’t shrink the act. It makes it look worse.\n\n## 3. Wait it out\n\nGo quiet. Change the subject. Be extra nice for a week. Act like it’s old news. “Why are you still bringing that up?”\n\n**Side effect:** an unsettled wrong doesn’t expire. It gets filed, and the next time something small goes wrong, you’ll wonder why the reaction was so big.\n\n## 4. Call it love\n\nTurn the wrong into a gift. “I did X because I care about you. If I didn’t care, I wouldn’t have done it.”\n\nNow the hurt person has to choose between being upset and being grateful. Most pick grateful, at least out loud.\n\n**Side effect:** people learn what your care feels like. If it feels like X, they’ll start protecting themselves from it.\n\n## 5. Blame the target\n\nThe person you hurt is the best explanation for why you hurt them. “You made me do it.” “If you hadn’t said that, I wouldn’t have reacted.”\n\nNobody nearby? Blame your boss, your parents, the economy. Feeling bold? Blame fate.\n\n**Side effect:** you’ve just announced that other people control your actions. Say it often enough and you’ll believe it. People who can’t control themselves can’t change either.\n\n## 6. Blame something nobody can measure\n\nStep 5, advanced edition. Blame the energy. The vibe. The space you weren’t given.\n\n“I only did X because you didn’t create a safe space for me.” “Your energy was off, so mine was too.”\n\nEnergy can’t be measured and a space can’t be seen. Nobody can prove you wrong, so the conversation goes nowhere, which is exactly where you want it.\n\n**Side effect:** an excuse nobody can check is a problem nobody can fix. They’ll keep building a space that’s never good enough, until one day they quietly stop.\n\n## 7. Remind them they’re not perfect either\n\nThe fastest way out of the spotlight is to point it back. “You’re one to talk.” “At least I don’t do what you do.”\n\nNobody’s perfect, so there’s always something to point at. Now you’re both on trial, and nobody’s talking about X.\n\n**Side effect:** their flaws don’t cancel yours. You now have two problems instead of one, and a new house rule: every complaint gets a counter-complaint.\n\n## 8. Keep a tab\n\nStep 7 improvises. This one plans ahead.\n\nWhen they mess up, be generous. “Don’t worry about it. It’s fine.” Let it go. Out loud.\n\nThen file it.\n\nMonths later, they confront you about X. Now you open the tab. “Funny. I never said a word when you forgot my birthday. I let that go. I always let things go.”\n\nYour forgiveness was never a gift. It was a loan, and you just called it in with interest.\n\n**Side effect:** they learn that your “it’s fine” comes with a payment plan. They stop accepting your kindness, because they can’t afford it.\n\n## 9. Rewrite what happened\n\nMemory is personal, so make yours convenient. “That’s not what I said.” “You’re remembering it wrong.” “Relax, it was a joke.”\n\nSay it with enough confidence and they’ll start doubting their own memory.\n\n**Side effect:** you may win the argument and lose the person. People who doubt their memory around you eventually go find someone they don’t.\n\n## 10. Become the victim (DARVO)\n\nThe masterclass. Psychologists even gave it a name: Deny, Attack, Reverse Victim and Offender.\n\nThey say: “You did X, and it hurt me.”\n\nYou reply: “So now I’m the bad guy?”\n\nThe conversation is no longer about X. It’s about the accusation, and how hurtful it is to be accused. Within two minutes, the person who came to you hurt is apologizing to you. You walked in as the offender and walked out as the victim.\n\n**Side effect:** they learn that bringing up a problem costs more than living with it. They stop bringing things up. You’ll call that peace. It’s distance.\n\n## The fine print\n\nIf you followed every step, congratulations. You’ve escaped accountability.\n\nHere’s what you escaped with: the same mistake, still yours, now with nobody willing to point it out. The people who cared enough to confront you either learned to stay quiet or learned to leave. You kept your image. You lost the feedback that might have made you better, and the trust of the people who gave it.\n\nIf that stung, good. You don’t need ten techniques to unf*ck this. You need one sentence: “I did X. It was wrong. Here’s what I’ll do differently.”\n\nNo blame. No energy. No new name. No tab. No counterattack.\n\nAccountability was never the punishment. It was the exit."
+    },
+    {
+      "id": "architecture-of-action",
+      "title": "The Architecture of Action: Five Rules to Build Momentum",
+      "date": "Oct 21, 2026",
+      "read": "6 min",
+      "tags": [
+        "#momentum",
+        "#discipline",
+        "#action"
+      ],
+      "pinned": false,
+      "dek": "Momentum isn’t luck — it’s architecture. Five simple rules that push you forward without waiting on motivation or willpower.",
+      "lead": "Life doesn’t change because we read more, think harder, or wait for the perfect moment. Life changes when we act — consistently, deliberately, and even when we don’t feel ready. Over time, I’ve noticed that momentum isn’t luck. It’s architecture. It’s built through small behaviors that override hesitation, perfectionism, and self-doubt.",
+      "body": "The five rules below are simple, practical tools you can use the moment you finish reading. They don’t require motivation. They don’t rely on willpower. They simply push you forward — one decision at a time.\n\n---\n\n## The Five Rules at a Glance\n\n- **The Five-Second Rule** — Interrupt hesitation and move immediately.\n- **The Two-Minute Rule** — Clear tiny tasks before they become mental clutter.\n- **The 40% Rule** — Recognize that your limits arrive earlier than your capacity.\n- **The 75% Rule** — Start when you’re ready enough — not perfectly ready.\n- **The 80/20 Rule** — Focus on the few actions that create most of the results.\n\n---\n\n## The Five-Second Rule\n\n![**Five seconds.** Count down, then move before the excuse arrives.](img/rule-five-second.svg)\n\n**Mel Robbins.** When hesitation appears, the brain slips into autopilot — excuses, fears, and distractions. The 5–4–3–2–1 countdown activates the prefrontal cortex, the part of the brain responsible for conscious decision-making, pushing you out of autopilot and into intention. This isn’t a mystical trick — it’s a neurological jolt. The moment you start counting, you interrupt the habitual loop that would otherwise pull you away from action. Every time you push your body into motion before your brain finds a reason not to, you create a muscle memory of doing — not just thinking. Over time, this simple pattern turns hesitation into immediate movement.\n\nBy using this rule repeatedly — not just once or twice — you train your brain to associate impulse with action instead of doubt. This means that the very moment you feel resistance, instead of arguing with yourself, you count and move. That small choice defeats the internal voice that always finds a reason to wait, delay, or quit.\n\n> **Example:** You hesitate to message someone → 5–4–3–2–1 → type and send.\n\n---\n\n## The Two-Minute Rule\n\n![**Two minutes.** If it fits inside the red, do it now.](img/rule-two-minute.svg)\n\n**David Allen.** Tiny tasks take up huge mental space when left unfinished. The two-minute rule solves this by eliminating the mental clutter before it multiplies. If a task genuinely takes less than two minutes to complete, you do it immediately — not later, not “after this,” but right now. You clear it. That’s it. The two-minute rule works because even small unfinished tasks create psychological friction that drains attention and energy.\n\nBut there’s more: when tasks take longer than two minutes, you don’t let them float loosely in your mind either. You decide immediately whether you will schedule them, group them with similar work, or delegate them. Making that decision right away — even if you don’t act on the task now — reduces mental drag and prevents the slow build-up of to-do list anxiety. When your brain stops carrying dozens of half-done intentions, your focus becomes sharper and your day becomes lighter.\n\n> **Example:** Reply to a short email, rinse the cup, save the file — finish it now.\n\n---\n\n## The 40% Rule\n\n![**40%.** “I’m done” arrives long before empty.](img/rule-40-percent.svg)\n\n**Navy SEALs.** When the mind says, “I’m done,” in reality, only about 40% of your capacity has been used. That means roughly 60% of your energy, endurance, and focus is still in the tank — untouched. The brain is designed to protect comfort, not maximize performance, so discomfort often masquerades as the limit. This rule teaches you that the perception of fullness or exhaustion often arrives far before actual capacity is reached.\n\nBy recognizing that your mind will try to stop you early, you learn to push just a bit further, safely and intentionally. You don’t have to blast through pain or ignore warning signals — you simply acknowledge that the early “stop” message isn’t a true finish line. By practicing small pushes beyond the first instinct to quit, you expand what your brain believes is possible. What felt impossible yesterday becomes manageable today, and even easier in the future.\n\n> **Example:** You’re ready to stop after 30 minutes of study — stay 10 more.\n\n---\n\n## The 75% Rule\n\n![**75%.** Ready enough. The last quarter is learned by doing.](img/rule-75-percent.svg)\n\n**Tim Ferriss.** Most people wait for the perfect moment, total confidence, and complete readiness before they start. But 75% readiness is already enough. Waiting for 100% readiness, certainty, or clarity rarely happens because the brain always finds new things to fixate on — new improvements, new doubts, new “not quite rights.” The 75% rule cuts through this loop: once you have enough information and preparation to feel moderately confident, you start. The remaining 25% of learning and refinement happens through action, not thought.\n\nStarting at 75% readiness doesn’t mean rushing in carelessly — it means recognizing that perfection is often a form of procrastination and that real-world feedback accelerates growth more than endless planning does. You begin with enough to make forward progress and then adapt, refine, and improve as you go. This is how momentum builds — by doing rather than waiting.\n\n> **Example:** You don’t feel fully prepared to start — begin anyway and refine as you go.\n\n---\n\n## The 80/20 Rule\n\n![**80/20.** A fifth of the actions carries most of the results.](img/rule-80-20.svg)\n\n**Vilfredo Pareto.** Not all effort produces equal results. The 80/20 Rule — also known as the Pareto Principle — states that roughly 80% of outcomes come from 20% of actions. This is not a literal law, but a pattern observed across hundreds of contexts: a small portion of causes produces the majority of effects.\n\nIn learning, the application of 80/20 becomes especially powerful. Instead of drowning in endless details, you identify and focus on the critical 20% of knowledge that gives you about 80% of functional ability. For example, focusing on core principles, key vocabulary, and foundational techniques often gets you most of the real-world ability you need long before mastering every nuance. By intentionally prioritizing the high-impact 20%, you eliminate wasted effort and accelerate meaningful progress.\n\nThis rule isn’t just for learning — it applies to work, relationships, habits, and goals. The core idea is to distinguish the vital few from the trivial many, so your effort goes where it matters most.\n\n> **Example:** Learn the most common 20% of words in a language — suddenly most conversations make sense."
+    }
+  ],
+  "exhibits": [
+    {
+      "title": "IQ Range Line",
+      "href": "exhibits/iq-range-line.html",
+      "kind": "Interactive chart",
+      "date": "Dec 2026",
+      "dek": "The IQ scale as one line: eleven bands from lowest to highest, with what each one means, the jobs found there, the famous names attached to it and what the research says."
+    },
+    {
+      "title": "Batman Begins: nine lessons on fear",
+      "href": "comics/batman-begins.html",
+      "kind": "Comic",
+      "date": "",
+      "dek": "Batman Begins read through Jung and the hero myth, as a short comic."
+    }
+  ]
+}

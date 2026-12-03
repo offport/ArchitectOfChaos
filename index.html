@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Architect of Chaos</title>
+<meta name="description" content="Chaos engineered. Order manifested. Systems, sayings, articles and exhibits by The Architect of Chaos.">
+<link rel="icon" href="mark.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('aoc-mode')==='light')document.documentElement.setAttribute('data-mode','light')}catch(e){}</script>
+<link rel="stylesheet" href="theme.css?v=21">
+<script src="mark.js?v=21"></script>
+<script src="logos.js?v=21"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.11/purify.min.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#profile">Skip to content</a>
+
+<script>
+/* The opening: the mark alone fades in quickly while the square runs one lap of each wing, then the page shows.
+   Skipped when arriving at a section (a #link), in the admin preview, and for reduced motion. */
+(function(){
+  try{
+    if(!window.AOCMark || location.hash || /[?&]preview=1/.test(location.search)) return;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var root=document.documentElement, el=document.createElement('div'), gone=false;
+    el.className='splash'; el.setAttribute('aria-hidden','true');
+    el.innerHTML="<div class='mark'>"+AOCMark.build({animate:true})+"</div>";
+    document.body.appendChild(el); root.classList.add('splashing');
+    function end(){
+      if(gone) return; gone=true;
+      el.classList.add('out'); root.classList.remove('splashing');
+      setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 180);
+    }
+    AOCMark.intro(el.firstChild, end, 0);
+    setTimeout(end, 6000);   // never leave the page covered
+  }catch(e){}
+})();
+</script>
+<main class="col" id="top">
+
+<div class="top">
+  <a class="brand" href="#top" aria-label="The Architect of Chaos, home"><span class="bm" id="brandMark"></span><span id="brandName">The Architect of Chaos</span></a>
+  <button id="mode" class="mode" type="button" role="switch" aria-checked="false" aria-label="Light mode"><span>Dark</span><i></i><span>Light</span></button>
+</div>
+
+<!-- PROFILE / HERO -->
+<header class="frame hero stack" id="profile">
+  <p class="tag"><span id="eyebrow">The Architect of Chaos</span></p>
+  <div class="hero-grid">
+    <div class="mark" id="mark" role="img" aria-label="The Architect of Chaos mark: a Lorenz attractor traced in red behind a drafting compass that stands as the letter A"></div>
+    <div class="stack">
+      <h1><span id="h1a"><em>Chaos</em> Engineered.</span><span id="h1b"><em>Order</em> Manifested.</span></h1>
+      <p class="deck" id="lede"></p>
+    </div>
+  </div>
+  <div class="hm" id="heroMeta"></div>
+</header>
+
+<!-- PROJECTS -->
+<section class="frame stack" id="work">
+  <p class="tag"><span id="secProjTag">Projects</span><span class="side" id="projN"></span></p>
+  <h2 id="secProjH2">Systems built by me</h2>
+  <p class="sec-p" id="secProjP"></p>
+  <div class="repos" id="repoGrid"><div class="state">Loading projects…</div></div>
+</section>
+
+<!-- SAYINGS -->
+<section class="frame stack" id="sayings">
+  <p class="tag"><span id="secSigTag">Sayings</span><span class="side" id="sigCounter"></span></p>
+  <h2 id="secSigH2">Short, sharp, deliberate</h2>
+  <p class="sec-p" id="secSigP"></p>
+  <ol class="tl" id="signalFeed"></ol>
+</section>
+
+<!-- ARTICLES -->
+<section class="frame stack" id="articles">
+  <p class="tag"><span id="secWriteTag">Articles</span><span class="side" id="writeN"></span></p>
+  <h2 id="secWriteH2">Reasoned to the end</h2>
+  <p class="sec-p" id="secWriteP"></p>
+  <div class="stack" id="writeWrap"></div>
+</section>
+
+<!-- EXHIBITS: single pages that stand on their own -->
+<section class="frame stack" id="exhibits">
+  <p class="tag"><span id="secExTag">Exhibits</span><span class="side" id="exN"></span></p>
+  <h2 id="secExH2">One page, one idea</h2>
+  <p class="sec-p" id="secExP"></p>
+  <ol class="posts" id="exList"></ol>
+</section>
+
+<footer class="end">
+  <span>© 2026</span><span>No trackers · no cookies · just a page</span>
+  <a href="#top">Top ↑</a>
+</footer>
+
+</main>
+
+<!-- OVERLAY HOST -->
+<div class="scrim" id="scrim" hidden></div>
+<div class="panel-r" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+  <div class="panel-bar">
+    <span id="panelKind">Article</span>
+    <span id="panelTitle"></span>
+    <button class="btn btn-sm panel-close" id="panelClose" type="button">Close ✕</button>
+  </div>
+  <div class="panel-scroll" id="panelScroll" tabindex="-1"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var PREVIEW = new URLSearchParams(location.search).has('preview');
+  var $ = function(s,c){ return (c||document).querySelector(s); };
+
+  /* ---------- the mark ---------- */
+  if(window.AOCMark){
+    $('#brandMark').innerHTML = AOCMark.build({frame:false, w:6, n:1500, glow:false});
+    $('#mark').innerHTML = AOCMark.build({animate:true});
+    AOCMark.trace($('#mark'));
+  }
+
+  /* ---------- dark / light ---------- */
+  (function(){
+    var b=$('#mode');
+    function sync(){ b.setAttribute('aria-checked', root.getAttribute('data-mode')==='light'); }
+    b.addEventListener('click',function(){
+      var light = root.getAttribute('data-mode')!=='light';
+      if(light) root.setAttribute('data-mode','light'); else root.removeAttribute('data-mode');
+      try{ localStorage.setItem('aoc-mode', light?'light':'dark'); }catch(e){}
+      sync();
+    });
+    sync();
+  })();
+
+  /* ---------- text helpers ---------- */
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function safeUrl(u){ u=String(u||''); return /^(https?:|mailto:|#|\/|\.)/i.test(u) ? u : '#'; }
+  function safeImg(u){ u=String(u||''); return (/^https?:\/\//i.test(u) || /^[\w][\w.\/-]*$/.test(u)) ? esc(u) : ''; }   // web address or a file in this site
+  function inlineMd(s){
+    s = esc(s);
+    var codes = [];
+    s = s.replace(/`([^`]+)`/g, function(m,c){ codes.push(c); return '\u0000'+(codes.length-1)+'\u0000'; });
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function(m,t,u){ return '<a href="'+safeUrl(u)+'" target="_blank" rel="noopener">'+t+'</a>'; });
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    s = s.replace(/\u0000(\d+)\u0000/g, function(m,n){ return '<code>'+codes[+n]+'</code>'; });
+    return s;
+  }
+  function blockMd(src){
+    var lines = String(src||'').replace(/\r\n?/g,'\n').split('\n');
+    var out=[], i=0, para=[], list=null, olist=null, quote=null;
+    function flush(){
+      if(para.length){ out.push('<p>'+inlineMd(para.join(' ')).replace(/\u0001 ?/g,'<br>')+'</p>'); para=[]; }
+      if(list){ out.push('<ul>'+list.map(function(x){ return '<li>'+inlineMd(x)+'</li>'; }).join('')+'</ul>'); list=null; }
+      if(olist){ out.push('<ol>'+olist.map(function(x){ return '<li>'+inlineMd(x)+'</li>'; }).join('')+'</ol>'); olist=null; }
+      if(quote){ out.push('<blockquote><p>'+inlineMd(quote.join(' '))+'</p></blockquote>'); quote=null; }
+    }
+    while(i<lines.length){
+      var ln = lines[i];
+      if(/^```/.test(ln.trim())){ flush(); var buf=[]; i++; while(i<lines.length && !/^```/.test(lines[i].trim())){ buf.push(lines[i]); i++; } i++; out.push('<pre><code>'+esc(buf.join('\n'))+'</code></pre>'); continue; }
+      if(ln.trim()===''){ flush(); i++; continue; }
+      var im = ln.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);   // ![caption](image) on its own line
+      if(im){ flush(); out.push("<figure class='fig'><div class='plate'><img src='"+safeImg(im[2])+"' alt='"+esc(im[1].replace(/\*/g,''))+"' loading='lazy'></div>"+(im[1]?"<figcaption>"+inlineMd(im[1])+"</figcaption>":"")+"</figure>"); i++; continue; }
+      if(/^##\s+/.test(ln)){ flush(); out.push('<h2>'+inlineMd(ln.replace(/^##\s+/,''))+'</h2>'); i++; continue; }
+      if(ln.trim()==='---'){ flush(); out.push('<hr>'); i++; continue; }
+      if(/^>\s?/.test(ln)){ if(para.length||list) flush(); (quote=quote||[]).push(ln.replace(/^>\s?/,'')); i++; continue; }
+      if(/^[-*]\s+/.test(ln)){ if(para.length||quote||olist) flush(); (list=list||[]).push(ln.replace(/^[-*]\s+/,'')); i++; continue; }
+      if(/^\d+\.\s+/.test(ln)){ if(para.length||quote||list) flush(); (olist=olist||[]).push(ln.replace(/^\d+\.\s+/,'')); i++; continue; }   // 1. numbered list
+      if(quote||list||olist) flush();
+      para.push(ln.trim() + (/\S {2,}$/.test(ln) ? '\u0001' : '')); i++;   // two trailing spaces = line break
+    }
+    flush();
+    return out.join('');
+  }
+  function treeHtml(t){ return esc(t).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>'); }
+
+  // Render a repo README (Markdown) to sanitized HTML. Relative images are rewritten to the
+  // repo's raw URL and relative links to its blob URL, so screenshots load from the repo itself.
+  var _dpHook = false, _rawBase = '', _blobBase = '';
+  function ensureReadmeHook(){
+    if(window.DOMPurify && DOMPurify.addHook && !_dpHook){
+      DOMPurify.addHook('afterSanitizeAttributes', function(node){
+        if(node.tagName==='A' && node.getAttribute('href')){
+          var h=node.getAttribute('href');
+          if(_blobBase && !/^(https?:|mailto:|#)/i.test(h)) node.setAttribute('href', _blobBase + h.replace(/^\.?\//,''));
+          node.setAttribute('target','_blank'); node.setAttribute('rel','noopener');
+        }
+        if(node.tagName==='IMG' && node.getAttribute('src')){
+          var s=node.getAttribute('src');
+          if(_rawBase && !/^(https?:|data:)/i.test(s)) node.setAttribute('src', _rawBase + s.replace(/^\.?\//,''));
+          node.setAttribute('loading','lazy');
+        }
+      });
+      _dpHook = true;
+    }
+  }
+  function renderReadme(mdText, rawBase, blobBase){
+    ensureReadmeHook(); _rawBase=rawBase||''; _blobBase=blobBase||'';
+    var html = window.marked ? marked.parse(String(mdText||'')) : '<pre>'+esc(mdText||'')+'</pre>';
+    if(window.DOMPurify) html = DOMPurify.sanitize(html, { FORBID_TAGS:['script','style','iframe','form','input','button','object','embed'], ADD_ATTR:['target','rel','loading'] });
+    return html;
+  }
+  function b64decode(s){ s=String(s||'').replace(/\s+/g,''); try{ return decodeURIComponent(escape(atob(s))); }catch(e){ try{ return atob(s); }catch(_){ return ''; } } }
+  function metaRow(w){
+    var tags = (w.tags||[]).map(function(t){ return "<span>"+esc(t)+"</span>"; }).join('');
+    return "<span>"+esc(w.date)+"</span><span>"+esc(w.read)+" read</span>"+tags;
+  }
+
+  var PIN = "<div class='chips'><span class='pill hot'>Pinned</span></div>";
+
+  /* ---------- data ---------- */
+  var DATA = null, GHBASE = '';
+  function getData(){
+    if(PREVIEW){ try{ var d = localStorage.getItem('aoc-draft'); if(d) return Promise.resolve(JSON.parse(d)); }catch(e){} }
+    return fetch('content.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+  }
+  function showError(e){
+    var g = $('#repoGrid'); if(g) g.innerHTML = "<div class='state err'>Couldn't load content.json — "+esc(e && e.message || e)+"</div>";
+  }
+
+  getData().then(render).catch(showError);
+
+  /* ---------- render ---------- */
+  function render(data){
+    DATA = data || {};
+    var site = DATA.site||{}, prof = DATA.profile||{}, sec = DATA.sections||{};
+    GHBASE = (site.github||'').replace(/\/+$/,'');
+
+    if(site.title) document.title = site.title;
+    if(site.name) $('#brandName').textContent = site.name.replace(/([a-z])([A-Z])/g,'$1 $2');
+    // hero
+    setText('#eyebrow', prof.eyebrow);
+    setHead('#h1a', prof.h1a); setHead('#h1b', prof.h1b);
+    var ld=$('#lede'); if(ld) ld.innerHTML = String(prof.lede||'').split(/[\r\n]+/).filter(Boolean).map(function(l){ return '<span>'+esc(l)+'</span>'; }).join('');
+    var hm = $('#heroMeta');
+    // hero index: plain facts as a line, sections of this page as numbered cards, outside sites as a link line
+    var beats = function(v, tag){ return String(v||'').split(/\.\s+|\.$/).filter(Boolean).map(function(w){ return "<"+tag+">"+esc(w)+"</"+tag+">"; }).join(''); };
+    var out = '', cards = '', n = 0;
+    var flush = function(){ if(cards){ out += "<nav class='hm-grid' aria-label='Sections'>"+cards+"</nav>"; cards=''; } };
+    (prof.meta||[]).forEach(function(x){
+      var to = x.to||'', ext = /^https?:/i.test(to);
+      if(to && !ext){
+        n++;
+        cards += "<a class='hm-card' href='"+safeUrl(to)+"'><span class='n'>"+(n<10?'0':'')+n+"</span><span class='t'>"+esc(x.dt)+"</span><span class='go' aria-hidden='true'>→</span><span class='f'>"+beats(x.dd,'i')+"</span></a>";
+        return;
+      }
+      flush();
+      var href = to || x.href;
+      var inner = "<span class='k'>"+esc(x.dt)+"</span><span class='v'>"+(x.live?"<em></em>":"")+(href?esc(x.dd):beats(x.dd,'b'))+"</span>";
+      out += href ? "<a class='hm-line' href='"+safeUrl(href)+"' target='_blank' rel='noopener'>"+inner+"</a>" : "<div class='hm-line'>"+inner+"</div>";
+    });
+    flush();
+    hm.innerHTML = out;
+    // github links
+    // section heads
+    fillHead(sec.projects, '#secProjTag','#secProjH2','#secProjP');
+    fillHead(sec.signals,  '#secSigTag','#secSigH2','#secSigP');
+    fillHead(sec.writing,  '#secWriteTag','#secWriteH2','#secWriteP');
+    fillHead(sec.exhibits, '#secExTag','#secExH2','#secExP');
+
+    renderRepos(DATA.projects||[]);
+    renderSignals(DATA.signals||[]);
+    renderWriting(DATA.writing||[]);
+    renderExhibits(DATA.exhibits||[]);
+    paginateAll();
+    markSaying();
+
+    // counts
+    var np=(DATA.projects||[]).length, ns=(DATA.signals||[]).length, nw=(DATA.writing||[]).length;
+    $('#projN').textContent = np+(np===1?' project':' projects');
+    $('#sigCounter').textContent = ns+' sayings';
+    var nx=(DATA.exhibits||[]).length;
+    $('#exN').textContent = nx+(nx===1?' page':' pages');
+    $('#writeN').textContent = nw+' articles';
+  }
+  // headline lines: a word wrapped in *asterisks* is set in the accent red
+  function setHead(sel,v){ var el=$(sel); if(el && v!=null) el.innerHTML = esc(v).replace(/\*([^*]+)\*/g,'<em>$1</em>'); }
+  function setText(sel,v){ var el=$(sel); if(el && v!=null) el.textContent = v; }
+  function fillHead(s,tagSel,h2Sel,pSel){ if(!s) return; setText(tagSel,s.tag); setText(h2Sel,s.h2); setText(pSel,s.p); var p=$(pSel); if(p) p.hidden=!s.p; }
+
+  /* repos */
+  function renderRepos(repos){
+    var grid = $('#repoGrid'); grid.innerHTML='';
+    if(!repos.length){ grid.innerHTML="<div class='state'>No projects yet.</div>"; return; }
+    repos.forEach(function(r,i){
+      var el = document.createElement('article'); el.className='repo';
+      var topics = (r.topics||[]).map(function(t){ return "<span class='pill'>"+esc(t)+"</span>"; }).join('');
+      var url = r.url ? r.url : (GHBASE + '/' + encodeURIComponent(r.name));
+      var stat = '';
+      if(r.lang) stat += "<span>"+esc(r.lang)+"</span>";
+      if(r.stars && r.stars!=='0') stat += "<span>★ "+esc(r.stars)+"</span>";
+      if(r.updated) stat += "<span>Updated "+esc(r.updated)+"</span>";
+      var hasReadme = !!(r.why || r.usage || r.tree || (r.langbar && r.langbar.length));
+      var actions = (hasReadme ? "<button class='btn btn-sm' type='button' data-view='"+i+"'>View</button>" : "")+
+        "<button class='btn btn-sm' type='button' data-readme='"+i+"'>README</button>"+
+        (r.live ? "<a class='btn btn-sm' href='"+safeUrl(r.live)+"' target='_blank' rel='noopener'>Live ↗</a>" : "")+
+        "<a class='btn btn-sm' href='"+safeUrl(url)+"' target='_blank' rel='noopener'>GitHub ↗</a>";
+      var logo = window.AOC_LOGOS ? AOC_LOGOS.build(r.logo || r.name) : '';
+      if(logo) el.className += ' has-logo';
+      el.innerHTML =
+        "<div class='rhead'>"+logo+"<h3>"+esc(r.name)+"</h3></div>"+
+        (r.desc ? "<p class='desc'>"+esc(r.desc)+"</p>" : "")+
+        (topics ? "<div class='chips'>"+topics+"</div>" : "")+
+        (stat ? "<div class='meta'>"+stat+"</div>" : "")+
+        "<div class='acts'>"+actions+"</div>";
+      grid.appendChild(el);
+    });
+  }
+
+  /* signals */
+  function renderSignals(sigs){
+    var feed = $('#signalFeed'); feed.innerHTML='';
+    if(!sigs.length){ feed.innerHTML="<li class='state'>No sayings yet.</li>"; return; }
+    sigs.forEach(function(s,i){
+      var li = document.createElement('li');
+      // a saying is its text, with an optional author; date and tag only show if they were filled in
+      var when = s.ago||s.date;
+      li.innerHTML =
+        ((when||s.tag) ? "<div class='meta'>"+(when?"<time datetime='"+esc(s.date||'')+"'>"+esc(when)+"</time>":"")+(s.tag?"<span>"+esc(s.tag)+"</span>":"")+"</div>" : "")+
+        "<p dir='auto'>"+inlineMd(s.text||'')+"</p>"+
+        (s.by ? "<cite>"+esc(s.by)+"</cite>" : "");
+      feed.appendChild(li);
+    });
+  }
+
+  // every section shows six items at a time; a "< 1/3 >" pager under it turns the pages
+  var PER_PAGE = 6, pageNo = {};
+  function paginate(key, hostSel, itemSel, label){
+    var host = $(hostSel); if(!host) return;
+    var items = Array.prototype.slice.call(document.querySelectorAll(itemSel));
+    var old = document.getElementById('pg-'+key); if(old) old.parentNode.removeChild(old);
+    var pages = Math.ceil(items.length/PER_PAGE);
+    if(pages < 2) return;
+    var nav = document.createElement('nav'); nav.className='pager'; nav.id='pg-'+key; nav.setAttribute('aria-label', label+' pages');
+    nav.innerHTML = "<button type='button' data-d='-1' aria-label='Previous page'>&lt;</button><span aria-live='polite'></span><button type='button' data-d='1' aria-label='Next page'>&gt;</button>";
+    host.parentNode.insertBefore(nav, host.nextSibling);
+    var btn = nav.querySelectorAll('button'), out = nav.querySelector('span');
+    var lists = host.matches('ol.posts') ? [host] : Array.prototype.slice.call(host.querySelectorAll('ol.posts'));
+    function show(p, jump){
+      p = Math.max(0, Math.min(pages-1, p)); pageNo[key] = p;
+      items.forEach(function(el,i){ el.hidden = Math.floor(i/PER_PAGE) !== p; });
+      lists.forEach(function(ol){               // numbered lists keep counting across pages
+        var first = -1;
+        for(var i=0;i<ol.children.length;i++){ if(!ol.children[i].hidden){ first = i; break; } }
+        ol.style.counterReset = 'n '+((first<0?0:first) + (+ol.getAttribute('data-base')||0));
+        if(ol!==host) ol.hidden = first<0;
+      });
+      out.textContent = (p+1)+'/'+pages;
+      btn[0].disabled = p===0; btn[1].disabled = p===pages-1;
+      if(jump){ var sec = host.closest('section'); if(sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({block:'start'}); }
+      queueSaying();
+    }
+    nav.addEventListener('click', function(e){ var b = e.target.closest('button'); if(b && !b.disabled) show(pageNo[key] + (+b.getAttribute('data-d')), true); });
+    show(pageNo[key]||0, false);
+  }
+  function paginateAll(){
+    paginate('work', '#repoGrid', '#repoGrid > .repo', 'Projects');
+    paginate('sayings', '#signalFeed', '#signalFeed > li:not(.state)', 'Sayings');
+    paginate('articles', '#writeWrap', '#writeWrap > .feature, #writeWrap .posts > li', 'Articles');
+    paginate('exhibits', '#exList', '#exList > li:not(.state)', 'Exhibits');
+  }
+
+  // the red marker follows the reader: it sits on whichever saying is nearest the middle of the screen
+  var sayTick = false;
+  function markSaying(){
+    sayTick = false;
+    var mid = window.innerHeight/2;
+    ['#signalFeed li', '#writeWrap .feature, #writeWrap .posts li', '#exList li'].forEach(function(sel){
+      var items = Array.prototype.slice.call(document.querySelectorAll(sel));
+      items = items.filter(function(li){ return !li.hidden && li.className!=='state'; });
+      if(!items.length) return;
+      var best = null, bestD = Infinity;
+      items.forEach(function(li){
+        var r = li.getBoundingClientRect(), d = Math.abs((r.top+r.bottom)/2 - mid);
+        if(d < bestD){ bestD = d; best = li; }
+      });
+      items.forEach(function(li){ li.classList.toggle('now', li===best); });
+    });
+  }
+  function queueSaying(){ if(!sayTick){ sayTick = true; requestAnimationFrame(markSaying); } }
+  window.addEventListener('scroll', queueSaying, {passive:true});
+  window.addEventListener('resize', queueSaying);
+
+  /* writing */
+  function renderWriting(items){
+    var wrap = $('#writeWrap'); wrap.innerHTML='';
+    if(!items.length){ wrap.innerHTML="<div class='state'>No articles yet.</div>"; return; }
+    var pinnedIdx = -1;
+    for(var k=0;k<items.length;k++){ if(items[k].pinned){ pinnedIdx=k; break; } }
+    if(pinnedIdx<0) pinnedIdx = 0;
+    var f = items[pinnedIdx];
+    var feat = document.createElement('article');
+    feat.className='feature'; feat.setAttribute('tabindex','0'); feat.setAttribute('role','button');
+    feat.setAttribute('aria-label','Read: '+(f.title||''));
+    feat.dataset.article = pinnedIdx;
+    feat.innerHTML = (f.pinned?PIN:"") +
+      "<span class='no'>01</span>"+
+      "<h3>"+esc(f.title)+"</h3>"+
+      "<p class='dek'>"+esc(f.dek)+"</p>"+
+      "<div class='meta'>"+metaRow(f)+"</div>"+
+      "<span class='go'>Read article →</span>";
+    wrap.appendChild(feat);
+
+    var list = document.createElement('ol'); list.className='posts'; list.setAttribute('data-base','1'); list.style.counterReset='n 1';
+    items.forEach(function(w,i){
+      if(i===pinnedIdx) return;
+      var c = document.createElement('li');
+      c.setAttribute('tabindex','0'); c.setAttribute('role','button');
+      c.setAttribute('aria-label','Read: '+(w.title||''));
+      c.dataset.article = i;
+      c.innerHTML = "<div><b>"+esc(w.title)+"</b><span class='dek'>"+esc(w.dek)+"</span><div class='meta'>"+metaRow(w)+"</div></div>";
+      list.appendChild(c);
+    });
+    if(list.children.length) wrap.appendChild(list);
+  }
+
+  /* exhibits: each one is its own page in this site, so the row is a plain link */
+  function renderExhibits(items){
+    var list = $('#exList'); list.innerHTML='';
+    if(!items.length){ list.innerHTML="<li class='state'>No exhibits yet.</li>"; return; }
+    items.forEach(function(x){
+      var href = /^[\w][\w.\/-]*$/.test(x.href||'') ? x.href : safeUrl(x.href);
+      var meta = [x.kind, x.date].filter(Boolean).map(function(t){ return "<span>"+esc(t)+"</span>"; }).join('');
+      var li = document.createElement('li'); li.className='ex';
+      li.innerHTML = "<div><a href='"+esc(href)+"'><b>"+esc(x.title)+"</b></a>"+
+        (x.dek?"<span class='dek'>"+esc(x.dek)+"</span>":"")+
+        "<div class='meta'>"+meta+"<span class='go'>Open page →</span></div></div>";
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- overlays ---------- */
+  var scrim=$('#scrim'), panel=$('#panel'), pScroll=$('#panelScroll'), pKind=$('#panelKind'), pTitle=$('#panelTitle'), pClose=$('#panelClose');
+  var lastFocus=null;
+  function openPanel(kind,title,html){
+    lastFocus=document.activeElement;
+    pKind.textContent=kind; pTitle.textContent=title; pScroll.innerHTML=html; pScroll.scrollTop=0;
+    scrim.hidden=false; panel.hidden=false; document.body.style.overflow='hidden'; pClose.focus();
+  }
+  function closePanel(){ scrim.hidden=true; panel.hidden=true; pScroll.innerHTML=''; document.body.style.overflow=''; if(lastFocus&&lastFocus.focus)lastFocus.focus(); }
+  scrim.addEventListener('click',closePanel);
+  pClose.addEventListener('click',closePanel);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden)closePanel(); });
+
+  function openArticle(i){
+    var w=(DATA.writing||[])[i]; if(!w) return;
+    var html = "<div class='reader-body frame'>"+
+      (w.pinned?PIN:"")+
+      "<h1>"+esc(w.title)+"</h1>"+
+      "<div class='meta'>"+metaRow(w)+"</div>"+
+      (w.lead?"<p class='lead'>"+inlineMd(w.lead)+"</p><hr>":"")+
+      blockMd(w.body)+
+      "<div class='reader-end'>end of article</div>"+
+    "</div>";
+    openPanel('Article', w.title||'', html);
+    inlineFigures(pScroll);
+  }
+  // Drawings kept in this site's img/ folder are inlined, so they take the page's colours
+  // (dark or light) instead of staying a fixed picture. Anything else stays a plain <img>.
+  function inlineFigures(scope){
+    if(!window.DOMPurify) return;
+    Array.prototype.forEach.call(scope.querySelectorAll('.fig img'), function(img){
+      var src = img.getAttribute('src')||'';
+      if(!/^img\/[\w.-]+\.svg$/i.test(src)) return;
+      fetch(src).then(function(r){ if(!r.ok) throw r.status; return r.text(); }).then(function(t){
+        var clean = DOMPurify.sanitize(t, {USE_PROFILES:{svg:true, svgFilters:true}});
+        if(!/<svg/i.test(clean) || !img.parentNode) return;
+        var box = document.createElement('div'); box.innerHTML = clean;
+        var svg = box.querySelector('svg'); if(!svg) return;
+        svg.style.background = '';
+        img.parentNode.replaceChild(svg, img);
+      }).catch(function(){});
+    });
+  }
+  function openRepo(i){
+    var r=(DATA.projects||[])[i]; if(!r) return;
+    var url = r.url ? r.url : (GHBASE+'/'+encodeURIComponent(r.name));
+    var row = function(k,v){ return v ? "<div><dt>"+k+"</dt><dd>"+esc(v)+"</dd></div>" : ""; };
+    var spec = row('Language',r.lang)+row('License',r.license)+row('Build',r.build)+row('Stars',r.stars);
+    var usage = esc(r.usage||'').replace(/^(\s*#.*)$/gm, "<span class='c'>$1</span>");
+    var n = (r.langbar||[]).length;
+    var langbar = (r.langbar||[]).map(function(p,k){ return "<i style='--v:"+(+p[1]||0)+";--o:"+(1-0.7*k/Math.max(1,n-1)).toFixed(2)+"'></i>"; }).join('');
+    var html = "<div class='readme frame'>"+
+      "<h1>"+esc(r.name)+"</h1>"+
+      "<p>"+esc(r.desc)+"</p>"+
+      (spec?"<dl class='spec'>"+spec+"</dl>":"")+
+      (r.why?"<h2>Why it exists</h2><p>"+esc(r.why)+"</p>":"")+
+      (r.usage?"<h2>Using it</h2><pre>"+usage+"</pre>":"")+
+      (r.tree?"<h2>Layout</h2><pre>"+treeHtml(r.tree)+"</pre>":"")+
+      (langbar?"<h2>Languages</h2><div class='share'>"+langbar+"</div>":"")+
+      "<div class='readme-foot'>"+
+        "<a class='btn btn-sm' href='"+safeUrl(url)+"' target='_blank' rel='noopener'>Open on GitHub ↗</a>"+
+        "<button class='btn btn-sm' type='button' id='readmeClose'>Back to projects</button>"+
+      "</div></div>";
+    openPanel('Repository', r.name||'', html);
+    var rc=$('#readmeClose'); if(rc) rc.addEventListener('click',closePanel);
+  }
+  var _readmeTok = 0;
+  function repoSlug(r){
+    if(r.url){ var m=r.url.match(/github\.com\/([^\/]+\/[^\/#?]+)/i); if(m) return m[1].replace(/\/+$/,''); }
+    return (GHBASE.replace(/^https?:\/\/github\.com\//i,'')||'offport') + '/' + r.name;
+  }
+  function openReadme(i){
+    var r=(DATA.projects||[])[i]; if(!r) return;
+    var slug=repoSlug(r), tok=++_readmeTok;
+    openPanel('Readme', r.name+' / README', "<div class='reader-body frame'><div class='state'>Loading README live from github.com/"+esc(slug)+" …</div></div>");
+    fetch('https://api.github.com/repos/'+slug+'/readme', {headers:{'Accept':'application/vnd.github+json'}})
+      .then(function(res){ if(!res.ok) throw res.status; return res.json(); })
+      .then(function(j){
+        if(tok!==_readmeTok || panel.hidden) return;
+        var md=b64decode(j.content);
+        var rawBase=(j.download_url||'').replace(/[^\/]*$/,'');
+        var blobBase='https://github.com/'+slug+'/blob/HEAD/';
+        pScroll.innerHTML="<div class='reader-body frame readme-doc'>"+renderReadme(md, rawBase, blobBase)+"<div class='reader-end'>source · github.com/"+esc(slug)+"</div></div>";
+        pScroll.scrollTop=0;
+      })
+      .catch(function(err){
+        if(tok!==_readmeTok || panel.hidden) return;
+        var priv = (err===404 || err==='404');
+        pScroll.innerHTML="<div class='reader-body frame'><h1>"+esc(r.name)+"</h1>"+
+          "<p class='state"+(priv?'':' err')+"'>"+(priv
+            ? "This repository is private, so its README and screenshots can’t be loaded on a public page."
+            : "Couldn’t load this README from GitHub right now (network or rate limit).")+"</p>"+
+          "<p><a class='btn btn-sm' href='"+safeUrl('https://github.com/'+slug)+"' target='_blank' rel='noopener'>Open on GitHub ↗</a></p></div>";
+      });
+  }
+
+  document.addEventListener('click',function(e){
+    var rm=e.target.closest && e.target.closest('[data-readme]');
+    if(rm){ openReadme(parseInt(rm.getAttribute('data-readme'),10)); return; }
+    var v=e.target.closest && e.target.closest('[data-view]');
+    if(v){ openRepo(parseInt(v.getAttribute('data-view'),10)); return; }
+    var card=e.target.closest && e.target.closest('[data-article]');
+    if(card){ openArticle(parseInt(card.dataset.article,10)); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var card=e.target.closest && e.target.closest('[data-article]');
+    if(card){ e.preventDefault(); openArticle(parseInt(card.dataset.article,10)); }
+  });
+})();
+</script>
+</body>
+</html>

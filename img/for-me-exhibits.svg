@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-label="A table of three exhibits. A, the cute one, 1+1=3, changes the question: wrong. B, the cosmic one, 1+1=11, changes the meaning: wrong. C, the twist, 1+1=10, changes the system and says so out loud: right." style="font-family:var(--mono,'JetBrains Mono',Consolas,monospace);background:var(--bg,#0a0a0b)">
+<defs>
+<filter id="vc-gw" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="vc-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<text x="40" y="52" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">EXHIBIT</text>
+<text x="150" y="52" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">CLAIM</text>
+<text x="246" y="52" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">WHAT IT CHANGES</text>
+<text x="400" y="52" font-size="8.5" font-weight="400" letter-spacing="1.6" text-anchor="end" fill="var(--dim,#8f8c87)">VERDICT</text>
+<path d="M40 62H400" stroke="var(--dim,#8f8c87)" stroke-width="1"/>
+<text x="40" y="96" font-size="20" font-weight="700" letter-spacing="0" text-anchor="start" fill="var(--dim,#8f8c87)">A</text>
+<text x="62" y="108" font-size="7.5" font-weight="400" letter-spacing="1.2" text-anchor="start" fill="var(--dim,#8f8c87)">THE CUTE ONE</text>
+<text x="150" y="102" font-size="17" font-weight="500" letter-spacing="0.5" text-anchor="start" fill="var(--ink,#eceae6)">1+1=3</text>
+<text x="246" y="100" font-size="9.5" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">THE QUESTION</text>
+<rect x="382" y="86" width="18" height="18" fill="none" stroke="var(--red,#ff4b3a)" stroke-width="1.6"/><path d="M387.04 91.04L394.96 98.96M394.96 91.04L387.04 98.96" stroke="var(--red,#ff4b3a)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M40 130H400" stroke="var(--line,#3b3936)" stroke-width="1"/>
+<text x="40" y="164" font-size="20" font-weight="700" letter-spacing="0" text-anchor="start" fill="var(--dim,#8f8c87)">B</text>
+<text x="62" y="176" font-size="7.5" font-weight="400" letter-spacing="1.2" text-anchor="start" fill="var(--dim,#8f8c87)">THE COSMIC ONE</text>
+<text x="150" y="170" font-size="17" font-weight="500" letter-spacing="0.5" text-anchor="start" fill="var(--ink,#eceae6)">1+1=11</text>
+<text x="246" y="168" font-size="9.5" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">THE MEANING</text>
+<rect x="382" y="154" width="18" height="18" fill="none" stroke="var(--red,#ff4b3a)" stroke-width="1.6"/><path d="M387.04 159.04L394.96 166.96M394.96 159.04L387.04 166.96" stroke="var(--red,#ff4b3a)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M40 198H400" stroke="var(--line,#3b3936)" stroke-width="1"/>
+<rect x="40" y="199" width="360" height="66" fill="var(--ink,#eceae6)" opacity=".06"/>
+<text x="40" y="232" font-size="20" font-weight="700" letter-spacing="0" text-anchor="start" fill="var(--ink,#eceae6)">C</text>
+<text x="62" y="244" font-size="7.5" font-weight="400" letter-spacing="1.2" text-anchor="start" fill="var(--dim,#8f8c87)">THE TWIST</text>
+<text x="150" y="238" font-size="17" font-weight="500" letter-spacing="0.5" text-anchor="start" fill="var(--ink,#eceae6)">1+1=10</text>
+<text x="246" y="230" font-size="9.5" font-weight="500" letter-spacing="1.6" text-anchor="start" fill="var(--ink,#eceae6)">THE SYSTEM,</text>
+<text x="246" y="244" font-size="9.5" font-weight="500" letter-spacing="1.6" text-anchor="start" fill="var(--ink,#eceae6)">AND SAYS SO</text>
+<rect x="382" y="222" width="18" height="18" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/><path d="M385.96 231.36l3.6 3.6 6.4799999999999995 -7.2" fill="none" stroke="var(--bg,#0a0a0b)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 266H400" stroke="var(--line,#3b3936)" stroke-width="1"/>
+</svg>

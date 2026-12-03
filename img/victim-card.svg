@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-label="A statement for the Victim Card. Apology: waived. Deadline: waived. The fight you started: won. Credit check: none. Limit: none. Total due: 0.00. Paid with tears." style="font-family:var(--mono,'JetBrains Mono',Consolas,monospace);background:var(--bg,#0a0a0b)">
+<defs>
+<filter id="vc-gw" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="vc-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M110 22H330V278L319 268L308 278L297 268L286 278L275 268L264 278L253 268L242 278L231 268L220 278L209 268L198 278L187 268L176 278L165 268L154 278L143 268L132 278L121 268L110 278V22Z" fill="var(--panel,#101012)" stroke="var(--ink,#eceae6)" stroke-width="1.5" filter="url(#vc-gw)"/>
+<rect x="122" y="39" width="8" height="8" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/>
+<text x="138" y="47" font-size="10.5" font-weight="500" letter-spacing="1.2" text-anchor="start" fill="var(--ink,#eceae6)">THE VICTIM CARD</text>
+<text x="314" y="47" font-size="8" font-weight="400" letter-spacing="1" text-anchor="end" fill="var(--dim,#8f8c87)">STATEMENT</text>
+<path d="M126 60H314" stroke="var(--dim,#8f8c87)" stroke-width="1"/>
+<text x="126" y="84" font-size="9" font-weight="400" letter-spacing="1.2" text-anchor="start" fill="var(--dim,#8f8c87)">APOLOGY</text>
+<text x="314" y="84" font-size="9.5" font-weight="500" letter-spacing="1.2" text-anchor="end" fill="var(--ink,#eceae6)">WAIVED</text>
+<path d="M126 92H314" stroke="var(--line,#3b3936)" stroke-width="1" stroke-dasharray="1 4"/>
+<text x="126" y="107" font-size="9" font-weight="400" letter-spacing="1.2" text-anchor="start" fill="var(--dim,#8f8c87)">DEADLINE</text>
+<text x="314" y="107" font-size="9.5" font-weight="500" letter-spacing="1.2" text-anchor="end" fill="var(--ink,#eceae6)">WAIVED</text>
+<path d="M126 115H314" stroke="var(--line,#3b3936)" stroke-width="1" stroke-dasharray="1 4"/>
+<text x="126" y="130" font-size="9" font-weight="400" letter-spacing="1.2" text-anchor="start" fill="var(--dim,#8f8c87)">THE FIGHT YOU STARTED</text>
+<text x="314" y="130" font-size="9.5" font-weight="500" letter-spacing="1.2" text-anchor="end" fill="var(--ink,#eceae6)">WON</text>
+<path d="M126 138H314" stroke="var(--line,#3b3936)" stroke-width="1" stroke-dasharray="1 4"/>
+<text x="126" y="153" font-size="9" font-weight="400" letter-spacing="1.2" text-anchor="start" fill="var(--dim,#8f8c87)">CREDIT CHECK</text>
+<text x="314" y="153" font-size="9.5" font-weight="500" letter-spacing="1.2" text-anchor="end" fill="var(--ink,#eceae6)">NONE</text>
+<path d="M126 161H314" stroke="var(--line,#3b3936)" stroke-width="1" stroke-dasharray="1 4"/>
+<text x="126" y="176" font-size="9" font-weight="400" letter-spacing="1.2" text-anchor="start" fill="var(--dim,#8f8c87)">LIMIT</text>
+<text x="314" y="176" font-size="9.5" font-weight="500" letter-spacing="1.2" text-anchor="end" fill="var(--ink,#eceae6)">NONE</text>
+<path d="M126 184H314" stroke="var(--line,#3b3936)" stroke-width="1" stroke-dasharray="1 4"/>
+<path d="M126 196H314" stroke="var(--dim,#8f8c87)" stroke-width="1"/>
+<text x="126" y="226" font-size="9.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="var(--ink,#eceae6)">TOTAL DUE</text>
+<text x="314" y="230" font-size="28" font-weight="700" letter-spacing="0" text-anchor="end" fill="var(--red,#ff4b3a)" filter="url(#vc-gr)">0.00</text>
+<path d="M0 -11c6 9 9 13 9 18a9 9 0 0 1-18 0c0-5 3-9 9-18z" transform="translate(132 250) scale(.75)" fill="var(--red,#ff4b3a)" filter="url(#vc-gr)"/>
+<text x="146" y="256" font-size="9" font-weight="400" letter-spacing="1.4" text-anchor="start" fill="var(--dim,#8f8c87)">PAID WITH TEARS</text>
+</svg>

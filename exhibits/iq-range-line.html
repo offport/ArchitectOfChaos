@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IQ Range Line</title>
+<meta name="description" content="The IQ scale as one line: eleven bands from lowest to highest, with what each means, the jobs found there and what the research says.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('aoc-mode')==='light')document.documentElement.setAttribute('data-mode','light')}catch(e){}</script>
+<style>
+/* One vertical rail, low scores at the top, high at the bottom; each band is a card hung off the rail.
+   Colours, type and line weights follow the blog's theme (theme.css), in both modes. */
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0b;--panel:#101012;--ink:#eceae6;--dim:#8f8c87;--line:#3b3936;
+  --red:#ff4b3a;--red-soft:rgba(255,75,58,.16);--on-red:#0a0a0b;
+  --glow-w:0 0 14px rgba(255,255,255,.55),0 0 34px rgba(255,255,255,.18);
+  --glow-r:0 0 12px rgba(255,75,58,.6);
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --body:var(--mono);
+  --gut:max(16px,env(safe-area-inset-left,0px));
+}
+:root[data-mode="light"]{
+  color-scheme:light;
+  --bg:#f2f0eb;--panel:#e8e5de;--ink:#151517;--dim:#66635e;--line:#cbc7bf;
+  --red:#d42a1b;--red-soft:rgba(212,42,27,.1);--on-red:#ffffff;
+  --glow-w:0 3px 12px rgba(0,0,0,.22);
+  --glow-r:0 0 10px rgba(212,42,27,.28);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink)}
+b,strong{font-weight:500}
+:focus-visible{outline:1px solid var(--red);outline-offset:3px}
+::selection{background:var(--red);color:var(--bg)}
+.wrap{max-width:900px;margin:0 auto;padding:0 var(--gut) 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+ul{padding:0;list-style:none}
+
+/* top bar, as on the blog's other standalone pages */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.top a{text-decoration:none;color:var(--dim)}
+.top a:hover{color:var(--ink)}
+.mode{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1px solid var(--line);color:var(--dim);padding:5px 10px;cursor:pointer}
+.mode:hover{color:var(--ink);border-color:var(--dim)}
+
+/* intro */
+.intro{display:flex;flex-direction:column;gap:14px}
+.tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center}
+.tag::before{content:"";width:8px;height:8px;background:var(--red);box-shadow:var(--glow-r);flex:none}
+h1{font-size:clamp(25px,6.4vw,36px);line-height:1.15;letter-spacing:.04em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red);text-shadow:var(--glow-r)}
+.lede{max-width:64ch;color:var(--dim)}
+.lede strong{color:var(--ink)}
+
+/* overview chart */
+.chart{border:1px solid var(--line);padding:14px 12px 10px}
+.chart h2{font-size:11px;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);padding:0 4px 8px}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 4px 2px;font-size:11px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border:1px solid var(--dim);display:inline-block}
+
+/* rail: the same hairline and square nodes as the blog's timeline */
+.rail{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:30px}
+.rail::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:1px;background:var(--line)}
+.cap{position:relative;font-size:11px;line-height:1;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.cap::before{content:"";position:absolute;left:-27px;top:-1px;width:13px;height:13px;background:var(--red);box-shadow:var(--glow-r)}
+.band{position:relative;border:1px solid var(--line)}
+.band:hover{border-color:var(--dim)}
+.band::before{/* node on the rail */
+  content:"";position:absolute;left:-28px;top:20px;width:13px;height:13px;z-index:1;
+  background:var(--ink);box-shadow:var(--glow-w);
+}
+.band::after{content:"";position:absolute;left:-15px;top:26px;width:14px;height:1px;background:var(--line)}
+.head{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;padding:14px 14px 12px;border-bottom:1px solid var(--line)}
+.range{font-size:clamp(24px,7vw,34px);font-weight:500;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tagline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.label{border:1px solid var(--red);color:var(--red);font-size:10.5px;line-height:1.5;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:1px 8px}
+.share{font-size:12px;color:var(--dim)}
+.mini{width:118px;height:auto;display:block}
+.dis{padding:9px 14px;border-bottom:1px solid var(--line);background:var(--red-soft);font-size:12.5px}
+.dis strong{display:block;font-size:10.5px;line-height:1.6;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr;gap:0}
+.sec{padding:12px 14px 14px;border-bottom:1px dashed var(--line);min-width:0}
+.sec:last-child{border-bottom:0}
+.sec h3{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:9px}
+.sec h3 svg{width:12px;height:12px;flex:none}
+.sec li{position:relative;padding-left:14px;overflow-wrap:anywhere;font-size:13px}
+.sec li + li{margin-top:5px}
+.sec li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:1px;background:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips li{padding:2px 8px;border:1px solid var(--line);font-size:12px}
+.chips li + li{margin-top:0}
+.chips li::before{display:none}
+.k{display:inline-block;font-size:9.5px;line-height:1.5;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);color:var(--dim);padding:0 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+
+.foot{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px;color:var(--dim);font-size:12px;max-width:70ch}
+.foot strong{color:var(--ink)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 12px}
+.keys .k{margin-left:0;margin-right:6px}
+.back{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.back a{color:var(--dim);text-decoration:none}
+.back a:hover{color:var(--ink)}
+
+@media (min-width:760px){
+  body{font-size:14.5px}
+  .wrap{padding-bottom:72px;gap:36px}
+  .rail{padding-left:44px;gap:28px}
+  .rail::before{left:14px}
+  .band::before{left:-36px}
+  .cap::before{left:-36px}
+  .band::after{left:-23px;width:22px}
+  .grid{grid-template-columns:1fr 1fr}
+  .sec{border-bottom:1px dashed var(--line)}
+  .sec:nth-child(odd){border-right:1px dashed var(--line)}
+  .sec:nth-last-child(-n+2){border-bottom:0}
+  .mini{width:170px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a href="../index.html#exhibits">← The Architect of Chaos</a>
+    <button class="mode" id="mode" type="button">Light</button>
+  </div>
+
+  <header class="intro">
+    <p class="tag">Exhibit</p>
+    <h1>Eleven bands, <em>one line.</em></h1>
+    <p class="lede">IQ scores are scaled so the average is <strong>100</strong> and each step of <strong>15</strong> is one standard deviation. The line below runs from the lowest band at the top to the highest at the bottom. Jobs listed are ones that still employ people today.</p>
+  </header>
+
+  <section class="chart" aria-label="Bell curve of IQ scores with the eleven bands marked">
+    <h2>Where everyone sits</h2>
+    <svg id="overview" viewBox="0 0 360 190" role="img" aria-label="Normal distribution of IQ, mean 100, with band edges every 15 points from 25 to 160"></svg>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--red)"></i>68% score 85 to 115</span>
+      <span><i class="sw" style="background:var(--red-soft)"></i>Tails: about 2% under 70, 2% over 130</span>
+    </div>
+  </section>
+
+  <main class="rail" id="rail">
+    <div class="cap">Low end</div>
+  </main>
+
+  <footer class="foot">
+    <div class="keys">
+      <span><span class="k">Tested</span>documented test result</span>
+      <span><span class="k">Self-reported</span>the person's own claim</span>
+      <span><span class="k">Reported</span>secondhand, unverified</span>
+      <span><span class="k">Estimate</span>guessed from achievements</span>
+      <span><span class="k">Fiction</span>invented character</span>
+    </div>
+    <p><strong>How to read the famous names.</strong> Almost no celebrity score is verified. Einstein never took an IQ test. Treat every name as an illustration of the band, never as a measurement of the person.</p>
+    <p><strong>About the bands.</strong> Population shares for 70 and above come from the normal curve. Every share on this page is a share of all people. Below 70 the figures come from clinical counts: about 1 in 100 people is diagnosed with intellectual disability, and of those roughly 85% are mild, 10% moderate, 3–4% severe and 1–2% profound. A diagnosis of intellectual disability also needs real-life difficulties with daily skills, and severity is now graded on those skills more than on the score.</p>
+    <p><strong>A score is an average of a group, never a ceiling for a person.</strong> Drive, health, personality and opportunity move people a long way from what their band predicts.</p>
+    <p class="back"><a href="../index.html#exhibits">← The Architect of Chaos</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg";
+
+  var BANDS=[
+    {r:"Under 25",lo:10,hi:25,label:"Profound",dis:"Everyone who scores here has a profound intellectual disability.",share:"About 1 in 7,000 of all people",
+     traits:["Little or no speech; communicates through sound, gesture and expression","Needs help with eating, washing and moving around","Often has epilepsy, sensory or mobility conditions as well"],
+     jobs:["Paid work is rare","Day programmes","Single-step tasks with one-to-one support"],
+     famous:[["None. Scores this low are medical records, never public facts",""]],
+     science:["A clear biological cause, such as a genetic condition or a brain injury around birth, is found in most cases","Learning still happens through repetition and routine","Round-the-clock support is lifelong, and life expectancy is shorter"]},
+    {r:"25–40",lo:25,hi:40,label:"Severe",dis:"Everyone who scores here has a severe intellectual disability.",share:"About 1 in 3,000 of all people",
+     traits:["Speaks in single words or short phrases, often learned late","Learns basic self-care with long practice","Understands routines, familiar people and simple requests"],
+     jobs:["Folding laundry","Wiping tables","Sorting and simple packing","Watering plants"],
+     famous:[["None with a public score",""]],
+     science:["Usually has an identifiable medical cause","Self-care, safety habits and some signs or words can be taught","Works best under close supervision in a familiar setting"]},
+    {r:"40–55",lo:40,hi:55,label:"Moderate",dis:"Nearly everyone who scores here has a moderate intellectual disability.",share:"About 1 in 1,000 of all people",
+     traits:["Holds simple conversations","Reaches roughly a second-grade level in reading and number work","Handles daily routines; needs help with money, travel and health decisions"],
+     jobs:["Packaging and labelling","Simple assembly","Recycling sorting","Document shredding","Trolley collection"],
+     famous:[["No verified public scores. See the note under 55–70",""]],
+     science:["Many people with Down syndrome score in this band or the next","Supported jobs with a coach lead to better pay and more social contact than sheltered workshops","Most live with family or in supported housing"]},
+    {r:"55–70",lo:55,hi:70,label:"Mild",dis:"Most people who score here and also struggle with daily-living skills are diagnosed with a mild intellectual disability. A low score alone is not a diagnosis.",share:"About 1 in 120 of all people",
+     traits:["Fluent everyday speech; often not noticed until school","Can reach about a sixth-grade academic level","Lives independently or nearly so; struggles with contracts, budgets and abstract planning"],
+     jobs:["Dishwashing and food prep","Hotel housekeeping","Janitorial work","Shelf stocking","Car washing","Farm and garden work"],
+     famous:[["Chris Burke, Zack Gottsagen and Sofía Jirau built public careers with Down syndrome, which usually falls in the mild or moderate band. Their scores are not public",""]],
+     science:["Usually no single cause; many small genetic effects combine with environment","The score alone is not a diagnosis: daily-living difficulties are required too","Job success depends more on reliability and social skills than on the number"]},
+    {r:"70–85",lo:70,hi:85,label:"Borderline",share:"13.6%, about 1 in 7",
+     traits:["Learns best by demonstration and repetition","Finishes school with effort; written instructions and forms are hard","Manages daily life; most hold jobs"],
+     jobs:["Warehouse picking","Factory line work","Cleaning","Kitchen and fast-food work","Site labouring","Landscaping","Delivery driving"],
+     famous:[["Muhammad Ali, 78 on the US Army qualifying test in 1964","Tested"],["Forrest Gump, 75","Fiction"]],
+     science:["Not a diagnosis, and usually no support services apply","US law bars enlistment for the lowest tenth of scorers on the military aptitude test, which lands near IQ 80–83","Project 100,000 (1966–71) inducted low scorers anyway; they fared worse in service and afterwards","A UK survey found the 70–99 group the least happy, mostly through lower income and poorer health"]},
+    {r:"85–100",lo:85,hi:100,label:"Low average",share:"34.1%, about 1 in 3",
+     traits:["Fully independent in every area of life","Prefers practical, hands-on learning to theory","Finishes secondary school; vocational training suits well"],
+     jobs:["Truck and bus driving","Retail","Cooking","Machine operation","Care work","Hairdressing","Building trades"],
+     famous:[["Nobody advertises an average score. Many athletes, actors and politicians sit in the two middle bands",""],["Andy Warhol, 86, often quoted","Reported"]],
+     science:["Together with the next band this is two-thirds of humanity","IQ predicts job performance only moderately (correlations around 0.3 to 0.5)","Conscientiousness and experience close most of the gap in routine work"]},
+    {r:"100–115",lo:100,hi:115,label:"High average",share:"34.1%, about 1 in 3",
+     traits:["Comfortable with written material and multi-step reasoning","Typical range for university graduates today","Learns new job skills from manuals and courses"],
+     jobs:["Nursing","Policing","Electrician","Technician","Sales","Office administration","Primary teaching"],
+     famous:[["Statistically, most famous people you can name. None publish a score of 105",""]],
+     science:["100 is the average by definition; tests are re-normed to keep it there","Flynn effect: raw scores rose about 3 points per decade through the 20th century, so the average person today would have looked bright in 1950","The rise has stalled or reversed in several rich countries"]},
+    {r:"115–130",lo:115,hi:130,label:"Bright",share:"13.6%, about 1 in 7",
+     traits:["Picks up abstract ideas quickly","Does well at university with ordinary effort","Typical range for the professions"],
+     jobs:["Engineering","Accounting","Law","Pharmacy","Management","Software development","Secondary teaching"],
+     famous:[["Richard Feynman, 125 on a school test","Self-reported"],["James Watson, about 122","Self-reported"],["William Shockley, under Terman's 135 cut-off","Tested"],["John F. Kennedy, 119","Reported"]],
+     science:["Three Nobel laureates sit in this band: world-changing work does not need a genius score","Shockley and Luis Alvarez were both rejected from Terman's gifted study, then won Nobel Prizes in physics","Creativity and persistence start to matter more than extra points"]},
+    {r:"130–145",lo:130,hi:145,label:"Gifted",share:"2.1%, about 1 in 47",
+     traits:["Learns far faster than classmates; often bored in standard schooling","Spots patterns and errors others miss","Qualifies for Mensa (top 2%)"],
+     jobs:["Medicine","Research science","University teaching","Senior engineering","Judging","Quantitative finance"],
+     famous:[["Garry Kasparov, 135 in testing arranged by Der Spiegel","Tested"],["Richard Nixon, 143","Reported"]],
+     science:["Terman followed 1,500 such children for life: healthier, wealthier and better adjusted than average","None of them won a Nobel Prize","Large modern datasets find less anxiety here than average, not more"]},
+    {r:"145–160",lo:145,hi:160,label:"Highly gifted",share:"0.13%, about 1 in 770",
+     traits:["Masters complex fields years ahead of schedule","Finds few intellectual peers at school","Often reads as intense, fast-talking, impatient with slow reasoning"],
+     jobs:["The same jobs as the band above, usually at the front of the field","Mathematics","Theoretical science","Founding and leading companies"],
+     famous:[["Jordan Peterson, in excess of 150","Self-reported"],["Albert Einstein, about 160; never tested","Estimate"],["Stephen Hawking, about 160; never disclosed","Estimate"],["Bill Gates, from a 1590 SAT","Estimate"]],
+     science:["No ceiling effect: in the SMPY study, the top quarter of the top 1% earned more doctorates and patents than the bottom quarter","Leta Hollingworth put the socially optimal range at 125–155; above it, children struggle to find friends who think alike","That isolation fades in adulthood, when people choose their own company"]},
+    {r:"160+",lo:160,hi:190,label:"Exceptional",share:"0.003%, about 1 in 31,500",
+     traits:["Child prodigy level: university material in primary-school years","Extreme gap between thinking and age-mates","Adult lives vary widely, from Fields Medals to ordinary jobs"],
+     jobs:["No job needs it","Mathematics and theoretical physics attract many","Plenty choose quiet, ordinary careers"],
+     famous:[["Terence Tao, extraordinary childhood scores; adult figures are extrapolated","Tested"],["Marilyn vos Savant, 228 from a childhood ratio score","Reported"],["Christopher Langan, 195","Reported"],["Kim Ung-yong, 210","Reported"],["William Sidis, 250–300, no record exists","Estimate"]],
+     science:["Standard tests stop at about 160; there are too few people to calibrate beyond it","Record scores come from old childhood ratio formulas that inflate; Guinness retired the category in 1990","Hollingworth's children above 180 had real social difficulty when young","A score this high predicts ability, not achievement"]}
+  ];
+
+  var ICONS={
+    traits:'<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>',
+    jobs:'<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="4" width="12" height="9" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="1" width="4" height="3" fill="currentColor"/></svg>',
+    famous:'<svg viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,1 9,5 13,5.5 10,8.5 11,13 7,10.8 3,13 4,8.5 1,5.5 5,5" fill="currentColor"/></svg>',
+    science:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 L1 9 L5 9 L5 5 L9 5 L9 1 L13 1 L13 13 Z" fill="currentColor"/></svg>'
+  };
+
+  function el(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    for(var k in attrs){n.setAttribute(k,attrs[k]);}
+    if(parent){parent.appendChild(n);}
+    return n;
+  }
+  function pdf(iq){var z=(iq-100)/15;return Math.exp(-0.5*z*z);}
+  var MIN=25,MAX=175;
+  function clamp(v){return Math.max(MIN,Math.min(MAX,v));}
+
+  // Build an area path under the curve between two IQ values.
+  function area(a,b,X,Y,base){
+    a=clamp(a);b=clamp(b);
+    var d="M"+X(a).toFixed(1)+" "+base;
+    for(var q=a;q<=b;q+=1){d+=" L"+X(q).toFixed(1)+" "+Y(q).toFixed(1);}
+    d+=" L"+X(b).toFixed(1)+" "+Y(b).toFixed(1)+" L"+X(b).toFixed(1)+" "+base+" Z";
+    return d;
+  }
+  function line(X,Y){
+    var d="";
+    for(var q=MIN;q<=MAX;q+=1){d+=(q===MIN?"M":" L")+X(q).toFixed(1)+" "+Y(q).toFixed(1);}
+    return d;
+  }
+
+  // Overview chart
+  (function(){
+    var svg=document.getElementById("overview");
+    var L=14,R=346,base=150,top=14;
+    var X=function(q){return L+(q-MIN)/(MAX-MIN)*(R-L);};
+    var Y=function(q){return base-pdf(q)*(base-top);};
+    // faint grid
+    [0.25,0.5,0.75,1].forEach(function(f){
+      el("line",{x1:L,x2:R,y1:base-f*(base-top),y2:base-f*(base-top),stroke:"var(--line)","stroke-width":0.5,"stroke-dasharray":"2 4",opacity:0.5},svg);
+    });
+    el("path",{d:area(MIN,MAX,X,Y,base),fill:"var(--red-soft)"},svg);
+    el("path",{d:area(85,115,X,Y,base),fill:"var(--red)"},svg);
+    el("path",{d:line(X,Y),fill:"none",stroke:"var(--ink)","stroke-width":1.2,"stroke-linejoin":"round"},svg);
+    el("line",{x1:L,x2:R,y1:base,y2:base,stroke:"var(--ink)","stroke-width":1},svg);
+    [25,40,55,70,85,100,115,130,145,160,175].forEach(function(q){
+      var x=X(q);
+      el("line",{x1:x,x2:x,y1:base,y2:base+5,stroke:"var(--ink)","stroke-width":1},svg);
+      if(q>MIN&&q<MAX){
+        el("line",{x1:x,x2:x,y1:Y(q),y2:base,stroke:q===100?"var(--on-red)":"var(--ink)","stroke-width":q===100?1.5:0.8,"stroke-dasharray":q===100?"":"2 2",opacity:q===100?1:0.6},svg);
+      }
+      var t=el("text",{x:x,y:base+17,"text-anchor":"middle","font-size":9,"font-family":"var(--body)","font-weight":q===100?700:400,fill:q===100?"var(--red)":"var(--ink)"},svg);
+      t.textContent=q;
+    });
+    var cap=el("text",{x:X(100),y:base+32,"text-anchor":"middle","font-size":8.5,"font-family":"var(--body)",fill:"var(--dim)","letter-spacing":1},svg);
+    cap.textContent="IQ SCORE";
+    var avg=el("text",{x:X(100),y:top+38,"text-anchor":"middle","font-size":9,"font-family":"var(--body)","font-weight":700,fill:"var(--on-red)"},svg);
+    avg.textContent="AVG";
+  })();
+
+  // Mini curve per band
+  function mini(b){
+    var svg=document.createElementNS(NS,"svg");
+    svg.setAttribute("viewBox","0 0 120 50");
+    svg.setAttribute("class","mini");
+    svg.setAttribute("role","img");
+    svg.setAttribute("aria-label","Position of the "+b.r+" band on the bell curve");
+    var L=3,R=117,base=42,top=4;
+    var X=function(q){return L+(q-MIN)/(MAX-MIN)*(R-L);};
+    var Y=function(q){return base-pdf(q)*(base-top);};
+    el("path",{d:area(MIN,MAX,X,Y,base),fill:"var(--red-soft)"},svg);
+    el("path",{d:area(b.lo,b.hi,X,Y,base),fill:"var(--red)"},svg);
+    el("path",{d:line(X,Y),fill:"none",stroke:"var(--ink)","stroke-width":1},svg);
+    el("line",{x1:L,x2:R,y1:base,y2:base,stroke:"var(--ink)","stroke-width":1},svg);
+    // marker under the axis so tail bands stay visible
+    var a=X(clamp(b.lo)),z=X(clamp(b.hi));
+    el("rect",{x:a,y:base+3,width:Math.max(z-a,3),height:4,fill:"var(--red)"},svg);
+    return svg;
+  }
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function list(items,cls){
+    return '<ul'+(cls?' class="'+cls+'"':'')+'>'+items.map(function(i){return "<li>"+esc(i)+"</li>";}).join("")+"</ul>";
+  }
+  function sec(key,title,inner){
+    return '<section class="sec"><h3>'+ICONS[key]+title+'</h3>'+inner+'</section>';
+  }
+
+  var rail=document.getElementById("rail");
+  BANDS.forEach(function(b){
+    var art=document.createElement("article");
+    art.className="band";
+    var fam='<ul>'+b.famous.map(function(f){
+      return "<li>"+esc(f[0])+(f[1]?'<span class="k">'+esc(f[1])+"</span>":"")+"</li>";
+    }).join("")+"</ul>";
+    art.innerHTML=
+      '<div class="head"><div><div class="range">'+esc(b.r)+'</div>'+
+      '<div class="tagline"><span class="label">'+esc(b.label)+'</span><span class="share">'+esc(b.share)+'</span></div></div>'+
+      '<div class="fig"></div></div>'+
+      (b.dis?'<p class="dis"><strong>Intellectual disability range</strong>'+esc(b.dis)+'</p>':'')+
+      '<div class="grid">'+
+        sec("traits","Characteristics",list(b.traits))+
+        sec("jobs","Common jobs",list(b.jobs,"chips"))+
+        sec("famous","Famous people",fam)+
+        sec("science","What science says",list(b.science))+
+      '</div>';
+    art.querySelector(".fig").appendChild(mini(b));
+    rail.appendChild(art);
+  });
+  var end=document.createElement("div");
+  end.className="cap";
+  end.textContent="High end";
+  rail.appendChild(end);
+
+  // Light and dark: shares the blog's setting
+  var root=document.documentElement,btn=document.getElementById("mode");
+  function label(){btn.textContent=root.getAttribute("data-mode")==="light"?"Dark":"Light";}
+  btn.addEventListener("click",function(){
+    var light=root.getAttribute("data-mode")!=="light";
+    if(light){root.setAttribute("data-mode","light");}else{root.removeAttribute("data-mode");}
+    try{localStorage.setItem("aoc-mode",light?"light":"dark");}catch(e){}
+    label();
+  });
+  label();
+})();
+</script>
+</body>
+</html>

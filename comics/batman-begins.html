@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Batman Begins: nine lessons on fear</title>
+<meta name="description" content="Batman Begins read through Jung and the hero myth, as a short comic: nine lessons on fear.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('aoc-mode')==='light')document.documentElement.setAttribute('data-mode','light')}catch(e){}</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0b;--panel:#101012;--ink:#eceae6;--dim:#8f8c87;--line:#3b3936;
+  --red:#ff4b3a;--red-soft:rgba(255,75,58,.16);
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+}
+:root[data-mode="light"]{
+  color-scheme:light;
+  --bg:#f2f0eb;--panel:#e8e5de;--ink:#151517;--dim:#66635e;--line:#cbc7bf;
+  --red:#d42a1b;--red-soft:rgba(212,42,27,.1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14.5px;line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink)}
+svg{display:block;width:100%;height:auto}
+h1,h2{font-weight:500;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:1px solid var(--red);outline-offset:3px}
+main{max-width:760px;margin:0 auto;padding:0 var(--gut) 80px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.top a{text-decoration:none;color:var(--dim)}
+.top a:hover{color:var(--ink)}
+.mode{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1px solid var(--line);color:var(--dim);padding:5px 10px;cursor:pointer}
+.mode:hover{color:var(--ink);border-color:var(--dim)}
+
+.frame{position:relative;padding:22px 20px;
+  background:
+    linear-gradient(var(--dim),var(--dim)) top left/22px 1px no-repeat,
+    linear-gradient(var(--dim),var(--dim)) top left/1px 22px no-repeat,
+    linear-gradient(var(--dim),var(--dim)) top right/22px 1px no-repeat,
+    linear-gradient(var(--dim),var(--dim)) top right/1px 22px no-repeat,
+    linear-gradient(var(--dim),var(--dim)) bottom left/22px 1px no-repeat,
+    linear-gradient(var(--dim),var(--dim)) bottom left/1px 22px no-repeat,
+    linear-gradient(var(--dim),var(--dim)) bottom right/22px 1px no-repeat,
+    linear-gradient(var(--dim),var(--dim)) bottom right/1px 22px no-repeat}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+.cover{margin-top:34px}
+.cover h1{font-size:clamp(28px,7vw,46px);line-height:1.1;letter-spacing:-.01em;margin:10px 0 8px}
+.cover .sub{color:var(--dim);max-width:52ch}
+.cover .art{margin:22px -20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.key{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:12px;color:var(--dim)}
+.key i{width:10px;height:10px;background:var(--red);box-shadow:0 0 10px var(--red-soft),0 0 6px var(--red)}
+
+.strip{margin-top:64px}
+.strip header{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.strip .no{font-size:12px;color:var(--dim);letter-spacing:.14em}
+.strip h2{font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pn{margin:0;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+.pn figcaption{border-top:1px solid var(--line);padding:10px 12px 12px;font-size:12.5px;line-height:1.55;background:var(--bg);flex:1}
+.lesson{margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;padding:16px 20px}
+.lesson p{font-size:15.5px;font-weight:400;line-height:1.5}
+
+.end{margin-top:64px}
+.end .art{border:1px solid var(--line);background:var(--panel)}
+.end p{margin-top:16px;font-size:17px;font-weight:400;text-align:center;text-wrap:balance}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+
+@media (max-width:640px){
+  .panels{grid-template-columns:1fr}
+  .lesson{grid-template-columns:1fr;gap:4px}
+  .strip{margin-top:48px}
+}
+
+/* drawing classes */
+.s{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:var(--dim);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.r{fill:none;stroke:var(--red);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dash{stroke-dasharray:4 5}
+.f{fill:var(--ink)}
+.df{fill:var(--dim)}
+.rf{fill:var(--red)}
+.bgf{fill:var(--panel)}
+.far{opacity:.38}
+.glow{filter:drop-shadow(0 0 5px var(--red))}
+:root[data-mode="light"] .glow{filter:none}
+.t{fill:var(--ink);font-family:var(--mono);font-size:10px;font-weight:400}
+.td{fill:var(--dim);font-family:var(--mono);font-size:9px;letter-spacing:.12em}
+.tr{fill:var(--red);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em}
+</style>
+</head>
+<body>
+
+<!-- shared shapes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="bat" d="M0,-3l2,-3l1,3q4,-4 9,-2q-3,1 -3,5q-3,-3 -5,0q-2,-3 -4,2q-2,-5 -4,-2q-2,-3 -5,0q0,-4 -3,-5q5,-2 9,2l1,-3z"/>
+    <g id="man"><circle cx="0" cy="-34" r="5"/><path d="M-6,-27h12l2,16h-3l-1,11h-3l-1,-9l-1,9h-3l-1,-11h-3z"/></g>
+    <g id="caped"><path d="M-5,-38l1,-5l2,4h4l2,-4l1,5v7l4,2l6,29q-3,-3 -5,0q-3,-3 -5,0q-3,-3 -5,0q-3,-3 -5,0q-3,-3 -5,0q-3,-3 -5,0l6,-29l4,-2z"/><path class="bgf" d="M0,-16l3,15q-3,-2 -6,0zM-3.6,-36.6h2.6v1.3h-2.6zM1,-36.6h2.6v1.3h-2.6z"/></g>
+    <path id="city" d="M0,0v-30h18v-14h14v24h10v-44h16v-10h6v10h4v50h14v-28h20v-20h12v36h16v-52h8v-12h4v12h10v58h14v-26h18v-16h14v30h10v-22h12v30h10v24z"/>
+  </defs>
+</svg>
+
+<main>
+  <div class="top">
+    <a href="../index.html#exhibits">← The Architect of Chaos</a>
+    <button class="mode" id="mode" type="button">Light</button>
+  </div>
+
+  <section class="cover frame">
+    <div class="tag">A film in nine lessons</div>
+    <h1>Batman Begins</h1>
+    <p class="sub">Nine lessons on fear, read through Jung and the hero myth: what it is, what it does when you run from it, and what it becomes when you walk back in.</p>
+    <div class="art">
+      <svg viewBox="0 0 720 250" role="img" aria-label="A city skyline. Under it a narrow shaft; red bats rise out of it and spread over the city.">
+        <use href="#city" class="df far" transform="translate(0,150)"/>
+        <use href="#city" class="df far" transform="translate(240,150)"/>
+        <use href="#city" class="df far" transform="translate(480,150)"/>
+        <path class="s" d="M0 150H338M382 150H720"/>
+        <rect class="bgf" x="339" y="56" width="42" height="94"/>
+        <path class="d" d="M338 150V250M382 150V250"/>
+        <path class="d" d="M300 172h22M306 196h18M296 222h26M398 178h20M396 204h26M400 230h18"/>
+        <g class="rf glow">
+          <use href="#bat" transform="translate(360,232) scale(1.1)"/>
+          <use href="#bat" transform="translate(352,206) scale(1.3) rotate(-12)"/>
+          <use href="#bat" transform="translate(368,180) scale(1.2) rotate(10)"/>
+          <use href="#bat" transform="translate(358,150) scale(1.6) rotate(-6)"/>
+          <use href="#bat" transform="translate(336,118) scale(1.9) rotate(-18)"/>
+          <use href="#bat" transform="translate(392,104) scale(2.1) rotate(14)"/>
+          <use href="#bat" transform="translate(290,84) scale(2.3) rotate(-24)"/>
+          <use href="#bat" transform="translate(446,66) scale(2.6) rotate(20)"/>
+          <use href="#bat" transform="translate(360,58) scale(2.4)"/>
+          <use href="#bat" transform="translate(226,52) scale(2.8) rotate(-28)"/>
+          <use href="#bat" transform="translate(520,38) scale(3) rotate(24)"/>
+          <use href="#bat" transform="translate(150,30) scale(2.2) rotate(-30)"/>
+          <use href="#bat" transform="translate(604,26) scale(2.3) rotate(30)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="key"><i></i><span>In every panel, red is fear.</span></div>
+  </section>
+
+  <!-- 01 -->
+  <section class="strip">
+    <header><span class="no">01</span><h2>The well</h2></header>
+    <div class="panels">
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A boy in a walled garden, next to a boarded-up hole in the ground.">
+          <path class="d" d="M20 50h200M20 72h200M20 94h200M20 116h200M20 50v110M220 50v110M60 50v22M130 50v22M190 50v22M95 72v22M160 72v22M60 94v22M130 94v22M190 94v22"/>
+          <circle class="s" cx="196" cy="24" r="10"/>
+          <path class="s" d="M0 160H128M172 160H240"/>
+          <path class="d" d="M128 160v40M172 160v40"/>
+          <path class="s" d="M120 151L180 169M120 169L180 151"/>
+          <use href="#man" class="f" transform="translate(82,160) scale(.7)"/>
+        </svg>
+        <figcaption>A sheltered child in a walled garden.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="The boy at the bottom of a deep shaft, with red bats swarming around him.">
+          <path class="s" d="M82 0V184H158V0"/>
+          <path class="d" d="M40 30h24M30 70h30M44 110h22M28 150h34M176 40h26M182 84h30M174 128h24M184 168h28"/>
+          <use href="#man" class="f" transform="translate(120,182) scale(.7)"/>
+          <g class="rf glow">
+            <use href="#bat" transform="translate(104,140) scale(1.2) rotate(-14)"/>
+            <use href="#bat" transform="translate(138,128) scale(1.4) rotate(12)"/>
+            <use href="#bat" transform="translate(118,108) scale(1.7)"/>
+            <use href="#bat" transform="translate(100,84) scale(1.3) rotate(-20)"/>
+            <use href="#bat" transform="translate(140,74) scale(1.5) rotate(18)"/>
+            <use href="#bat" transform="translate(120,48) scale(2)"/>
+            <use href="#bat" transform="translate(102,22) scale(1.3) rotate(-10)"/>
+            <use href="#bat" transform="translate(142,18) scale(1.2) rotate(16)"/>
+          </g>
+        </svg>
+        <figcaption>He falls into the underworld and meets the bats.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A man climbs down a rope into the shaft toward the boy.">
+          <path class="s" d="M82 0V184H158V0"/>
+          <path class="d" d="M40 30h24M30 70h30M44 110h22M28 150h34M176 40h26M182 84h30M174 128h24M184 168h28"/>
+          <path class="s" d="M120 0V78"/>
+          <use href="#man" class="f" transform="translate(120,116)"/>
+          <use href="#man" class="f" transform="translate(120,182) scale(.7)"/>
+          <path class="s" d="M114 158l-4-18M126 158l4-18"/>
+          <g class="rf far">
+            <use href="#bat" transform="translate(98,30) scale(.9) rotate(-16)"/>
+            <use href="#bat" transform="translate(144,48) scale(.8) rotate(14)"/>
+          </g>
+        </svg>
+        <figcaption>His father climbs down and gets him. Order rescues you the first time. The second time, nobody comes.</figcaption>
+      </figure>
+    </div>
+    <div class="lesson frame"><span class="tag">Lesson</span><p>The thing you most need is found where you least want to look.</p></div>
+  </section>
+
+  <!-- 02 -->
+  <section class="strip">
+    <header><span class="no">02</span><h2>The murder</h2></header>
+    <div class="panels">
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="An opera stage with red bat-like performers; a small head in the audience between two larger ones.">
+          <path class="s" d="M30 22H210V118H30z"/>
+          <path class="d" d="M30 22q22 30 6 96M210 22q-22 30 -6 96"/>
+          <g class="rf glow">
+            <use href="#bat" transform="translate(84,70) scale(2) rotate(-10)"/>
+            <use href="#bat" transform="translate(124,54) scale(2.6)"/>
+            <use href="#bat" transform="translate(164,76) scale(2) rotate(12)"/>
+          </g>
+          <g class="df">
+            <circle cx="40" cy="150" r="7"/><circle cx="68" cy="150" r="7"/><circle cx="172" cy="150" r="7"/><circle cx="200" cy="150" r="7"/>
+            <circle cx="26" cy="178" r="8"/><circle cx="56" cy="178" r="8"/><circle cx="86" cy="178" r="8"/><circle cx="154" cy="178" r="8"/><circle cx="184" cy="178" r="8"/><circle cx="214" cy="178" r="8"/>
+          </g>
+          <circle class="f" cx="98" cy="148" r="8"/><circle class="f" cx="142" cy="148" r="8"/>
+          <circle class="f" cx="120" cy="153" r="5"/>
+        </svg>
+        <figcaption>At the opera the fear comes back. He asks to leave, and the family leaves.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="An alley. Two adult figures lie on the ground; the boy stands alone.">
+          <path class="d" d="M0 0L64 56V200M240 0L176 56V200M64 56H176"/>
+          <path class="d" d="M150 56v-18h14"/><rect class="f" x="162" y="34" width="7" height="7"/>
+          <use href="#man" class="f" transform="translate(96,172) rotate(90)"/>
+          <use href="#man" class="f" transform="translate(166,190) rotate(-90)"/>
+          <use href="#man" class="f" transform="translate(84,160) scale(.7)"/>
+          <g class="s"><circle cx="150" cy="166" r="2"/><circle cx="160" cy="174" r="2"/><circle cx="168" cy="162" r="2"/><circle cx="144" cy="178" r="2"/><circle cx="174" cy="172" r="2"/></g>
+        </svg>
+        <figcaption>In the alley outside, he loses them both.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="The boy stands on a line. Under the line a large red figure, upside down, holds threads tied to him.">
+          <path class="d" d="M0 104H240"/>
+          <use href="#man" class="f" transform="translate(120,104) scale(.9)"/>
+          <use href="#man" class="rf glow" transform="translate(120,104) scale(2.2,-2.2)"/>
+          <path class="r" d="M104 130L113 86M136 130L127 86"/>
+        </svg>
+        <figcaption>His fear made them leave, so his fear and his guilt fuse.</figcaption>
+      </figure>
+    </div>
+    <div class="lesson frame"><span class="tag">Lesson</span><p>Unfaced fear steers your life from underneath.</p></div>
+  </section>
+
+  <!-- 03 -->
+  <section class="strip">
+    <header><span class="no">03</span><h2>Leaving the city</h2></header>
+    <div class="panels">
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A large man speaks across a table to a smaller one: you have never been desperate.">
+          <path class="s" d="M14 16H184V60H62L50 78L50 60H14z"/>
+          <text class="t" x="24" y="34">You've never been</text>
+          <text class="t" x="24" y="50">desperate.</text>
+          <path class="s" d="M88 150H170M98 150v36M160 150v36"/>
+          <path class="d" d="M0 186H240"/>
+          <use href="#man" class="f" transform="translate(50,186) scale(1.9)"/>
+          <use href="#man" class="f" transform="translate(204,186) scale(1.15)"/>
+        </svg>
+        <figcaption>Falcone tells him he is a naive prince. He's right.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A tiny figure on top of a very tall tower, looking down at a small city far below.">
+          <use href="#city" class="df far" transform="translate(0,200) scale(1,.45)"/>
+          <rect class="bgf" x="100" y="34" width="40" height="166"/>
+          <path class="s" d="M100 200V34H140V200"/>
+          <path class="d" d="M110 52h20M110 70h20M110 88h20M110 106h20M110 124h20M110 142h20M110 160h20M110 178h20"/>
+          <use href="#man" class="f" transform="translate(120,34) scale(.55)"/>
+          <path class="d dash" d="M112 26L30 150M128 26L210 150"/>
+        </svg>
+        <figcaption>He has only ever seen the world from the penthouse.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A figure walks away from the city, leaving a coat on the road behind him.">
+          <use href="#city" class="df far" transform="translate(0,150) scale(.5)"/>
+          <path class="s" d="M0 150H240"/>
+          <path class="s" d="M128 150q4-10 12-8q10-2 12 8z"/>
+          <path class="d dash" d="M156 162H186"/>
+          <use href="#man" class="f" transform="translate(196,150)"/>
+          <path class="s" d="M200 90h26M218 82l8 8l-8 8"/>
+        </svg>
+        <figcaption>So he does what the Buddha did, and walks out of the palace.</figcaption>
+      </figure>
+    </div>
+    <div class="lesson frame"><span class="tag">Lesson</span><p>You can't fix a world you've only seen from the penthouse.</p></div>
+  </section>
+
+  <!-- 04 -->
+  <section class="strip">
+    <header><span class="no">04</span><h2>Becoming a criminal</h2></header>
+    <div class="panels">
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A figure carries a stolen crate toward a row of prison bars.">
+          <path class="d" d="M0 170H240"/>
+          <use href="#man" class="f" transform="translate(80,170) scale(1.2)"/>
+          <path class="s" d="M92 126h30v24h-30zM92 126l30 24M122 126l-30 24"/>
+          <path class="s" d="M168 40H232M168 170H232M176 40V170M190 40V170M204 40V170M218 40V170"/>
+        </svg>
+        <figcaption>He steals. He starves. He ends up in a cell.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A small figure in front of a light casts a much larger shadow on the wall.">
+          <path class="d" d="M0 176H240"/>
+          <rect class="f" x="14" y="150" width="9" height="9"/>
+          <path class="d dash" d="M24 152L130 44M24 158L206 176"/>
+          <use href="#man" class="df far" transform="translate(172,176) scale(3.3)"/>
+          <use href="#man" class="f" transform="translate(70,176) scale(1.1)"/>
+        </svg>
+        <figcaption>He discovers he can steal, fight and hurt people.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A figure with a raised fist stops above a man on the ground.">
+          <path class="d" d="M0 176H240"/>
+          <use href="#man" class="df" transform="translate(140,176) rotate(90)"/>
+          <use href="#man" class="f" transform="translate(96,176) scale(1.3)"/>
+          <path class="s" style="stroke-width:4" d="M104 140L126 118"/>
+          <rect class="f" x="122" y="108" width="11" height="11"/>
+          <path class="d" d="M142 96a22 22 0 0 1 8 30M152 86a36 36 0 0 1 12 48"/>
+        </svg>
+        <figcaption>Only then does his restraint count as virtue.</figcaption>
+      </figure>
+    </div>
+    <div class="lesson frame"><span class="tag">Lesson</span><p>A harmless man isn't good, he's just harmless.</p></div>
+  </section>
+
+  <!-- 05 -->
+  <section class="strip">
+    <header><span class="no">05</span><h2>Ra's al Ghul</h2></header>
+    <div class="panels">
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A tall teacher hands a sword to a student, below a temple on a mountain.">
+          <path class="d" d="M0 150L60 70L96 112L150 34L240 150"/>
+          <path class="s" d="M136 34h28M140 34v-12h20v12M134 22h32"/>
+          <path class="d" d="M0 186H240"/>
+          <use href="#man" class="f" transform="translate(84,186) scale(1.6)"/>
+          <use href="#man" class="f" transform="translate(160,186) scale(1.2)"/>
+          <path class="s" d="M100 152H146M108 146v12"/>
+        </svg>
+        <figcaption>On the mountain he finds a teacher: the father who demands everything.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="The teacher points the student at a kneeling prisoner: execute him.">
+          <path class="s" d="M14 14H124V44H58L50 62L50 44H14z"/>
+          <text class="t" x="24" y="33">Execute him.</text>
+          <path class="d" d="M0 186H240"/>
+          <use href="#man" class="f" transform="translate(48,186) scale(1.6)"/>
+          <use href="#man" class="f" transform="translate(120,186) scale(1.2)"/>
+          <path class="s" d="M130 154H176M138 148v12"/>
+          <use href="#man" class="df" transform="translate(204,186) scale(1,.62)"/>
+        </svg>
+        <figcaption>Justice with the mercy removed. Gotham is corrupt, so burn it, as with the flood or Sodom.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="The student has dropped the sword and stands between the teacher and the prisoner: no.">
+          <path class="s" d="M118 80H166V108H140L132 122L132 108H118z"/>
+          <text class="t" x="131" y="98">No.</text>
+          <path class="d" d="M0 186H240"/>
+          <use href="#man" class="df" transform="translate(40,186) scale(1.6)"/>
+          <use href="#man" class="f" transform="translate(122,186) scale(1.2)"/>
+          <path class="s" d="M66 190H112M74 184v12"/>
+          <use href="#man" class="df" transform="translate(204,186) scale(1,.62)"/>
+        </svg>
+        <figcaption>Bruce refuses to execute the prisoner.</figcaption>
+      </figure>
+    </div>
+    <div class="lesson frame"><span class="tag">Lesson</span><p>That refusal is the line between using your shadow and being possessed by it.</p></div>
+  </section>
+
+  <!-- 06 -->
+  <section class="strip">
+    <header><span class="no">06</span><h2>Scarecrow and Falcone</h2></header>
+    <div class="panels">
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A figure with a sack over its head holds a clipboard; red vapour rises from its hand.">
+          <path class="d" d="M0 186H240"/>
+          <use href="#man" class="f" transform="translate(104,186) scale(2)"/>
+          <path class="s bgf" d="M91 109l5-6l9 3l9-4l4 9l-2 16l-6 6l-11 1l-7-6z" style="fill:var(--panel)"/>
+          <path class="s" d="M97 113l4 4M101 113l-4 4M108 113l4 4M112 113l-4 4M97 126h15M100 123v6M104 123v6M108 123v6"/>
+          <path class="s" d="M150 132h30v40h-30zM157 144h16M157 152h16M157 160h10"/>
+          <g class="r glow"><path d="M124 150q10-10 0-22q-10-12 2-24q10-10 0-22"/><path d="M134 144q8-8 2-18q-8-12 4-22"/></g>
+        </svg>
+        <figcaption>Scarecrow is the intellect that studies fear in order to rule by it.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A large man holds red threads that run down to four small people, each standing by a house.">
+          <use href="#man" class="f" transform="translate(120,84) scale(1.9)"/>
+          <path class="d" d="M0 186H240"/>
+          <g class="r glow"><path d="M105 63L34 156M105 63L90 156M135 63L146 156M135 63L202 156"/></g>
+          <g class="f">
+            <use href="#man" transform="translate(34,186) scale(.7)"/><use href="#man" transform="translate(90,186) scale(.7)"/>
+            <use href="#man" transform="translate(146,186) scale(.7)"/><use href="#man" transform="translate(202,186) scale(.7)"/>
+          </g>
+          <g class="s">
+            <path d="M46 186v-12l8-7l8 7v12z"/><path d="M102 186v-12l8-7l8 7v12z"/><path d="M158 186v-12l8-7l8 7v12z"/><path d="M214 186v-12l8-7l8 7v12z"/>
+          </g>
+        </svg>
+        <figcaption>Falcone rules everyone who has something to lose.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A red box marked fear with an arrow to a box marked obedience, above a row of bowed figures on red threads.">
+          <rect class="r glow" x="18" y="28" width="66" height="30"/>
+          <text class="tr" x="51" y="47" text-anchor="middle">FEAR</text>
+          <path class="s" d="M92 43h32M116 36l8 7l-8 7"/>
+          <rect class="s" x="132" y="28" width="92" height="30"/>
+          <text class="t" x="178" y="47" text-anchor="middle" style="letter-spacing:.1em">OBEDIENCE</text>
+          <path class="d" d="M0 186H240"/>
+          <g class="r"><path d="M51 58L40 152M51 58L80 152M51 58L120 152M51 58L160 152M51 58L200 152"/></g>
+          <g class="df">
+            <use href="#man" transform="translate(40,186) scale(.8)"/><use href="#man" transform="translate(80,186) scale(.8)"/><use href="#man" transform="translate(120,186) scale(.8)"/><use href="#man" transform="translate(160,186) scale(.8)"/><use href="#man" transform="translate(200,186) scale(.8)"/>
+          </g>
+        </svg>
+        <figcaption>Two men, one lever.</figcaption>
+      </figure>
+    </div>
+    <div class="lesson frame"><span class="tag">Lesson</span><p>Whoever holds your fear holds you.</p></div>
+  </section>
+
+  <!-- 07 -->
+  <section class="strip">
+    <header><span class="no">07</span><h2>Coming back</h2></header>
+    <div class="panels">
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A figure with a pack on his back walks toward the city.">
+          <use href="#city" class="df far" transform="translate(120,150) scale(.5)"/>
+          <path class="s" d="M0 150H240"/>
+          <path class="d dash" d="M8 162H40"/>
+          <use href="#man" class="f" transform="translate(64,150)"/>
+          <rect class="s" x="48" y="122" width="10" height="16" style="fill:var(--panel)"/>
+          <path class="s" d="M20 90h26M38 82l8 8l-8 8"/>
+        </svg>
+        <figcaption>The hero returns with what he found.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="Cross-section: a house on the surface, and under it a cave reached by the old well shaft, where a figure works among calm bats.">
+          <path class="s" d="M0 66H240"/>
+          <path class="s" d="M84 66V32H170V66M74 32L127 8L180 32"/>
+          <path class="d" d="M100 44h12v12h-12zM142 44h12v12h-12z"/>
+          <path class="s" d="M36 100Q18 150 50 188H192Q224 150 204 100Q120 78 36 100z" style="fill:var(--bg)"/>
+          <path class="d" d="M38 66V98M56 66V94"/>
+          <text class="td" x="8" y="58">THE WELL</text>
+          <use href="#man" class="f" transform="translate(112,188)"/>
+          <path class="s" d="M140 170h36M146 170v18M170 170v18"/>
+          <g class="f">
+            <use href="#bat" transform="translate(84,112) scale(.8)"/><use href="#bat" transform="translate(124,104) scale(.8)"/><use href="#bat" transform="translate(162,110) scale(.8)"/><use href="#bat" transform="translate(190,124) scale(.7)"/>
+          </g>
+        </svg>
+        <figcaption>He builds his base in the cave under the house, the exact place he fell.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A caped, eared figure drawn entirely in red.">
+          <path class="d" d="M0 186H240"/>
+          <g class="f far">
+            <use href="#bat" transform="translate(40,50) scale(1.1) rotate(-14)"/><use href="#bat" transform="translate(200,40) scale(1.2) rotate(16)"/><use href="#bat" transform="translate(206,96) scale(.9) rotate(8)"/><use href="#bat" transform="translate(30,108) scale(.9) rotate(-8)"/>
+          </g>
+          <use href="#caped" class="rf glow" transform="translate(120,186) scale(3.4)"/>
+        </svg>
+        <figcaption>He wears the bat. This is voluntary exposure.</figcaption>
+      </figure>
+    </div>
+    <div class="lesson frame"><span class="tag">Lesson</span><p>Become the thing that terrified you, and it starts working for you.</p></div>
+  </section>
+
+  <!-- 08 -->
+  <section class="strip">
+    <header><span class="no">08</span><h2>What comes of fear</h2></header>
+    <div class="panels">
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="Red gas rolls over the city; small figures tumble in the street.">
+          <use href="#city" class="df far" transform="translate(0,164)"/>
+          <path class="d" d="M0 164H240"/>
+          <g class="rf" opacity=".22"><ellipse cx="70" cy="84" rx="64" ry="26"/><ellipse cx="160" cy="68" rx="70" ry="30"/><ellipse cx="120" cy="116" rx="96" ry="24"/></g>
+          <g class="r glow"><path d="M10 96q20-16 40 0t40 0t40 0t40 0t40 0"/><path d="M30 62q18-14 36 0t36 0t36 0t36 0"/><path d="M0 128q20-14 40 0t40 0t40 0t40 0t40 0t40 0"/></g>
+          <g class="f">
+            <use href="#man" transform="translate(40,192) scale(.7) rotate(-28)"/><use href="#man" transform="translate(96,194) scale(.7) rotate(34)"/><use href="#man" transform="translate(150,192) scale(.7) rotate(-40)"/><use href="#man" transform="translate(204,194) scale(.7) rotate(24)"/>
+          </g>
+        </svg>
+        <figcaption>Fear forced on people, the toxin, makes a city tear itself apart.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="One figure walks straight into a swarm of red bats.">
+          <path class="d" d="M0 176H240"/>
+          <path class="d dash" d="M10 186H44"/>
+          <use href="#man" class="f" transform="translate(72,176) scale(1.3)"/>
+          <path class="s" d="M96 140h22M110 133l8 7l-8 7"/>
+          <g class="rf glow">
+            <use href="#bat" transform="translate(150,60) scale(1.6) rotate(-12)"/><use href="#bat" transform="translate(196,44) scale(1.3) rotate(14)"/><use href="#bat" transform="translate(176,92) scale(2)"/><use href="#bat" transform="translate(140,116) scale(1.3) rotate(-18)"/><use href="#bat" transform="translate(206,124) scale(1.6) rotate(16)"/><use href="#bat" transform="translate(166,148) scale(1.4) rotate(-6)"/><use href="#bat" transform="translate(214,84) scale(1.1) rotate(22)"/><use href="#bat" transform="translate(132,82) scale(1) rotate(-22)"/>
+          </g>
+        </svg>
+        <figcaption>Fear faced by choice becomes competence.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A searchlight on a roof throws a red bat onto the clouds; three people look up at it.">
+          <use href="#city" class="df far" transform="translate(0,176) scale(1,.5)"/>
+          <path class="f" opacity=".1" d="M48 158L138 30L204 78z"/>
+          <circle class="s" cx="172" cy="52" r="34"/>
+          <use href="#bat" class="rf glow" transform="translate(172,55) scale(2.5)"/>
+          <path class="s" d="M0 176H240"/>
+          <path class="s" d="M38 176v-16h16v16M42 160l8-8"/>
+          <g class="f"><use href="#man" transform="translate(150,176) scale(.6)"/><use href="#man" transform="translate(176,176) scale(.6)"/><use href="#man" transform="translate(202,176) scale(.6)"/></g>
+        </svg>
+        <figcaption>And then a symbol others can borrow courage from.</figcaption>
+      </figure>
+    </div>
+    <div class="lesson frame"><span class="tag">Lesson</span><p>Fear forced on you breaks you. Fear you choose to face makes you able.</p></div>
+  </section>
+
+  <!-- 09 -->
+  <section class="strip">
+    <header><span class="no">09</span><h2>What fear represents</h2></header>
+    <div class="panels">
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="A map. The left half is drawn in; the right half is blank and marked unknown.">
+          <path class="s" d="M22 24H218V176H22z"/>
+          <path class="d" d="M34 60h56v44H50v54M90 80h26M50 130h44"/>
+          <g class="f"><rect x="40" y="40" width="7" height="7"/><rect x="96" y="56" width="7" height="7"/><rect x="60" y="112" width="7" height="7"/><rect x="100" y="140" width="7" height="7"/></g>
+          <path class="d dash" d="M128 24V176"/>
+          <text class="td" x="173" y="104" text-anchor="middle">UNKNOWN</text>
+        </svg>
+        <figcaption>Fear is the unknown.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="The same map with a red X in the blank half and a red dashed route leading to it.">
+          <path class="s" d="M22 24H218V176H22z"/>
+          <path class="d" d="M34 60h56v44H50v54M90 80h26M50 130h44"/>
+          <g class="f"><rect x="40" y="40" width="7" height="7"/><rect x="96" y="56" width="7" height="7"/><rect x="60" y="112" width="7" height="7"/><rect x="100" y="140" width="7" height="7"/></g>
+          <path class="d dash" d="M128 24V176"/>
+          <path class="r dash" d="M116 80q30-4 34 20t18 20"/>
+          <path class="r glow" style="stroke-width:3.5" d="M164 110l20 20M184 110l-20 20"/>
+        </svg>
+        <figcaption>It is also a map.</figcaption>
+      </figure>
+      <figure class="pn">
+        <svg viewBox="0 0 240 200" role="img" aria-label="Under the red X a shaft goes down. A figure climbs down a ladder toward red bats at the bottom.">
+          <path class="r glow" style="stroke-width:3.5" d="M110 26l20 20M130 26l-20 20"/>
+          <path class="s" d="M0 70H92M148 70H240"/>
+          <path class="d" d="M92 70V200M148 70V200"/>
+          <path class="s" d="M108 56V200M132 56V200M108 76h24M108 94h24M108 112h24M108 130h24M108 148h24M108 166h24M108 184h24"/>
+          <use href="#man" class="f" transform="translate(120,138)"/>
+          <g class="rf glow"><use href="#bat" transform="translate(104,180) scale(.9) rotate(-12)"/><use href="#bat" transform="translate(138,188) scale(.9) rotate(12)"/><use href="#bat" transform="translate(120,194) scale(.8)"/></g>
+        </svg>
+        <figcaption>It marks the spot where you're underdeveloped.</figcaption>
+      </figure>
+    </div>
+    <div class="lesson frame"><span class="tag">Lesson</span><p>Fear is the unknown, and also a map.</p></div>
+  </section>
+
+  <section class="end">
+    <div class="art">
+      <svg viewBox="0 0 720 230" role="img" aria-label="The well again, now with a ladder. A figure climbs down on purpose toward the red bats.">
+        <use href="#city" class="df far" transform="translate(30,60) scale(.5)"/>
+        <use href="#city" class="df far" transform="translate(570,60) scale(.5)"/>
+        <path class="s" d="M0 60H326M394 60H720"/>
+        <path class="d" d="M326 60V230M394 60V230"/>
+        <path class="d" d="M270 90h30M260 130h36M274 170h26M262 208h34M420 96h30M426 138h36M418 180h28M428 214h32"/>
+        <path class="s" d="M346 40V230M374 40V230M346 66h28M346 86h28M346 106h28M346 126h28M346 146h28M346 166h28M346 186h28M346 206h28"/>
+        <use href="#man" class="f" transform="translate(360,128) scale(1.1)"/>
+        <g class="rf glow">
+          <use href="#bat" transform="translate(338,176) scale(1.1) rotate(-14)"/><use href="#bat" transform="translate(382,186) scale(1.2) rotate(12)"/><use href="#bat" transform="translate(360,204) scale(1.5)"/><use href="#bat" transform="translate(340,220) scale(1) rotate(-8)"/><use href="#bat" transform="translate(380,218) scale(1) rotate(10)"/>
+        </g>
+      </svg>
+    </div>
+    <p>The first time, you fall.<br>The second time, you climb down on purpose.</p>
+  </section>
+
+  <footer>
+    A reading of the film through Jung and the hero myth. Drawings are original symbols, made in code.
+    · <a href="../index.html">The Architect of Chaos</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var b=document.getElementById('mode'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-mode')==='light'?'Dark':'Light'}
+  b.addEventListener('click',function(){
+    var light=r.getAttribute('data-mode')!=='light';
+    if(light)r.setAttribute('data-mode','light');else r.removeAttribute('data-mode');
+    try{localStorage.setItem('aoc-mode',light?'light':'dark')}catch(e){}
+    label();
+  });
+  label();
+})();
+</script>
+</body>
+</html>

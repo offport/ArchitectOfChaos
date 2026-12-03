@@ -1,0 +1,57 @@
+// Project logos for the cards on the home page.
+// One 48 x 48 drawing per project, in the site's own line style: thin square strokes in the
+// ink colour, with one part in the accent red (class "a" for a red stroke, "af" for a red fill).
+// They are inlined, so they follow the dark and light themes through theme.css (.plogo).
+// A project picks its logo by name, or by a "logo" key in content.json.
+(function (root) {
+  var L = {
+    // a tower with floors, and a bolt through it
+    powertower:
+      '<path d="M15 42V15l9-9 9 9v27z"/><path d="M15 24h5M28 24h5M15 33h5M28 33h5"/>' +
+      '<path class="a" d="M26 14l-5 11h6l-5 11"/>',
+    // two people, one nudging the other
+    nudge:
+      '<circle cx="13" cy="24" r="7"/><circle cx="35" cy="24" r="7"/>' +
+      '<path class="a" d="M20 24h8M25 20.5l3.5 3.5-3.5 3.5"/>' +
+      '<path d="M8 40h10M30 40h10"/>',
+    // a fingerprint, with one idea at its core
+    headprint:
+      '<path d="M8 34V24a16 16 0 0 1 32 0v10"/><path d="M13 38V24a11 11 0 0 1 22 0v14"/>' +
+      '<path d="M18 41V24a6 6 0 0 1 12 0v17"/><path class="a" d="M24 24v18"/>',
+    // a globe, its meridian, and the hands of a clock
+    meridian:
+      '<circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="7.5" ry="17"/><path d="M7 24h34"/>' +
+      '<path class="a" d="M24 24V12M24 24l8 5"/>',
+    // the Markdown mark: an M and a down arrow
+    markdownpad:
+      '<path d="M5 11h38v26H5z"/><path d="M11 31V17l6 7 6-7v14"/>' +
+      '<path class="a" d="M33 17v13M28 25.5l5 5 5-5"/>',
+    // a cut crystal
+    kryptoniteprofile:
+      '<path d="M9 18l8-10h14l8 10-15 24z"/><path d="M9 18h30M17 8l-2 10 9 24M31 8l2 10-9 24"/>' +
+      '<path class="a" d="M17 8l7 10 7-10"/>',
+    // a planet and its ring
+    atlas:
+      '<circle cx="24" cy="24" r="10"/>' +
+      '<path d="M14.6 27.4C8 30 4.3 32.7 5 34.6c1 2.8 10.4 1.3 20.9-2.5S44 22.9 43 20.2c-.7-1.9-5.2-1.8-11.3-.3"/>' +
+      '<circle class="af" cx="39" cy="10" r="2.5"/>',
+    // books on a shelf, one of them the one you are reading
+    shelf:
+      '<path d="M5 41h38"/><path d="M9 41V13h6v28M15 41V9h7v32"/><path class="a" d="M22 41V16h6v25"/>' +
+      '<path d="M30.5 41l-5.8-24.3 5.8-1.4L37 41"/>',
+    // a key, and the swap
+    rebind:
+      '<path d="M7 7h34v34H7z"/><path d="M12 11h24v22H12z"/>' +
+      '<path class="a" d="M17 18.5h14M27.5 15l3.5 3.5-3.5 3.5M31 26h-14M20.5 22.5L17 26l3.5 3.5"/>'
+  };
+
+  function key(name) { return String(name || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function has(name) { return Object.prototype.hasOwnProperty.call(L, key(name)); }
+  function build(name) {
+    var k = key(name);
+    if (!Object.prototype.hasOwnProperty.call(L, k)) return "";
+    return '<svg class="plogo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + L[k] + "</svg>";
+  }
+
+  root.AOC_LOGOS = { build: build, has: has, keys: function () { return Object.keys(L); } };
+})(typeof window !== "undefined" ? window : this);

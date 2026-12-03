@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-label="A countdown in five boxes, 5 4 3 2 1, each brighter than the last, then a red arrow into a red box that says GO." style="font-family:var(--mono,'JetBrains Mono',Consolas,monospace);background:var(--bg,#0a0a0b)">
+<defs>
+<filter id="vc-gw" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="vc-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<text x="38" y="100" font-size="10" font-weight="400" letter-spacing="1.6" text-anchor="start" fill="var(--dim,#8f8c87)">HESITATION</text>
+<text x="406" y="100" font-size="10" font-weight="500" letter-spacing="1.6" text-anchor="end" fill="var(--red,#ff4b3a)">ACTION</text>
+<rect x="38" y="118" width="44" height="44" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1"/><text x="60" y="149" font-size="24" font-weight="500" letter-spacing="0" text-anchor="middle" fill="var(--dim,#8f8c87)">5</text>
+<rect x="100" y="118" width="44" height="44" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1"/><text x="122" y="149" font-size="24" font-weight="500" letter-spacing="0" text-anchor="middle" fill="var(--dim,#8f8c87)">4</text>
+<rect x="162" y="118" width="44" height="44" fill="none" stroke="var(--ink,#eceae6)" stroke-width="1.5"/><text x="184" y="149" font-size="24" font-weight="500" letter-spacing="0" text-anchor="middle" fill="var(--ink,#eceae6)">3</text>
+<rect x="224" y="118" width="44" height="44" fill="none" stroke="var(--ink,#eceae6)" stroke-width="1.5"/><text x="246" y="149" font-size="24" font-weight="500" letter-spacing="0" text-anchor="middle" fill="var(--ink,#eceae6)">2</text>
+<rect x="286" y="118" width="44" height="44" fill="var(--ink,#eceae6)" filter="url(#vc-gw)"/><text x="308" y="149" font-size="24" font-weight="700" letter-spacing="0" text-anchor="middle" fill="var(--bg,#0a0a0b)">1</text>
+<path d="M336 140H352M346 133l7 7-7 7" fill="none" stroke="var(--red,#ff4b3a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#vc-gr)"/>
+<rect x="362" y="118" width="44" height="44" fill="var(--red,#ff4b3a)" filter="url(#vc-gr)"/><text x="384" y="146" font-size="15" font-weight="700" letter-spacing="1" text-anchor="middle" fill="var(--bg,#0a0a0b)">GO</text>
+<path d="M38 190H406M38 186v8M99 186v8M160 186v8M221 186v8M283 186v8M344 186v8M405 186v8" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1"/>
+<text x="222" y="214" font-size="9" font-weight="400" letter-spacing="1.6" text-anchor="middle" fill="var(--dim,#8f8c87)">FIVE SECONDS, THEN MOVE</text>
+</svg>
