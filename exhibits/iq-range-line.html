@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IQ Range Line</title>
 <meta name="description" content="The IQ scale as one line: eleven bands from lowest to highest, with what each means, the jobs found there and what the research says.">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
@@ -48,6 +48,11 @@ ul{padding:0;list-style:none}
 .top a:hover{color:var(--ink)}
 .mode{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1px solid var(--line);color:var(--dim);padding:5px 10px;cursor:pointer}
 .mode:hover{color:var(--ink);border-color:var(--dim)}
+/* the bar stays on screen, clears the phone's notch and has finger-sized tap areas */
+.top{position:sticky;top:0;z-index:50;background:var(--bg);margin:0 calc(var(--gut) * -1);padding:max(8px,env(safe-area-inset-top,0px)) var(--gut) 8px}
+.top a{display:inline-flex;align-items:center;min-height:44px;padding-right:14px}
+.mode{min-height:40px;min-width:72px;padding:5px 14px}
+.top a,.mode{touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:1}
 
 /* intro */
 .intro{display:flex;flex-direction:column;gap:14px}
