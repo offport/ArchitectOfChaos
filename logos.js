@@ -5,6 +5,18 @@
 // A project picks its logo by name, or by a "logo" key in content.json.
 (function (root) {
   var L = {
+    // a folder, with one file lifted out of it
+    filedeck:
+      '<path d="M5 13h14l4 5h20v22H5z"/><path d="M5 24h38"/>' +
+      '<path class="a" d="M27 6h10l4 4v10H27z"/>',
+    // a film frame and the arrow that pulls it down
+    vidgrab:
+      '<path d="M5 9h38v24H5z"/><path d="M11 9v24M37 9v24M5 15h6M5 27h6M37 15h6M37 27h6"/>' +
+      '<path class="a" d="M24 14v22M18 30l6 6 6-6"/><path d="M12 42h24"/>',
+    // a hash sign struck on an anvil
+    hashforge:
+      '<path d="M6 32h36l-4 5H10z"/><path d="M14 37v5M34 37v5"/>' +
+      '<path class="a" d="M19 6l-3 20M30 6l-3 20M13 12h22M12 20h22"/>',
     // a dumbbell: two pairs of plates, and the bar that takes the load
     muscledeck:
       '<path d="M9 16v16M15 11v26M33 11v26M39 16v16"/><path d="M4 24h5M39 24h5"/>' +
