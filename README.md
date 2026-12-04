@@ -1,5 +1,7 @@
 # The Architect of Chaos
 
+**Live site:** https://offport.github.io/architect-of-chaos/
+
 A personal site: projects, sayings, articles and single-page exhibits.
 
 It is a static site with no build step and no server. `index.html` reads everything it
