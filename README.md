@@ -1,6 +1,6 @@
 # The Architect of Chaos
 
-**Live site:** https://offport.github.io/architect-of-chaos/
+**Live site:** https://offport.github.io/ArchitectOfChaos/
 
 A personal site: projects, sayings, articles and single-page exhibits.
 

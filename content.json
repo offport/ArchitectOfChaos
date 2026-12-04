@@ -98,8 +98,8 @@
         "reading",
         "offline"
       ],
-      "url": "https://github.com/offport/shelf",
-      "live": "https://offport.github.io/shelf/",
+      "url": "https://github.com/offport/Shelf",
+      "live": "https://offport.github.io/Shelf/",
       "lang": "HTML",
       "langColor": "#e34c26"
     },
@@ -111,8 +111,8 @@
         "3d",
         "interactive"
       ],
-      "url": "https://github.com/offport/atlas",
-      "live": "https://offport.github.io/atlas/",
+      "url": "https://github.com/offport/Atlas",
+      "live": "https://offport.github.io/Atlas/",
       "lang": "HTML",
       "langColor": "#e34c26"
     },
@@ -124,8 +124,8 @@
         "localstorage",
         "offline"
       ],
-      "url": "https://github.com/offport/headprint",
-      "live": "https://offport.github.io/headprint/",
+      "url": "https://github.com/offport/HeadPrint",
+      "live": "https://offport.github.io/HeadPrint/",
       "lang": "HTML",
       "langColor": "#e34c26"
     },
@@ -162,8 +162,8 @@
         "utc",
         "single file"
       ],
-      "url": "https://github.com/offport/meridian",
-      "live": "https://offport.github.io/meridian/",
+      "url": "https://github.com/offport/Meridian",
+      "live": "https://offport.github.io/Meridian/",
       "lang": "HTML",
       "langColor": "#e34c26"
     },
@@ -175,8 +175,8 @@
         "portfolio",
         "encrypted"
       ],
-      "url": "https://github.com/offport/kryptonite-profile",
-      "live": "https://offport.github.io/kryptonite-profile/",
+      "url": "https://github.com/offport/KryptoniteProfile",
+      "live": "https://offport.github.io/KryptoniteProfile/",
       "lang": "HTML",
       "langColor": "#e34c26"
     },
