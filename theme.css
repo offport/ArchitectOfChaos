@@ -205,6 +205,19 @@ a.hm-line:hover .k,a.hm-line:focus-visible .k{color:var(--red)}
 .repo .desc{color:var(--dim);font-size:13px;line-height:1.6;flex:1}
 .repo .acts{display:flex;flex-wrap:wrap;gap:8px}
 .repo .acts .btn{flex:1}
+/* every card the same size on every page: equal rows, the description capped at four lines (full text on hover and in
+   the README), tags on one line, buttons that never wrap, and one common minimum height */
+.repos{grid-auto-rows:1fr}
+.repo{min-height:var(--card-h,300px)}
+.repo .desc{flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;height:calc(1.6em * 4)}
+.repo .desc + *{margin-top:auto}                 /* spare height goes above the tags, not into a fifth line */
+/* one row of tags: a tag that does not fit wraps to a hidden second row instead of being cut mid-word */
+.repo .chips{flex-wrap:wrap;height:22px;overflow:hidden}
+.repo .chips .pill{flex:none}
+.repo .meta{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.repo .acts{flex-wrap:nowrap}
+.repo .acts .btn{white-space:nowrap;min-width:0;padding-left:6px;padding-right:6px;justify-content:center}
+@media (max-width:360px){.repo .acts .btn{letter-spacing:.08em}}
 
 /* ── signals: a timeline, newest lit red ───────────────────────────────── */
 /* pager under a section: < 1/3 > */

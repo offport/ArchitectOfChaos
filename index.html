@@ -308,7 +308,7 @@
       if(logo) el.className += ' has-logo';
       el.innerHTML =
         "<div class='rhead'>"+logo+"<h3>"+esc(r.name)+"</h3></div>"+
-        (r.desc ? "<p class='desc'>"+esc(r.desc)+"</p>" : "")+
+        (r.desc ? "<p class='desc' title='"+esc(r.desc)+"'>"+esc(r.desc)+"</p>" : "")+
         (topics ? "<div class='chips'>"+topics+"</div>" : "")+
         (stat ? "<div class='meta'>"+stat+"</div>" : "")+
         "<div class='acts'>"+actions+"</div>";
