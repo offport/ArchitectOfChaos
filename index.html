@@ -123,7 +123,8 @@
 
   /* ---------- the mark ---------- */
   if(window.AOCMark){
-    $('#brandMark').innerHTML = AOCMark.build({frame:false, w:6, n:1500, glow:false});
+    // the top-left mark: the whole round emblem (dial, attractor, compass) without the lettering or the corner brackets
+    $('#brandMark').innerHTML = AOCMark.build({text:false, brackets:false, w:5, n:6000});
     $('#mark').innerHTML = AOCMark.build({animate:true});
     AOCMark.trace($('#mark'));
   }

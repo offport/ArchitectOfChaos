@@ -106,10 +106,11 @@ main.col{max-width:1013px;margin:0 auto;padding:16px var(--gut) 80px;display:fle
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-18px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
   font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;min-width:0}
-.brand .bm{width:26px;height:27px;flex:none}
-@media (max-width:640px){.brand .bm{width:34px;height:35px}}
+.brand .bm{width:38px;height:38px;flex:none}
+.brand .bm svg{display:block;width:100%;height:100%;overflow:visible}
+@media (max-width:640px){.brand .bm{width:40px;height:40px}}
 /* narrower phones: tighter tracking so the name still fits beside the bigger mark (it ellipsizes only on the smallest) */
-@media (max-width:430px){.brand{letter-spacing:.08em;gap:8px}}
+@media (max-width:430px){.brand{letter-spacing:.05em;gap:7px}}
 .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mode{flex:none;display:flex;gap:8px;align-items:center;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;
   color:var(--dim);background:var(--bg);border:1px solid var(--line);padding:7px 10px;cursor:pointer}

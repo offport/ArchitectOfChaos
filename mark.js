@@ -26,7 +26,8 @@
   var FIXED = { ink: "#eceae6", red: "#f01818", dim: "#8f8c87", line: "#3b3936", bg: "#0a0a0b", hot: "#ffe9e4" };
   var uid = 0;
 
-  /* opts: frame (brackets, the ticked dial, grid), text (wordmark + numeral), w (stroke weight
+  /* opts: frame (brackets, the ticked dial, grid), brackets (false = the dial without the corner brackets),
+     text (wordmark + numeral), w (stroke weight
      multiplier for small sizes), n (trajectory points), bg (paint the ground),
      glow, pad (extra margin, for maskable icons), fixed (literal colours, for files),
      animate (trace the attractor in on load). */
@@ -65,8 +66,8 @@
       // the outer ring: the band between the two circles carries the lettering
       s += '<circle cx="200" cy="200" r="194" fill="none" stroke="' + c.dim + '" stroke-width="' + (1.2 * w).toFixed(2) + '"/>';
       s += '<path d="' + t + '" stroke="' + c.dim + '" stroke-width="' + (0.9 * w).toFixed(2) + '" fill="none"/>';
-      // corner brackets
-      s += '<path d="M6 36V6H36M364 6H394V36M394 364V394H364M36 394H6V364" stroke="' + c.dim + '" stroke-width="' + (1.5 * w).toFixed(2) + '" fill="none"/>';
+      // corner brackets (brackets:false leaves just the round emblem, for small marks)
+      if (o.brackets !== false) s += '<path d="M6 36V6H36M364 6H394V36M394 364V394H364M36 394H6V364" stroke="' + c.dim + '" stroke-width="' + (1.5 * w).toFixed(2) + '" fill="none"/>';
       s += '<g fill="' + c.red + '"' + (glow ? ' filter="url(#' + id + 'r)"' : '') + '><rect x="16" y="196.5" width="7" height="7"/><rect x="377" y="196.5" width="7" height="7"/></g>';
     }
 
