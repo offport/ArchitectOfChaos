@@ -90,18 +90,6 @@
       "langColor": "#3572A5"
     },
     {
-      "name": "HashForge",
-      "desc": "A local hash identification and password-cracking planner for authorized engagements: identify, benchmark, crack with live progress, export a client-ready report.",
-      "topics": [
-        "security",
-        "hashes",
-        "pentest"
-      ],
-      "url": "https://github.com/offport/HashForge",
-      "lang": "Python",
-      "langColor": "#3572A5"
-    },
-    {
       "name": "MuscleDeck",
       "desc": "A 3D muscle atlas: click a muscle to see the exercises that work it, or an exercise to see every muscle it trains and how much.",
       "topics": [
