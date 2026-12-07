@@ -15,7 +15,7 @@
 <script>try{if(localStorage.getItem('aoc-mode')==='light')document.documentElement.setAttribute('data-mode','light')}catch(e){}
 /* ?section=sayings (or projects, articles, exhibits) shows that one section as a page of its own */
 try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|exhibits)(?:&|$)/)||[])[1];if(aocOnly)document.documentElement.setAttribute('data-only',aocOnly)}catch(e){}</script>
-<link rel="stylesheet" href="theme.css?v=26">
+<link rel="stylesheet" href="theme.css?v=27">
 <script src="mark.js?v=25"></script>
 <script src="logos.js?v=26"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js" defer></script>
@@ -367,7 +367,9 @@ try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|e
       lists.forEach(function(ol){               // numbered lists keep counting across pages
         var first = -1;
         for(var i=0;i<ol.children.length;i++){ if(!ol.children[i].hidden){ first = i; break; } }
-        ol.style.counterReset = 'n '+((first<0?0:first) + (+ol.getAttribute('data-base')||0));
+        // articles and exhibits count down: the newest, at the top, carries the highest number
+        ol.style.counterReset = ol.classList.contains('rev') ? 'n '+(ol.children.length - (first<0?0:first) + 1)
+          : 'n '+((first<0?0:first) + (+ol.getAttribute('data-base')||0));
         if(ol!==host) ol.hidden = first<0;
       });
       out.textContent = (p+1)+'/'+pages;
@@ -412,7 +414,8 @@ try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|e
     if(!items.length){ wrap.innerHTML="<div class='state'>No articles yet.</div>"; return; }
     var order = items.map(function(w,i){ return i; });
     order.sort(function(a,b){ return (items[b].pinned?1:0) - (items[a].pinned?1:0) || a-b; });   // a pinned article leads, the rest keep their order
-    var list = document.createElement('ol'); list.className='posts';
+    var list = document.createElement('ol'); list.className='posts rev';
+    list.style.counterReset = 'n '+(items.length+1);
     order.forEach(function(i){
       var w = items[i];
       var c = document.createElement('li');
@@ -427,8 +430,9 @@ try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|e
 
   /* exhibits: each one is its own page in this site, so the row is a plain link */
   function renderExhibits(items){
-    var list = $('#exList'); list.innerHTML='';
+    var list = $('#exList'); list.innerHTML=''; list.classList.remove('rev'); list.style.counterReset='';
     if(!items.length){ list.innerHTML="<li class='state'>No exhibits yet.</li>"; return; }
+    list.classList.add('rev'); list.style.counterReset = 'n '+(items.length+1);
     items.forEach(function(x){
       var href = /^[\w][\w.\/-]*$/.test(x.href||'') ? x.href : safeUrl(x.href);
       var meta = [x.kind, x.date].filter(Boolean).map(function(t){ return "<span>"+esc(t)+"</span>"; }).join('');

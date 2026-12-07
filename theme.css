@@ -263,6 +263,7 @@ a.hm-line:hover .k,a.hm-line:focus-visible .k{color:var(--red)}
 .posts li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:baseline;
   padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .posts li:first-child{border-top:1px solid var(--line)}
+.posts.rev li{counter-increment:n -1}
 .posts li::before{content:counter(n,decimal-leading-zero);font-size:22px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;transition:color .2s ease,text-shadow .2s ease}
 .posts li.now::before{color:var(--red);text-shadow:var(--glow-r)}
 .posts li>div{display:flex;flex-direction:column;gap:6px;min-width:0}
