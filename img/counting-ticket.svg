@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-label="A ticket stamped CLOSED, an arrow, and a severed red connection between two devices floating in the dark." style="font-family:var(--mono,'JetBrains Mono',Consolas,monospace);background:var(--bg,#0a0a0b)">
+<defs>
+<filter id="tk-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+
+<!-- the ticket, stamped closed -->
+<rect x="46" y="96" width="152" height="108" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1.2"/>
+<text x="56" y="116" font-size="8" letter-spacing="1" fill="var(--dim,#8f8c87)">TICKET #4412</text>
+<line x1="46" y1="124" x2="198" y2="124" stroke="var(--line,#3b3936)" stroke-width="1"/>
+<g fill="var(--dim,#8f8c87)" opacity=".42">
+<rect x="58" y="138" width="120" height="4"/><rect x="58" y="150" width="98" height="4"/><rect x="58" y="162" width="112" height="4"/>
+</g>
+<g transform="translate(140,172) rotate(-14)">
+<rect x="-40" y="-16" width="80" height="30" rx="2" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="2"/>
+<text x="0" y="5" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle" fill="var(--dim,#8f8c87)">CLOSED</text>
+</g>
+
+<!-- nothing actually crossed over -->
+<text x="228" y="156" font-size="16" text-anchor="middle" fill="var(--dim,#8f8c87)" opacity=".55">&#8594;</text>
+
+<!-- the thing itself, still broken, floating in the dark -->
+<rect x="282" y="142" width="20" height="18" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1.4"/>
+<rect x="378" y="142" width="20" height="18" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1.4"/>
+<line x1="302" y1="151" x2="330" y2="151" stroke="var(--red,#f01818)" stroke-width="2" filter="url(#tk-gr)"/>
+<line x1="356" y1="151" x2="378" y2="151" stroke="var(--red,#f01818)" stroke-width="2" filter="url(#tk-gr)"/>
+<path d="M340 133 l-8 18 h10 l-8 18" fill="none" stroke="var(--red,#f01818)" stroke-width="2" filter="url(#tk-gr)"/>
+<text x="332" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="var(--red,#f01818)" filter="url(#tk-gr)">&#215;</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-label="A single reared, hooded cobra glowing red, with a small price tag reading PAID hanging from its neck. Two fainter cobras rise behind it in the dark." style="font-family:var(--mono,'JetBrains Mono',Consolas,monospace);background:var(--bg,#0a0a0b)">
+<defs>
+<filter id="ck-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<!-- cobra silhouette, drawn around the origin, head up: wide flared hood, small head on the neck above it, S-body into a coil -->
+<g id="ck-snake">
+  <path d="M0 8 C -46 2 -54 -34 -30 -44 C -14 -50 14 -50 30 -44 C 54 -34 46 2 0 8 Z" fill="currentColor"/>
+  <path d="M-6 -42 C -8 -62 -9 -74 -6 -82 C -3 -90 3 -90 6 -82 C 9 -74 8 -62 6 -42 Z" fill="currentColor"/>
+  <path d="M0 8 C 14 40 -22 54 -6 78 C 6 96 -26 104 -48 104 C -70 105 -70 88 -44 88 C -24 88 -20 100 -30 104" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</defs>
+
+<!-- the ones they bred: fainter cobras rising behind, half-lost in the dark -->
+<g style="color:var(--dim,#8f8c87)" opacity=".34"><use href="#ck-snake" transform="translate(104,196) scale(.58)"/></g>
+<g style="color:var(--dim,#8f8c87)" opacity=".34"><use href="#ck-snake" transform="translate(338,190) scale(.62)"/></g>
+
+<!-- the hero: a live, priced cobra; eyes, tongue and price tag ride with it -->
+<g transform="translate(220,150) scale(.94)">
+  <g style="color:var(--red,#f01818)" filter="url(#ck-gr)"><use href="#ck-snake"/></g>
+  <circle cx="-4" cy="-76" r="2.2" fill="var(--bg,#0a0a0b)"/>
+  <circle cx="4" cy="-76" r="2.2" fill="var(--bg,#0a0a0b)"/>
+  <path d="M0 -90 L0 -101 M0 -101 L-6 -108 M0 -101 L6 -108" fill="none" stroke="var(--red,#f01818)" stroke-width="2" filter="url(#ck-gr)"/>
+  <g transform="translate(52,-12) rotate(14)" style="color:var(--dim,#8f8c87)">
+    <line x1="-20" y1="-12" x2="-2" y2="-3" stroke="currentColor" stroke-width="1.4"/>
+    <rect x="-2" y="-13" width="50" height="25" rx="2" fill="var(--bg,#0a0a0b)" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="6" cy="-1" r="2.4" fill="currentColor"/>
+    <text x="28" y="4" font-size="10" letter-spacing="1.5" text-anchor="middle" fill="currentColor">PAID</text>
+  </g>
+</g>
+</svg>

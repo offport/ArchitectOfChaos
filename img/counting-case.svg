@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-label="A row of six case cells. Five are grey with a check mark. The middle one glows red and holds a watching eye, marked still in." style="font-family:var(--mono,'JetBrains Mono',Consolas,monospace);background:var(--bg,#0a0a0b)">
+<defs>
+<filter id="ca-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="ca-gw" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+
+<!-- five closed cases: checked, grey -->
+<g fill="none" stroke="var(--dim,#8f8c87)">
+<rect x="28" y="110" width="48" height="62" stroke-width="1.2"/>
+<rect x="96" y="110" width="48" height="62" stroke-width="1.2"/>
+<rect x="164" y="110" width="48" height="62" stroke-width="1.2"/>
+<rect x="300" y="110" width="48" height="62" stroke-width="1.2"/>
+<rect x="368" y="110" width="48" height="62" stroke-width="1.2"/>
+</g>
+<g fill="none" stroke="var(--dim,#8f8c87)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="42,142 49,151 63,130"/>
+<polyline points="110,142 117,151 131,130"/>
+<polyline points="178,142 185,151 199,130"/>
+<polyline points="314,142 321,151 335,130"/>
+<polyline points="382,142 389,151 403,130"/>
+</g>
+
+<!-- the one closed on the board, occupied in fact -->
+<rect x="232" y="110" width="48" height="62" fill="var(--red-soft,rgba(240,24,24,.16))" stroke="var(--red,#f01818)" stroke-width="1.6" filter="url(#ca-gr)"/>
+<path d="M240 141 q16 -17 32 0 q-16 17 -32 0 z" fill="none" stroke="var(--red,#f01818)" stroke-width="1.6" filter="url(#ca-gr)"/>
+<circle cx="256" cy="141" r="4.5" fill="var(--red,#f01818)" filter="url(#ca-gw)"/>
+<text x="256" y="190" font-size="8.5" font-weight="700" letter-spacing="1.8" text-anchor="middle" fill="var(--red,#f01818)">STILL IN</text>
+</svg>
