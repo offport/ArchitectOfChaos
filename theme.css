@@ -73,7 +73,14 @@ p{margin:0}
 .stack>*{min-width:0}
 .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0;display:flex;gap:10px;align-items:center}
 .tag::before{content:"";width:8px;height:8px;background:var(--red);box-shadow:var(--glow-r);flex:none}
+.tag{flex-wrap:wrap}
 .tag .side{margin-left:auto;border:1px dashed var(--line);padding:2px 8px;font-size:10.5px;letter-spacing:.14em;white-space:nowrap}
+.tag a.side{margin-left:0;border-style:solid;color:var(--ink);text-decoration:none;padding:5px 9px}
+.tag a.side:hover,.tag a.side:focus-visible{color:var(--red);border-color:var(--red)}
+/* a section opened as its own page: the hero and the other sections step aside */
+html[data-only] #profile{display:none}
+html[data-only=projects] main>section:not(#work),html[data-only=sayings] main>section:not(#sayings),
+html[data-only=articles] main>section:not(#articles),html[data-only=exhibits] main>section:not(#exhibits){display:none}
 .red{color:var(--red);text-shadow:var(--glow-r)}
 .dim{color:var(--dim)}
 h2{font-size:17px;letter-spacing:.12em;text-transform:uppercase}

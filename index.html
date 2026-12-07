@@ -12,8 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('aoc-mode')==='light')document.documentElement.setAttribute('data-mode','light')}catch(e){}</script>
-<link rel="stylesheet" href="theme.css?v=25">
+<script>try{if(localStorage.getItem('aoc-mode')==='light')document.documentElement.setAttribute('data-mode','light')}catch(e){}
+/* ?section=sayings (or projects, articles, exhibits) shows that one section as a page of its own */
+try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|exhibits)(?:&|$)/)||[])[1];if(aocOnly)document.documentElement.setAttribute('data-only',aocOnly)}catch(e){}</script>
+<link rel="stylesheet" href="theme.css?v=26">
 <script src="mark.js?v=25"></script>
 <script src="logos.js?v=26"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js" defer></script>
@@ -28,7 +30,7 @@
    Skipped when arriving at a section (a #link), in the admin preview, and for reduced motion. */
 (function(){
   try{
-    if(!window.AOCMark || location.hash || /[?&]preview=1/.test(location.search)) return;
+    if(!window.AOCMark || location.hash || /[?&]preview=1/.test(location.search) || document.documentElement.hasAttribute('data-only')) return;
     if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var root=document.documentElement, el=document.createElement('div'), gone=false;
     el.className='splash'; el.setAttribute('aria-hidden','true');
@@ -66,7 +68,7 @@
 
 <!-- PROJECTS -->
 <section class="frame stack" id="work">
-  <p class="tag"><span id="secProjTag">Projects</span><span class="side" id="projN"></span></p>
+  <p class="tag"><span id="secProjTag">Projects</span><span class="side" id="projN"></span><a class="side" data-page="projects" href="?section=projects">Open page →</a></p>
   <h2 id="secProjH2">Systems built by me</h2>
   <p class="sec-p" id="secProjP"></p>
   <div class="repos" id="repoGrid"><div class="state">Loading projects…</div></div>
@@ -74,7 +76,7 @@
 
 <!-- SAYINGS -->
 <section class="frame stack" id="sayings">
-  <p class="tag"><span id="secSigTag">Sayings</span><span class="side" id="sigCounter"></span></p>
+  <p class="tag"><span id="secSigTag">Sayings</span><span class="side" id="sigCounter"></span><a class="side" data-page="sayings" href="?section=sayings">Open page →</a></p>
   <h2 id="secSigH2">Short, sharp, deliberate</h2>
   <p class="sec-p" id="secSigP"></p>
   <ol class="tl" id="signalFeed"></ol>
@@ -82,7 +84,7 @@
 
 <!-- ARTICLES -->
 <section class="frame stack" id="articles">
-  <p class="tag"><span id="secWriteTag">Articles</span><span class="side" id="writeN"></span></p>
+  <p class="tag"><span id="secWriteTag">Articles</span><span class="side" id="writeN"></span><a class="side" data-page="articles" href="?section=articles">Open page →</a></p>
   <h2 id="secWriteH2">Reasoned to the end</h2>
   <p class="sec-p" id="secWriteP"></p>
   <div class="stack" id="writeWrap"></div>
@@ -90,7 +92,7 @@
 
 <!-- EXHIBITS: single pages that stand on their own -->
 <section class="frame stack" id="exhibits">
-  <p class="tag"><span id="secExTag">Exhibits</span><span class="side" id="exN"></span></p>
+  <p class="tag"><span id="secExTag">Exhibits</span><span class="side" id="exN"></span><a class="side" data-page="exhibits" href="?section=exhibits">Open page →</a></p>
   <h2 id="secExH2">One page, one idea</h2>
   <p class="sec-p" id="secExP"></p>
   <ol class="posts" id="exList"></ol>
@@ -120,6 +122,18 @@
   var root = document.documentElement;
   var PREVIEW = new URLSearchParams(location.search).has('preview');
   var $ = function(s,c){ return (c||document).querySelector(s); };
+
+  /* ---------- a section as its own page ---------- */
+  var ONLY = root.getAttribute('data-only') || '';
+  (function(){
+    var keep = PREVIEW ? 'preview=1' : '';
+    var home = location.pathname + (keep ? '?'+keep : '');
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-page]'), function(a){
+      if(ONLY){ a.href = home + '#' + a.closest('section').id; a.textContent = '← All sections'; }
+      else a.href = '?section=' + a.getAttribute('data-page') + (keep ? '&'+keep : '');
+    });
+    if(ONLY){ $('.brand').href = home; $('.skip').href = '#' + $('a[data-page="'+ONLY+'"]').closest('section').id; }
+  })();
 
   /* ---------- the mark ---------- */
   if(window.AOCMark){
@@ -236,7 +250,7 @@
     var site = DATA.site||{}, prof = DATA.profile||{}, sec = DATA.sections||{};
     GHBASE = (site.github||'').replace(/\/+$/,'');
 
-    if(site.title) document.title = site.title;
+    if(site.title) document.title = (ONLY && sec[ONLY==='sayings'?'signals':ONLY==='articles'?'writing':ONLY] ? (sec[ONLY==='sayings'?'signals':ONLY==='articles'?'writing':ONLY].tag||ONLY)+' · ' : '') + site.title;
     if(site.name) $('#brandName').textContent = site.name.replace(/([a-z])([A-Z])/g,'$1 $2');
     // hero
     setText('#eyebrow', prof.eyebrow);
@@ -333,8 +347,9 @@
     });
   }
 
-  // every section shows six items at a time; a "< 1/3 >" pager under it turns the pages
-  var PER_PAGE = 6, pageNo = {};
+  // every section shows six items at a time; a "< 1/3 >" pager under it turns the pages.
+  // On a section's own page the whole list shows.
+  var PER_PAGE = ONLY ? 1e9 : 6, pageNo = {};
   function paginate(key, hostSel, itemSel, label){
     var host = $(hostSel); if(!host) return;
     var items = Array.prototype.slice.call(document.querySelectorAll(itemSel));
@@ -366,7 +381,7 @@
   function paginateAll(){
     paginate('work', '#repoGrid', '#repoGrid > .repo', 'Projects');
     paginate('sayings', '#signalFeed', '#signalFeed > li:not(.state)', 'Sayings');
-    paginate('articles', '#writeWrap', '#writeWrap > .feature, #writeWrap .posts > li', 'Articles');
+    paginate('articles', '#writeWrap', '#writeWrap .posts > li', 'Articles');
     paginate('exhibits', '#exList', '#exList > li:not(.state)', 'Exhibits');
   }
 
@@ -375,7 +390,7 @@
   function markSaying(){
     sayTick = false;
     var mid = window.innerHeight/2;
-    ['#signalFeed li', '#writeWrap .feature, #writeWrap .posts li', '#exList li'].forEach(function(sel){
+    ['#signalFeed li', '#writeWrap .posts li', '#exList li'].forEach(function(sel){
       var items = Array.prototype.slice.call(document.querySelectorAll(sel));
       items = items.filter(function(li){ return !li.hidden && li.className!=='state'; });
       if(!items.length) return;
@@ -395,30 +410,16 @@
   function renderWriting(items){
     var wrap = $('#writeWrap'); wrap.innerHTML='';
     if(!items.length){ wrap.innerHTML="<div class='state'>No articles yet.</div>"; return; }
-    var pinnedIdx = -1;
-    for(var k=0;k<items.length;k++){ if(items[k].pinned){ pinnedIdx=k; break; } }
-    if(pinnedIdx<0) pinnedIdx = 0;
-    var f = items[pinnedIdx];
-    var feat = document.createElement('article');
-    feat.className='feature'; feat.setAttribute('tabindex','0'); feat.setAttribute('role','button');
-    feat.setAttribute('aria-label','Read: '+(f.title||''));
-    feat.dataset.article = pinnedIdx;
-    feat.innerHTML = (f.pinned?PIN:"") +
-      "<span class='no'>01</span>"+
-      "<h3>"+esc(f.title)+"</h3>"+
-      "<p class='dek'>"+esc(f.dek)+"</p>"+
-      "<div class='meta'>"+metaRow(f)+"</div>"+
-      "<span class='go'>Read article →</span>";
-    wrap.appendChild(feat);
-
-    var list = document.createElement('ol'); list.className='posts'; list.setAttribute('data-base','1'); list.style.counterReset='n 1';
-    items.forEach(function(w,i){
-      if(i===pinnedIdx) return;
+    var order = items.map(function(w,i){ return i; });
+    order.sort(function(a,b){ return (items[b].pinned?1:0) - (items[a].pinned?1:0) || a-b; });   // a pinned article leads, the rest keep their order
+    var list = document.createElement('ol'); list.className='posts';
+    order.forEach(function(i){
+      var w = items[i];
       var c = document.createElement('li');
       c.setAttribute('tabindex','0'); c.setAttribute('role','button');
       c.setAttribute('aria-label','Read: '+(w.title||''));
       c.dataset.article = i;
-      c.innerHTML = "<div><b>"+esc(w.title)+"</b><span class='dek'>"+esc(w.dek)+"</span><div class='meta'>"+metaRow(w)+"</div></div>";
+      c.innerHTML = "<div><b>"+esc(w.title)+"</b><span class='dek'>"+esc(w.dek)+"</span><div class='meta'>"+(w.pinned?"<span class='pill hot'>Pinned</span>":"")+metaRow(w)+"</div></div>";
       list.appendChild(c);
     });
     if(list.children.length) wrap.appendChild(list);

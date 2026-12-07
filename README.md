@@ -19,6 +19,18 @@ shows from `content.json`.
 | `img/` | Pictures used inside articles. |
 | `exhibits/`, `comics/` | Standalone pages listed under Exhibits. |
 
+## Section pages
+
+Each section can be opened as a page of its own, showing its whole list, through the
+**Open page** link in the section's heading:
+
+```
+?section=projects
+?section=sayings
+?section=articles
+?section=exhibits
+```
+
 ## Run it locally
 
 Any static file server works, for example:
