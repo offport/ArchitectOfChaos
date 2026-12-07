@@ -18,6 +18,7 @@ try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|e
 <link rel="stylesheet" href="theme.css?v=29">
 <script src="mark.js?v=26"></script>
 <script src="logos.js?v=26"></script>
+<script src="share.js?v=1"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.11/purify.min.js" defer></script>
 </head>
@@ -27,10 +28,10 @@ try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|e
 
 <script>
 /* The opening: the mark alone fades in quickly while the square runs one lap of each wing, then the page shows.
-   Skipped when arriving at a section (a #link), in the admin preview, and for reduced motion. */
+   Skipped when arriving at a section (a #link) or an article (?article=), in the admin preview, and for reduced motion. */
 (function(){
   try{
-    if(!window.AOCMark || location.hash || /[?&]preview=1/.test(location.search) || document.documentElement.hasAttribute('data-only')) return;
+    if(!window.AOCMark || location.hash || /[?&](preview=1|article=)/.test(location.search) || document.documentElement.hasAttribute('data-only')) return;
     if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var root=document.documentElement, el=document.createElement('div'), gone=false;
     el.className='splash'; el.setAttribute('aria-hidden','true');
@@ -291,6 +292,7 @@ try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|e
     renderExhibits(DATA.exhibits||[]);
     paginateAll();
     markSaying();
+    openLinked();
 
     // counts
     var np=(DATA.projects||[]).length, ns=(DATA.signals||[]).length, nw=(DATA.writing||[]).length;
@@ -455,7 +457,7 @@ try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|e
     pKind.textContent=kind; pTitle.textContent=title; pScroll.innerHTML=html; pScroll.scrollTop=0;
     scrim.hidden=false; panel.hidden=false; document.body.style.overflow='hidden'; pClose.focus();
   }
-  function closePanel(){ scrim.hidden=true; panel.hidden=true; pScroll.innerHTML=''; document.body.style.overflow=''; if(lastFocus&&lastFocus.focus)lastFocus.focus(); }
+  function closePanel(){ setAddress(null); scrim.hidden=true; panel.hidden=true; pScroll.innerHTML=''; document.body.style.overflow=''; if(lastFocus&&lastFocus.focus)lastFocus.focus(); }
   scrim.addEventListener('click',closePanel);
   pClose.addEventListener('click',closePanel);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden)closePanel(); });
@@ -467,6 +469,22 @@ try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|e
       "<div class='share-qr'><img src='qr/architect-of-chaos-qr-logo-wording-grey.png' width='1080' height='1080' alt='QR code that opens this site'></div>");
   });
 
+  /* every article has an address of its own: ?article=<id>. Opening one shows it in the address bar,
+     and arriving at that address opens the article. */
+  function articleKey(w){ return String(w.id || String(w.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')); }
+  var homeAddress = null;
+  function setAddress(key){
+    try{
+      if(key){ if(homeAddress===null) homeAddress = location.href; history.replaceState(null,'','?article='+encodeURIComponent(key)+(PREVIEW?'&preview=1':'')); }
+      else if(homeAddress!==null){ var h = homeAddress.replace(/([?&])article=[^&#]*&?/,'$1').replace(/[?&](#|$)/,'$1'); homeAddress = null; history.replaceState(null,'',h); }
+    }catch(e){}
+  }
+  function openLinked(){
+    var key = new URLSearchParams(location.search).get('article'); if(!key) return;
+    var list = DATA.writing||[];
+    for(var i=0;i<list.length;i++) if(articleKey(list[i])===key){ openArticle(i); return; }
+  }
+  function shareBlock(u, label){ return window.AOCShare ? AOCShare.block(u, label) : ''; }
   function openArticle(i){
     var w=(DATA.writing||[])[i]; if(!w) return;
     var html = "<div class='reader-body frame'>"+
@@ -476,8 +494,11 @@ try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|e
       (w.lead?"<p class='lead'>"+inlineMd(w.lead)+"</p><hr>":"")+
       blockMd(w.body)+
       "<div class='reader-end'>end of article</div>"+
+      shareBlock(window.AOCShare ? AOCShare.url('?article='+encodeURIComponent(articleKey(w))) : '', 'Share this article')+
     "</div>";
     openPanel('Article', w.title||'', html);
+    setAddress(articleKey(w));
+    if(window.AOCShare) AOCShare.wire(pScroll);
     inlineFigures(pScroll);
   }
   // Drawings kept in this site's img/ folder are inlined, so they take the page's colours
