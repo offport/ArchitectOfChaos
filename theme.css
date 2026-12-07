@@ -115,7 +115,8 @@ main.col{max-width:1013px;margin:0 auto;padding:16px var(--gut) 80px;display:fle
   font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;min-width:0}
 .brand .bm{width:38px;height:38px;flex:none}
 .brand .bm svg{display:block;width:100%;height:100%;overflow:visible}
-@media (max-width:640px){.brand .bm{width:40px;height:40px}}
+/* phones: the name stands alone, without the small round mark */
+@media (max-width:640px){.brand .bm{display:none}}
 /* narrower phones: tighter tracking so the name still fits beside the bigger mark (it ellipsizes only on the smallest) */
 @media (max-width:430px){.brand{letter-spacing:.05em;gap:7px}}
 .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
