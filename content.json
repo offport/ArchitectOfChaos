@@ -333,6 +333,21 @@
   ],
   "writing": [
     {
+      "id": "deception-technology",
+      "title": "Security by Deception: The Trap That Only Catches the Guilty",
+      "date": "Dec 7, 2026",
+      "read": "5 min",
+      "tags": [
+        "#security",
+        "#deception",
+        "#psychology"
+      ],
+      "pinned": false,
+      "dek": "Most security shouts all day. The best kind waits in silence, and only moves when someone it was set for walks in.",
+      "lead": "Most security shouts all day. The best kind waits in silence, and only moves when someone it was set for walks in.",
+      "body": "![**The decoy.** Every real file has a reason to be opened. The bait has none — so anyone who opens it has just named themselves.](img/deception-decoy.svg)\n\nYour security tools talk too much.\n\nA firewall flags a thousand things a day. An antivirus pops a warning over a file you downloaded on purpose. After a week of this, you stop reading. You click “allow” to make the noise go away.\n\nThat’s the real hole in most defenses. Not that they miss the attacker — that they bury the one alert that mattered under a hundred that didn’t.\n\nThere’s an older idea that works the other way around. Instead of watching everything and guessing what’s bad, you plant one thing that’s fake, and wait.\n\nIt has a name: **deception technology** — security that scatters fake, valuable-looking targets, called decoys, among your real systems, so that any contact with one exposes an intruder early, with almost no false alarms. No honest person or program has a reason to touch a decoy. Everyone who does has shown their hand.\n\n## Build a wall, or set a trap\n\nA wall tries to keep people out. It’s loud, it’s expensive, and a determined person climbs it anyway.\n\nA trap does the opposite. It invites one specific kind of person in, and the moment they take the invitation, it tells you.\n\nCall the fake thing a decoy. It looks valuable — a document, an account, a login page, a key — but it’s wired to nothing real. No employee needs it. No program uses it. It sits there, quiet, with a single job: report the first hand that reaches for it.\n\n**A locked door tells a thief where the valuables are. A trap lets the thief walk in and announce themselves.**\n\n## Why it almost never cries wolf\n\n![**Two kinds of alarm.** The guesser fires all day and is mostly wrong. The trap stays flat until something real touches it.](img/deception-signal.svg)\n\nThis is the part that matters most, and it’s simple.\n\nNormal detection guesses. It watches real traffic, real files, real logins, and tries to sort the dangerous from the ordinary. It gets it wrong constantly, because ordinary behavior is messy and looks suspicious all the time. That’s where the noise comes from.\n\nA decoy doesn’t guess. It has no honest use at all. Nobody has a reason to open a document nobody was given, or sign into an account that belongs to no one.\n\nSo there’s almost nothing to get wrong. One touch, one alert. **A trap doesn’t cry wolf, because the only thing that can spring it is a wolf.**\n\nThat’s the whole advantage: not more alerts, but alerts you can trust.\n\n## It runs on their curiosity, not yours\n\nHere’s where it gets interesting, because the trap isn’t really aimed at a computer. It’s aimed at a person.\n\nAn intruder who gets in doesn’t know what’s real. They’re in a dark room, feeling for the valuables. So they do what anyone does in a dark room: they reach for whatever stands out.\n\nA file named “passwords.” An account called “admin_backup.” A folder marked “payroll.” The more tempting you make it, the faster they grab it — and the louder they trip the wire.\n\nYou’re not fighting their skill. You’re using their instinct. Greed and curiosity pull them straight to the one thing built to catch them.\n\nThink of the open diary left on a desk. An honest guest walks past it. Only the snoop stops to read — and the moment they do, you know exactly who they are.\n\n## What a decoy actually looks like\n\nNone of this is theoretical. The common forms are plain:\n\n- **An account nobody uses.** Switched off, tempting name, impossible to log into. Every attempt to sign in is someone testing stolen keys.\n- **Bait documents.** A spreadsheet of fake passwords or salaries that quietly reports the moment it’s opened or copied.\n- **Links and codes nobody was given.** A web address or QR code that exists only to be found. A visit means someone went looking.\n- **Fake services.** A login page or a shared drive that looks real and runs nothing, recording everyone who knocks.\n- **Tagged files.** A single marked file that calls home when it leaves the building.\n\nEach one is cheap to make, boring to maintain, and silent until the day it isn’t.\n\n## It’s not just for companies\n\nBig companies have used this for years. They scatter decoys through their networks so that an attacker who slips past the wall still can’t take a step without touching one.\n\nBut the idea shrinks to fit one person just as well.\n\nA bait document in your cloud drive tells you if someone got into your account. A decoy folder on the family computer tells you if someone’s been through your files. A tagged photo tells you if a stolen laptop was ever opened. You don’t need a security team. You need one fake thing and a way to be told.\n\nMost people spend their effort trying to build higher walls. A trap asks a smaller, smarter question: **if someone did get in, how would you ever know?**\n\n## The one thing it won’t do\n\nHere’s the honest limit, and you should hear it plainly.\n\nA trap doesn’t stop anyone. It doesn’t lock a door or block a hand. It watches something no honest person will touch, and it tells you the instant someone does.\n\nThat’s not a weakness. It’s the trade. You give up the fantasy that you can keep every attacker out, and in exchange you get the one thing walls never give you: the truth about whether someone is already inside.\n\nA wall tells you you’re safe. A trap tells you when you’re not.\n\n**Set the trap.**"
+    },
+    {
       "id": "labeling-people",
       "title": "The Art of Labeling People",
       "date": "Nov 25, 2026",
@@ -422,6 +437,13 @@
     }
   ],
   "exhibits": [
+    {
+      "title": "The Pyramid of Pain",
+      "href": "exhibits/pyramid-of-pain.html",
+      "kind": "Chart",
+      "date": "Dec 2026",
+      "dek": "Cyber security’s Pyramid of Pain as one line: six kinds of trace an attacker leaves, from file hashes to habits, ranked by how much it hurts them when you detect each one."
+    },
     {
       "title": "IQ Range Line",
       "href": "exhibits/iq-range-line.html",

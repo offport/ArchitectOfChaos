@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-label="Six documents in a row. Five are ordinary, drawn with grey lines of text inside. The middle one is empty and glows red, marked bait, with a red arrow reaching up to it. Caption: five have a use, one is a trap." style="font-family:var(--mono,'JetBrains Mono',Consolas,monospace);background:var(--bg,#0a0a0b)">
+<defs>
+<filter id="dd-gr" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="dd-gw" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1500" height="1500"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="24" y="30" width="8" height="8" fill="var(--ink,#eceae6)" filter="url(#dd-gw)"/>
+<text x="42" y="38" font-size="10" letter-spacing="1.6" fill="var(--dim,#8f8c87)">SIX THINGS IN THE ROOM</text>
+
+<!-- five ordinary documents: grey lines of real content inside -->
+<g fill="var(--dim,#8f8c87)">
+<g><rect x="28" y="80" width="48" height="62" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1.2"/><rect x="37" y="94" width="30" height="4" opacity=".5"/><rect x="37" y="106" width="30" height="4" opacity=".5"/><rect x="37" y="118" width="22" height="4" opacity=".5"/><rect x="37" y="130" width="28" height="4" opacity=".5"/></g>
+<g><rect x="96" y="80" width="48" height="62" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1.2"/><rect x="105" y="94" width="30" height="4" opacity=".5"/><rect x="105" y="106" width="26" height="4" opacity=".5"/><rect x="105" y="118" width="30" height="4" opacity=".5"/><rect x="105" y="130" width="20" height="4" opacity=".5"/></g>
+<g><rect x="164" y="80" width="48" height="62" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1.2"/><rect x="173" y="94" width="26" height="4" opacity=".5"/><rect x="173" y="106" width="30" height="4" opacity=".5"/><rect x="173" y="118" width="24" height="4" opacity=".5"/><rect x="173" y="130" width="30" height="4" opacity=".5"/></g>
+<g><rect x="300" y="80" width="48" height="62" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1.2"/><rect x="309" y="94" width="30" height="4" opacity=".5"/><rect x="309" y="106" width="22" height="4" opacity=".5"/><rect x="309" y="118" width="30" height="4" opacity=".5"/><rect x="309" y="130" width="26" height="4" opacity=".5"/></g>
+<g><rect x="368" y="80" width="48" height="62" fill="none" stroke="var(--dim,#8f8c87)" stroke-width="1.2"/><rect x="377" y="94" width="28" height="4" opacity=".5"/><rect x="377" y="106" width="30" height="4" opacity=".5"/><rect x="377" y="118" width="20" height="4" opacity=".5"/><rect x="377" y="130" width="30" height="4" opacity=".5"/></g>
+</g>
+
+<!-- the bait: empty, glowing, nothing honest inside -->
+<rect x="232" y="80" width="48" height="62" fill="var(--red-soft,rgba(240,24,24,.16))" stroke="var(--red,#f01818)" stroke-width="1.6" filter="url(#dd-gr)"/>
+<rect x="247" y="98" width="18" height="18" fill="var(--red,#f01818)" filter="url(#dd-gw)"/>
+<text x="256" y="134" font-size="9" font-weight="700" letter-spacing="2" text-anchor="middle" fill="var(--red,#f01818)">BAIT</text>
+
+<!-- the hand that reaches: a red arrow drawn up to the bait -->
+<line x1="256" y1="206" x2="256" y2="152" stroke="var(--red,#f01818)" stroke-width="2" filter="url(#dd-gr)"/>
+<path d="M256 147 l-6 11 h12 z" fill="var(--red,#f01818)" filter="url(#dd-gr)"/>
+
+<text x="220" y="240" font-size="10" letter-spacing="1.6" text-anchor="middle" fill="var(--dim,#8f8c87)">FIVE HAVE A USE.</text>
+<text x="220" y="258" font-size="10" letter-spacing="1.6" text-anchor="middle" fill="var(--dim,#8f8c87)">ONE IS A TRAP.</text>
+</svg>
