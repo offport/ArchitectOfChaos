@@ -119,8 +119,17 @@ main.col{max-width:1013px;margin:0 auto;padding:16px var(--gut) 80px;display:fle
 /* narrower phones: tighter tracking so the name still fits beside the bigger mark (it ellipsizes only on the smallest) */
 @media (max-width:430px){.brand{letter-spacing:.05em;gap:7px}}
 .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* with the share button beside the switch, the name takes two lines on phones instead of being cut */
+@media (max-width:430px){.brand #brandName{white-space:normal;line-height:1.35}}
+/* the smallest phones: the switch keeps its track and drops its two words */
+@media (max-width:360px){.mode span{display:none}}
 .mode{flex:none;display:flex;gap:8px;align-items:center;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;
   color:var(--dim);background:var(--bg);border:1px solid var(--line);padding:7px 10px;cursor:pointer}
+.top-r{flex:none;display:flex;align-items:stretch;gap:8px}
+.share-btn{flex:none;display:flex;align-items:center;justify-content:center;width:36px;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:0;cursor:pointer}
+.share-btn:hover,.share-btn:focus-visible{color:var(--red);border-color:var(--red)}
+.share-qr{max-width:min(560px,100%);margin:0 auto}
+.share-qr img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 .mode i{width:30px;height:14px;border:1px solid var(--dim);position:relative}
 .mode i::after{content:"";position:absolute;top:2px;left:2px;width:8px;height:8px;background:var(--red);box-shadow:0 0 8px var(--red);transition:left .15s}
 .mode span:first-child{color:var(--ink)}
