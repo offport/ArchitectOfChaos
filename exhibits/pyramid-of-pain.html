@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Pyramid of Pain</title>
+<meta name="description" content="The Pyramid of Pain in cyber security: six kinds of indicator, from file hashes to attacker behaviour, ranked by how much it hurts the attacker when you detect them.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('aoc-mode')==='light')document.documentElement.setAttribute('data-mode','light')}catch(e){}</script>
+<style>
+/* One vertical rail, the bottom of the pyramid first and the top last; each level is a card hung off the rail.
+   Colours, type and line weights follow the blog's theme (theme.css), in both modes. */
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0b;--panel:#101012;--ink:#eceae6;--dim:#8f8c87;--line:#3b3936;
+  --red:#f01818;--red-soft:rgba(240,24,24,.16);--on-red:#0a0a0b;
+  --glow-w:0 0 14px rgba(255,255,255,.55),0 0 34px rgba(255,255,255,.18);
+  --glow-r:0 0 12px rgba(240,24,24,.6);
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --body:var(--mono);
+  --gut:max(16px,env(safe-area-inset-left,0px));
+}
+:root[data-mode="light"]{
+  color-scheme:light;
+  --bg:#f2f0eb;--panel:#e8e5de;--ink:#151517;--dim:#66635e;--line:#cbc7bf;
+  --red:#d01212;--red-soft:rgba(208,18,18,.1);--on-red:#ffffff;
+  --glow-w:0 3px 12px rgba(0,0,0,.22);
+  --glow-r:0 0 10px rgba(208,18,18,.28);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink)}
+b,strong{font-weight:500}
+:focus-visible{outline:1px solid var(--red);outline-offset:3px}
+::selection{background:var(--red);color:var(--bg)}
+.wrap{max-width:900px;margin:0 auto;padding:0 var(--gut) 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+ul{padding:0;list-style:none}
+
+/* top bar, as on the blog's other standalone pages */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.top a{text-decoration:none;color:var(--dim)}
+.top a:hover{color:var(--ink)}
+.mode{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1px solid var(--line);color:var(--dim);padding:5px 10px;cursor:pointer}
+.mode:hover{color:var(--ink);border-color:var(--dim)}
+/* the bar stays on screen, clears the phone's notch and has finger-sized tap areas */
+.top{position:sticky;top:0;z-index:50;background:var(--bg);margin:0 calc(var(--gut) * -1);padding:max(8px,env(safe-area-inset-top,0px)) var(--gut) 8px}
+.top a{display:inline-flex;align-items:center;min-height:44px;padding-right:14px}
+.mode{min-height:40px;min-width:72px;padding:5px 14px}
+.top a,.mode{touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:1}
+
+/* intro */
+.intro{display:flex;flex-direction:column;gap:14px}
+.tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center}
+.tag::before{content:"";width:8px;height:8px;background:var(--red);box-shadow:var(--glow-r);flex:none}
+h1{font-size:clamp(25px,6.4vw,36px);line-height:1.15;letter-spacing:.04em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red);text-shadow:var(--glow-r)}
+.lede{max-width:64ch;color:var(--dim)}
+.lede strong{color:var(--ink)}
+
+/* overview chart */
+.chart{border:1px solid var(--line);padding:14px 12px 10px}
+.chart h2{font-size:11px;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);padding:0 4px 8px}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 4px 2px;font-size:11px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border:1px solid var(--dim);display:inline-block}
+
+/* rail: the same hairline and square nodes as the blog's timeline */
+.rail{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:30px}
+.rail::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:1px;background:var(--line)}
+.cap{position:relative;font-size:11px;line-height:1;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.cap::before{content:"";position:absolute;left:-27px;top:-1px;width:13px;height:13px;background:var(--red);box-shadow:var(--glow-r)}
+.band{position:relative;border:1px solid var(--line)}
+.band:hover{border-color:var(--dim)}
+.band::before{/* node on the rail */
+  content:"";position:absolute;left:-28px;top:20px;width:13px;height:13px;z-index:1;
+  background:var(--ink);box-shadow:var(--glow-w);
+}
+.band::after{content:"";position:absolute;left:-15px;top:26px;width:14px;height:1px;background:var(--line)}
+.head{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;padding:14px 14px 12px;border-bottom:1px solid var(--line)}
+.range{font-size:clamp(20px,5.6vw,30px);font-weight:500;line-height:1.1;letter-spacing:.02em;text-wrap:balance}
+.tagline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.label{border:1px solid var(--red);color:var(--red);font-size:10.5px;line-height:1.5;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:1px 8px}
+.share{font-size:12px;color:var(--dim)}
+.mini{width:118px;height:auto;display:block}
+.dis{padding:9px 14px;border-bottom:1px solid var(--line);background:var(--red-soft);font-size:12.5px}
+.dis strong{display:block;font-size:10.5px;line-height:1.6;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr;gap:0}
+.sec{padding:12px 14px 14px;border-bottom:1px dashed var(--line);min-width:0}
+.sec:last-child{border-bottom:0}
+.sec h3{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:9px}
+.sec h3 svg{width:12px;height:12px;flex:none}
+.sec li{position:relative;padding-left:14px;overflow-wrap:anywhere;font-size:13px}
+.sec li + li{margin-top:5px}
+.sec li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:1px;background:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips li{padding:2px 8px;border:1px solid var(--line);font-size:12px}
+.chips li + li{margin-top:0}
+.chips li::before{display:none}
+.k{display:inline-block;font-size:9.5px;line-height:1.5;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);color:var(--dim);padding:0 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+
+.foot{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px;color:var(--dim);font-size:12px;max-width:70ch}
+.foot strong{color:var(--ink)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 12px}
+.keys .k{margin-left:0;margin-right:6px}
+.back{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.back a{color:var(--dim);text-decoration:none}
+.back a:hover{color:var(--ink)}
+
+@media (min-width:760px){
+  body{font-size:14.5px}
+  .wrap{padding-bottom:72px;gap:36px}
+  .rail{padding-left:44px;gap:28px}
+  .rail::before{left:14px}
+  .band::before{left:-36px}
+  .cap::before{left:-36px}
+  .band::after{left:-23px;width:22px}
+  .grid{grid-template-columns:1fr 1fr}
+  .sec{border-bottom:1px dashed var(--line)}
+  .sec:nth-child(odd){border-right:1px dashed var(--line)}
+  .sec:nth-last-child(-n+2){border-bottom:0}
+  .mini{width:170px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a href="../index.html#exhibits">← The Architect of Chaos</a>
+    <button class="mode" id="mode" type="button">Light</button>
+  </div>
+
+  <header class="intro">
+    <p class="tag">Exhibit</p>
+    <h1>Six levels, <em>one pyramid.</em></h1>
+    <p class="lede">Defenders catch attackers by the traces they leave: a file, an address, a habit. The <strong>Pyramid of Pain</strong> ranks those traces by one question: when you detect and block this, <strong>how much does it hurt the attacker?</strong> The line below runs from the bottom of the pyramid, where a block costs them seconds, to the top, where it costs them their whole way of working.</p>
+  </header>
+
+  <section class="chart" aria-label="The Pyramid of Pain with its six levels">
+    <h2>The pyramid</h2>
+    <svg id="overview" viewBox="0 0 360 190" role="img" aria-label="Pyramid with six levels. From the bottom: hash values, trivial; IP addresses, easy; domain names, simple; network and host artifacts, annoying; tools, challenging; TTPs, tough."></svg>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--red-soft)"></i>Bottom: plentiful, easy to collect, easy for the attacker to replace</span>
+      <span><i class="sw" style="background:var(--red)"></i>Top: scarce, hard to detect, expensive to replace</span>
+    </div>
+  </section>
+
+  <main class="rail" id="rail">
+    <div class="cap">Bottom of the pyramid</div>
+  </main>
+
+  <footer class="foot">
+    <p><strong>Where it comes from.</strong> David J. Bianco, a security researcher then at Mandiant, published the Pyramid of Pain on his blog on 1 March 2013 and updated it in January 2014. His point was that indicators are not equal: a team that only collects hashes and addresses is busy, but the attacker barely notices.</p>
+    <p><strong>How to read the shape.</strong> The width is how many indicators of that kind exist and how easy they are to get. The height is the pain. The names of the levels and the six words (trivial, easy, simple, annoying, challenging, tough) are Bianco's. The time next to each word is a rough illustration added here, not a measurement.</p>
+    <p><strong>The bottom still has a job.</strong> Hashes, addresses and domains are cheap to block and easy to automate, so block them. Just do not count them as progress. The work that lasts is moving detection up the pyramid.</p>
+    <p><strong>What came after.</strong> MITRE ATT&amp;CK became the shared catalogue of the top level, the tactics and techniques. In 2023 MITRE's Center for Threat-Informed Defense published Summiting the Pyramid, which scores a detection by how hard it is for an attacker to slip past it.</p>
+    <p class="back"><a href="../index.html#exhibits">← The Architect of Chaos</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg";
+
+  // Bottom of the pyramid first. Addresses and names are from the ranges reserved for documentation.
+  var LEVELS=[
+    {name:"Hash values",short:"Hash values",pain:"Trivial",cost:"Costs the attacker seconds",
+     what:["A fingerprint of one exact file, such as MD5, SHA-1 or SHA-256","Two files with the same hash are the same file, so a match is almost never a false alarm","Change a single bit of the file and the hash is completely different"],
+     examples:["SHA-256 of a dropper","MD5 of a phishing attachment","Hash of a malicious script","Hash list from a threat report"],
+     defend:["Block or alert on the hash in antivirus, EDR and email filters","Sweep disks for known-bad files after an incident","Good for confirming that a file is the one in a report; weak for stopping the next attack"],
+     attacker:["Recompiles, repacks or appends one byte, and the hash is new","Many malware families do this by themselves for every victim, so no two samples match","Bianco's verdict: often not worth tracking on their own"]},
+    {name:"IP addresses",short:"IP addresses",pain:"Easy",cost:"Costs the attacker minutes",
+     what:["The address of a server the attacker uses: to control malware, to host it, or to receive stolen data","The indicator you will meet most often in threat reports","One address can be shared by thousands of harmless websites, so a block can hit bystanders"],
+     examples:["Command-and-control server","Scanner at 203.0.113.7","Tor exit node","VPN or proxy exit","A whole network range"],
+     defend:["Block at the firewall or proxy; alert on connections in the logs","Check the age: an address from last year's report may belong to someone else now","Good for a quick stop in the middle of an incident"],
+     attacker:["Moves to another server, or goes through Tor, a VPN or an anonymous proxy","Fast flux swaps the addresses behind a name every few minutes","With cloud hosting a fresh address is a few clicks away"]},
+    {name:"Domain names",short:"Domain names",pain:"Simple",cost:"Costs the attacker hours to days",
+     what:["A name the attacker registered, or a subdomain of one, used by their malware or phishing page","A little harder to change than an address: it has to be registered, paid for and hosted","A new name can take a day or two to be visible across the internet"],
+     examples:["Look-alike of a real brand","Command-and-control name such as cdn.updates.example","Dynamic DNS subdomain","Algorithm-generated name"],
+     defend:["Block in DNS filtering and web proxies; alert on lookups","Watch for newly registered names and look-alikes of your own","DNS logs show which machines asked for the name, and when"],
+     attacker:["Registers another name; many registrars ask few questions and charge little","Uses free dynamic DNS services, or hides on a hacked legitimate site","Domain generation algorithms produce hundreds of candidate names a day"]},
+    {name:"Network and host artifacts",short:"Network / host artifacts",pain:"Annoying",cost:"Costs the attacker days",
+     note:["Two kinds share this level","Network artifacts are traces in traffic. Host artifacts are traces on the machine. Both are side effects of how the attacker's software works, not values the attacker picked for the day."],
+     what:["Details that set the attacker's activity apart from normal use","On the network: a distinctive URL pattern, a rare User-Agent string, a recognisable TLS fingerprint","On the host: a registry key, a file dropped in a certain folder under a certain name, a service or scheduled task"],
+     examples:["URL pattern","User-Agent string","TLS fingerprint (JA3)","Registry run key","Dropped file path","Service or task name","Mutex name"],
+     defend:["Write network signatures and EDR or SIEM rules for the pattern, not for one value","One rule keeps matching after the hashes, addresses and domains have all changed","The first level where a detection sends the attacker back to change their tooling"],
+     attacker:["Has to work out what gave them away, then reconfigure or rebuild the tool","Bianco's example: block the odd User-Agent of a reconnaissance tool, and they must first find out how you spotted it, then fix it","The fix may be small, but it costs time, and every tool that shares the trait needs it"]},
+    {name:"Tools",short:"Tools",pain:"Challenging",cost:"Costs the attacker weeks to months",
+     what:["The software the attacker brings: backdoors, password dumpers, scanners, builders of booby-trapped documents","Detection targets the tool family, whatever today's file, address or name is","Includes commercial and open-source attack frameworks"],
+     examples:["Remote-access trojan family","Credential dumper","Command-and-control framework","Malicious document builder","Custom backdoor"],
+     defend:["YARA rules and antivirus signatures that match the family, not one sample","Detection of the tool's own network protocol","Fuzzy hashes, which match files that are similar instead of identical"],
+     attacker:["Must find or write a new tool that does the same job","Then train on it until they are as good with it as with the old one","Every lost tool costs real money and time, which is the point"]},
+    {name:"TTPs",short:"TTPs",pain:"Tough!",cost:"Costs the attacker months, or the campaign",
+     what:["Tactics, techniques and procedures: how the attacker works, from first contact to carrying the data out","A behaviour, not a thing. Spearphishing with a booby-trapped PDF is a TTP; the hash of the PDF is not","Pass the hash is a TTP whichever tool performs it"],
+     examples:["Spearphishing attachment","Pass the hash","Dumping credentials from memory","Moving between machines over remote services","Scheduled task to survive a reboot","Archiving data before stealing it"],
+     defend:["Behaviour detections: Sigma rules, EDR analytics, threat hunting that starts from a hypothesis","MITRE ATT&CK is the common catalogue for naming and mapping them","The hardest to build and tune, and it needs good logs from the endpoints"],
+     attacker:["Has to change the way they operate, which means relearning their trade","Bianco: at this level they have two options, give up or reinvent themselves from scratch","The detection that lasts longest, because habits change slowest"]}
+  ];
+
+  var ICONS={
+    what:'<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>',
+    examples:'<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" fill="currentColor"/><rect x="8" y="1" width="5" height="5" fill="currentColor"/><rect x="1" y="8" width="5" height="5" fill="currentColor"/><rect x="8" y="8" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    defend:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1 L13 3 L13 7 C13 10 10.5 12.2 7 13 C3.5 12.2 1 10 1 7 L1 3 Z" fill="currentColor"/></svg>',
+    attacker:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 L1 9 L5 9 L5 5 L9 5 L9 1 L13 1 L13 13 Z" fill="currentColor"/></svg>'
+  };
+
+  function el(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    for(var k in attrs){n.setAttribute(k,attrs[k]);}
+    if(parent){parent.appendChild(n);}
+    return n;
+  }
+  var N=LEVELS.length;
+  // Corner points of level i (0 = bottom) in a pyramid with apex (cx,top), base half-width hw at y=base.
+  function tier(i,cx,top,base,hw){
+    var h=(base-top)/N,y1=base-i*h,y0=y1-h;
+    var w1=hw*(y1-top)/(base-top),w0=hw*(y0-top)/(base-top);
+    return {y0:y0,y1:y1,w0:w0,w1:w1,pts:(cx-w0).toFixed(1)+","+y0.toFixed(1)+" "+(cx+w0).toFixed(1)+","+y0.toFixed(1)+" "+(cx+w1).toFixed(1)+","+y1.toFixed(1)+" "+(cx-w1).toFixed(1)+","+y1.toFixed(1)};
+  }
+  function shade(i){return (0.1+0.9*Math.pow(i/(N-1),1.6)).toFixed(2);}
+
+  // Overview: the pyramid, kind of indicator on the left, pain on the right
+  (function(){
+    var svg=document.getElementById("overview");
+    var cx=186,top=24,base=176,hw=84;
+    function head(x,anchor,s){
+      var t=el("text",{x:x,y:12,"text-anchor":anchor,"font-size":8,"font-family":"var(--body)",fill:"var(--dim)","letter-spacing":1},svg);
+      t.textContent=s;
+    }
+    head(6,"start","WHAT YOU DETECT");
+    head(354,"end","PAIN FOR THE ATTACKER");
+    LEVELS.forEach(function(lv,i){
+      var t=tier(i,cx,top,base,hw),mid=(t.y0+t.y1)/2,wm=(t.w0+t.w1)/2,apex=i===N-1;
+      el("polygon",{points:t.pts,fill:"var(--red)","fill-opacity":shade(i),stroke:"var(--ink)","stroke-width":1,"stroke-linejoin":"round"},svg);
+      el("line",{x1:cx-wm-12,x2:cx-wm-3,y1:mid,y2:mid,stroke:"var(--dim)","stroke-width":0.8},svg);
+      el("line",{x1:cx+wm+3,x2:cx+wm+12,y1:mid,y2:mid,stroke:"var(--dim)","stroke-width":0.8},svg);
+      var a=el("text",{x:cx-wm-16,y:mid+3,"text-anchor":"end","font-size":9,"font-family":"var(--body)","font-weight":apex?700:400,fill:"var(--ink)"},svg);
+      a.textContent=lv.short;
+      var b=el("text",{x:cx+wm+16,y:mid+3,"text-anchor":"start","font-size":9,"font-family":"var(--body)","font-weight":apex?700:500,fill:apex?"var(--red)":"var(--ink)"},svg);
+      b.textContent=lv.pain;
+    });
+  })();
+
+  // Mini pyramid per level
+  function mini(lv,idx){
+    var svg=document.createElementNS(NS,"svg");
+    svg.setAttribute("viewBox","0 0 120 62");
+    svg.setAttribute("class","mini");
+    svg.setAttribute("role","img");
+    svg.setAttribute("aria-label","Position of "+lv.name+" in the pyramid: level "+(idx+1)+" of "+N+" from the bottom");
+    LEVELS.forEach(function(_,i){
+      var t=tier(i,60,3,59,44);
+      el("polygon",{points:t.pts,fill:i===idx?"var(--red)":"var(--red-soft)",stroke:"var(--ink)","stroke-width":i===idx?1.2:0.6,"stroke-linejoin":"round"},svg);
+    });
+    return svg;
+  }
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function list(items,cls){
+    return '<ul'+(cls?' class="'+cls+'"':'')+'>'+items.map(function(i){return "<li>"+esc(i)+"</li>";}).join("")+"</ul>";
+  }
+  function sec(key,title,inner){
+    return '<section class="sec"><h3>'+ICONS[key]+title+'</h3>'+inner+'</section>';
+  }
+
+  var rail=document.getElementById("rail");
+  LEVELS.forEach(function(lv,idx){
+    var art=document.createElement("article");
+    art.className="band";
+    art.innerHTML=
+      '<div class="head"><div><div class="range">'+esc(lv.name)+'</div>'+
+      '<div class="tagline"><span class="label">'+esc(lv.pain)+'</span><span class="share">'+esc(lv.cost)+'</span></div></div>'+
+      '<div class="fig"></div></div>'+
+      (lv.note?'<p class="dis"><strong>'+esc(lv.note[0])+'</strong>'+esc(lv.note[1])+'</p>':'')+
+      '<div class="grid">'+
+        sec("what","What it is",list(lv.what))+
+        sec("examples","Examples",list(lv.examples,"chips"))+
+        sec("defend","What defenders do with it",list(lv.defend))+
+        sec("attacker","What the attacker does next",list(lv.attacker))+
+      '</div>';
+    art.querySelector(".fig").appendChild(mini(lv,idx));
+    rail.appendChild(art);
+  });
+  var end=document.createElement("div");
+  end.className="cap";
+  end.textContent="Top of the pyramid";
+  rail.appendChild(end);
+
+  // Light and dark: shares the blog's setting
+  var root=document.documentElement,btn=document.getElementById("mode");
+  function label(){btn.textContent=root.getAttribute("data-mode")==="light"?"Dark":"Light";}
+  btn.addEventListener("click",function(){
+    var light=root.getAttribute("data-mode")!=="light";
+    if(light){root.setAttribute("data-mode","light");}else{root.removeAttribute("data-mode");}
+    try{localStorage.setItem("aoc-mode",light?"light":"dark");}catch(e){}
+    label();
+  });
+  label();
+})();
+</script>
+</body>
+</html>
