@@ -30,11 +30,12 @@
      text (wordmark + numeral), w (stroke weight
      multiplier for small sizes), n (trajectory points), bg (paint the ground),
      glow, pad (extra margin, for maskable icons), fixed (literal colours, for files),
-     animate (trace the attractor in on load). */
+     animate (trace the attractor in on load), red (false = leave out the red: the attractor and
+     the two side squares, keeping the dial and the compass). */
   function build(o) {
     o = o || {};
     var c = o.fixed ? FIXED : CSS_VARS, w = o.w || 1, n = o.n || 9000;
-    var frame = o.frame !== false, glow = o.glow !== false, id = "aocm" + (++uid);
+    var frame = o.frame !== false, glow = o.glow !== false, red = o.red !== false, id = "aocm" + (++uid);
     var pts = points(n), per = Math.max(40, Math.round(n / 90)), chunks = "", i, j;
     for (i = 0, j = 0; i < pts.length - 1; i += per, j++) {
       var seg = pts.slice(i, i + per + 1).map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); });
@@ -68,13 +69,13 @@
       s += '<path d="' + t + '" stroke="' + c.dim + '" stroke-width="' + (0.9 * w).toFixed(2) + '" fill="none"/>';
       // corner brackets (brackets:false leaves just the round emblem, for small marks)
       if (o.brackets !== false) s += '<path d="M6 36V6H36M364 6H394V36M394 364V394H364M36 394H6V364" stroke="' + c.dim + '" stroke-width="' + (1.5 * w).toFixed(2) + '" fill="none"/>';
-      s += '<g fill="' + c.red + '"' + (glow ? ' filter="url(#' + id + 'r)"' : '') + '><rect x="16" y="196.5" width="7" height="7"/><rect x="377" y="196.5" width="7" height="7"/></g>';
+      if (red) s += '<g fill="' + c.red + '"' + (glow ? ' filter="url(#' + id + 'r)"' : '') + '><rect x="16" y="196.5" width="7" height="7"/><rect x="377" y="196.5" width="7" height="7"/></g>';
     }
 
     // the attractor: many short strokes so the dense core builds up brightness
-    s += '<g class="mk-lz"' + (glow ? ' filter="url(#' + id + 'r)"' : '') + '>' +
+    if (red) s += '<g class="mk-lz"' + (glow ? ' filter="url(#' + id + 'r)"' : '') + '>' +
       '<use href="#' + id + 'p" stroke="' + c.red + '" stroke-width="' + (0.6 * w).toFixed(2) + '" stroke-opacity="' + (w > 3 ? 0.75 : 0.6) + '"/></g>';
-    s += '<use class="mk-hot" href="#' + id + 'p" stroke="' + c.hot + '" stroke-width="' + (0.9 * w).toFixed(2) + '" stroke-opacity=".06"/>';
+    if (red) s += '<use class="mk-hot" href="#' + id + 'p" stroke="' + c.hot + '" stroke-width="' + (0.9 * w).toFixed(2) + '" stroke-opacity=".06"/>';
 
     // the compass that reads as an A
     var lw = (1.7 * w).toFixed(2), ps = 9 + 4 * w, ar = 5 + 2.2 * w;

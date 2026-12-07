@@ -16,7 +16,7 @@
 /* ?section=sayings (or projects, articles, exhibits) shows that one section as a page of its own */
 try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|exhibits)(?:&|$)/)||[])[1];if(aocOnly)document.documentElement.setAttribute('data-only',aocOnly)}catch(e){}</script>
 <link rel="stylesheet" href="theme.css?v=27">
-<script src="mark.js?v=25"></script>
+<script src="mark.js?v=26"></script>
 <script src="logos.js?v=26"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.11/purify.min.js" defer></script>
@@ -137,8 +137,8 @@ try{var aocOnly=(location.search.match(/[?&]section=(projects|sayings|articles|e
 
   /* ---------- the mark ---------- */
   if(window.AOCMark){
-    // the top-left mark: the whole round emblem (dial, attractor, compass) without the lettering or the corner brackets
-    $('#brandMark').innerHTML = AOCMark.build({text:false, brackets:false, w:5, n:6000});
+    // the top-left mark: the round emblem (dial and compass) without the red attractor, the lettering or the corner brackets
+    $('#brandMark').innerHTML = AOCMark.build({text:false, brackets:false, red:false, w:5, n:200});
     $('#mark').innerHTML = AOCMark.build({animate:true});
     AOCMark.trace($('#mark'));
   }
