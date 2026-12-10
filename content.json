@@ -464,6 +464,13 @@
   ],
   "exhibits": [
     {
+      "title": "Command and Control: Zero to Hero",
+      "href": "exhibits/command-and-control.html",
+      "kind": "Field guide",
+      "date": "Dec 2026",
+      "dek": "How attackers control a machine they have broken into, and how to catch it: delivery, channels, infrastructure, detection and response, mapped to MITRE ATT&CK, with exercises."
+    },
+    {
       "title": "The Pyramid of Pain",
       "href": "exhibits/pyramid-of-pain.html",
       "kind": "Chart",

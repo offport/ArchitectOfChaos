@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Command and Control: Zero to Hero</title>
+<meta name="description" content="A defender's guide to command and control: how it is built, delivered, hidden, detected and stopped, mapped to MITRE ATT&CK.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('aoc-mode')==='light')document.documentElement.setAttribute('data-mode','light')}catch(e){}</script>
+<style>
+/* The Architect of Chaos theme (Neon Mono kit): near-black ground, corner-bracket frames,
+   white glowing squares, red neon for movement and emphasis, one typeface. */
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#101012;--ink:#eceae6;--dim:#a19e98;--line:#3b3936;--red:#f01818;--red-soft:rgba(240,24,24,.16);
+  --glow-w:0 0 14px rgba(255,255,255,.55),0 0 34px rgba(255,255,255,.18);--glow-r:0 0 12px rgba(240,24,24,.6);--tint:rgba(255,255,255,.06);
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--gut:max(16px,env(safe-area-inset-left,0px))}
+:root[data-mode="light"]{color-scheme:light;--bg:#f2f0eb;--panel:#e8e5de;--ink:#151517;--dim:#5c5954;--line:#cbc7bf;--red:#d01212;--red-soft:rgba(208,18,18,.1);
+  --glow-w:0 3px 12px rgba(0,0,0,.22);--glow-r:0 0 10px rgba(208,18,18,.28);--tint:rgba(0,0,0,.04)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14.5px;line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+b,strong{font-weight:500}
+h1,h2,h3,h4{font-weight:500;margin:0;text-wrap:balance}
+p,ul,ol{margin:0}
+ul{padding-left:20px}
+li+li{margin-top:5px}
+li::marker{color:var(--red)}
+code{font-family:inherit;font-size:.9em;border:1px solid var(--line);padding:0 5px;overflow-wrap:anywhere}
+:focus-visible{outline:1px solid var(--red);outline-offset:3px}
+::selection{background:var(--red);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.top a.brand{text-decoration:none;color:var(--dim)}
+.top a.brand:hover{color:var(--ink)}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top,0px)) var(--gut) 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.top .brand{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);box-shadow:var(--glow-r);width:0}
+.btn{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--line);padding:8px 12px;cursor:pointer;min-height:36px;text-align:left;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.plain{text-transform:none;letter-spacing:0;font-weight:400;font-size:13px}
+.btn.good{border-color:var(--ink);box-shadow:var(--glow-w)}
+.btn.bad{border-color:var(--red);color:var(--red);box-shadow:var(--glow-r)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.col{max-width:900px;margin:0 auto;padding:0 var(--gut) 72px;display:flex;flex-direction:column;gap:32px}
+.col>*,.rail>*{min-width:0}
+.intro{display:flex;flex-direction:column;gap:14px}
+.frame{position:relative;border:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:16px}
+.frame>*{min-width:0}
+/* the rail: one hairline, square nodes, each chapter a card hung off it */
+.rail{position:relative;display:flex;flex-direction:column;gap:26px;padding-left:28px}
+.rail::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:1px;background:var(--line)}
+.chapter::before{content:"";position:absolute;left:-27px;top:20px;width:13px;height:13px;background:var(--ink);box-shadow:var(--glow-w);z-index:1}
+.chapter::after{content:"";position:absolute;left:-14px;top:26px;width:13px;height:1px;background:var(--line)}
+@media (min-width:760px){.frame{padding:24px 24px}.rail{padding-left:44px}.rail::before{left:14px}.chapter::before{left:-36px}.chapter::after{left:-23px;width:22px}.stage::before{left:-36px}}
+.prose,.lede,.note{font-size:14.5px}
+.take{border:1px solid var(--line);background:var(--red-soft);padding:12px 16px;font-size:13px}
+.case{border:1px dashed var(--line);padding:12px 16px;font-size:13px;color:var(--dim)}
+.tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag::before{content:"";width:8px;height:8px;background:var(--red);box-shadow:var(--glow-r);flex:none}
+.tag .done{margin-left:auto}
+h1{font-size:clamp(26px,6.4vw,40px);line-height:1.15;letter-spacing:.04em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red);text-shadow:var(--glow-r)}
+h2{font-size:19px;letter-spacing:.1em;text-transform:uppercase}
+h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:flex;gap:10px;align-items:center;margin-top:14px}
+h3::before{content:"";width:8px;height:8px;background:var(--red);flex:none}
+.lede{color:var(--dim);max-width:68ch}
+.prose{max-width:72ch}
+.stage{position:relative;color:var(--red);font-size:11px;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.stage::before{content:"";position:absolute;left:-27px;top:1px;width:13px;height:13px;background:var(--red);box-shadow:var(--glow-r)}
+
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.map>div{border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+.map b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.map a{display:block;font-size:12.5px;text-decoration:none;padding:3px 0}
+.map a:hover{color:var(--red)}
+.map a.read::after{content:" ■";color:var(--red);font-size:9px}
+
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:12.5px;line-height:1.6}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+tr:last-child td{border-bottom:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.card{border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:13px;min-width:0}
+.card:hover{border-color:var(--dim)}
+.card h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:block;font-weight:500}
+.note{border-left:2px solid var(--red);padding:6px 0 6px 16px;max-width:72ch;box-shadow:-8px 0 14px -10px var(--red)}
+a.t{display:inline-block;font-size:10.5px;line-height:1.5;letter-spacing:.04em;border:1px solid var(--line);color:var(--dim);padding:1px 6px;text-decoration:none;margin:2px 2px 2px 0;font-weight:400}
+a.t:hover,a.t:focus-visible{border-color:var(--red);color:var(--red)}
+
+.lab{border:1px solid var(--ink);box-shadow:inset 0 0 28px var(--tint);padding:16px;display:flex;flex-direction:column;gap:12px}
+.lab>.k{display:flex;gap:8px;align-items:center}
+.out{border:1px dashed var(--line);padding:10px 12px;font-size:13px;min-height:44px}
+.out b{color:var(--red)}
+.log{display:flex;flex-direction:column;gap:6px}
+.log button{display:grid;grid-template-columns:62px 1fr;gap:10px;width:100%}
+.fig svg,.log svg{display:block;width:100%;height:auto;font-family:var(--mono)}
+.fig{border:1px solid var(--line);overflow-x:auto}
+.fig svg{min-width:560px}
+label{font-size:12px;color:var(--dim);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=range]{accent-color:var(--red);width:min(260px,100%)}
+input[type=search]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:8px 12px;width:min(360px,100%);border-radius:0}
+.tree{font-size:13px;display:flex;flex-direction:column;gap:5px}
+.tree button{width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.d1{margin-left:20px}.d2{margin-left:40px}.d3{margin-left:60px}
+.q{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:1px dotted var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q p{font-size:13px;color:var(--dim)}
+dl{margin:0;display:flex;flex-direction:column}
+dl div{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:14px;padding:8px 0;border-bottom:1px dotted var(--line)}
+dt{font-weight:500}dd{margin:0;color:var(--dim);font-size:13px}
+@media (max-width:560px){dl div{grid-template-columns:1fr;gap:2px}.d1{margin-left:12px}.d2{margin-left:24px}.d3{margin-left:36px}}
+.cov{display:flex;flex-direction:column;gap:14px}
+.cov a.t.lit{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.src{font-size:12px;color:var(--dim)}
+footer{font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:18px;max-width:72ch}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="../index.html#exhibits">← The Architect of Chaos</a>
+  <a class="btn" href="#contents">Map</a>
+  <button class="btn" id="mode" type="button">Light</button>
+  <i class="bar" id="bar"></i>
+</div>
+
+<main class="col">
+
+<header class="intro">
+  <p class="tag">Exhibit · field guide for defenders</p>
+  <h1>Command <em>and</em> Control.<br>Zero to hero.</h1>
+  <p class="lede">An intruder on one of your machines is only dangerous if they can tell it what to do. This guide shows how that conversation is built, how it hides, what it leaves behind and how to cut it. One fictional intrusion, at a company called <b>Northwind Clinic</b>, runs through every chapter. All names and addresses are invented.</p>
+  <p class="lede">It assumes no prior knowledge. Read it in order: each chapter builds on the one before, ends with what to remember, and most have an exercise. Allow about 45 minutes.</p>
+  <p class="lede">Grey tags like <t>T1071</t> are MITRE ATT&amp;CK techniques. Click one to read the official entry.</p>
+</header>
+
+<nav class="frame" id="contents">
+  <p class="tag">Map</p>
+  <div class="map" id="map"></div>
+</nav>
+
+<div class="rail">
+<div class="stage">Stage 1 · Understand it</div>
+
+<section class="frame chapter" id="c0" data-title="Foundations">
+  <h2>Foundations</h2>
+  <p class="prose">C2 rides on ordinary networking, so start there. A <b>client</b> asks, a <b>server</b> answers. <b>DNS</b> turns a name into an IP address. A <b>port</b> says which service you want. <b>HTTP</b> is the language of the web and <b>TLS</b> encrypts it. On the machine, every connection belongs to a <b>process</b>.</p>
+  <h3>The pieces you need</h3><ul class="prose"><li><b>IP address:</b> where a machine can be reached. <b>Private</b> addresses live inside your network; <b>public</b> ones on the internet. A gateway translates between them (NAT), which is one reason nobody outside can easily call an inside machine.</li><li><b>DNS:</b> a lookup service. Your machine asks a resolver, which finds the server in charge of the name and returns the answer. The answer is cached for a set lifetime, the TTL.</li><li><b>Port:</b> 443 is HTTPS, 80 HTTP, 53 DNS, 445 Windows file sharing, 3389 Remote Desktop.</li><li><b>TLS:</b> encrypts the conversation and proves the server's name with a certificate. It protects honest users and attackers equally.</li><li><b>Process:</b> a running program. It has a name, a parent that started it, a user account and a command line. Defenders live on these four facts.</li></ul><h3>Where the evidence is recorded</h3><p class="prose">Each piece above leaves a record somewhere: DNS servers log lookups, proxies log web requests, firewalls log connections, and the endpoint logs processes. Detecting C2 is mostly the work of joining these four.</p>
+  <div class="lab">
+    <span class="k">Try it · one web request, step by step</span>
+    <div class="row"><button class="btn" id="reqNext" type="button">Next step</button></div>
+    <div class="out" id="reqOut" aria-live="polite">A user at Northwind opens a web page. Press the button.</div>
+  </div>
+  <p class="note">Most firewalls block strangers coming <b>in</b> but let staff go <b>out</b>. That is why implants call out to the attacker instead of waiting to be called.</p>
+  <div class="take"><span class="k">Remember</span><ul><li>A connection is a process, talking to an address, on a port, usually after a DNS lookup.</li><li>Encryption hides contents, not the fact, time, size or direction of a conversation.</li></ul></div>
+</section>
+
+<section class="frame chapter" id="c1" data-title="What C2 is">
+  <h2>What C2 is, and why it exists</h2>
+  <p class="prose">Command and control (<t>TA0011</t>) is how an attacker sends instructions to a compromised machine and gets results back, repeatedly, from far away, without being found.</p>
+  <p class="prose">Picture an attacker who has run one program on one laptop. On its own that achieves little: they do not know what is on the machine, who uses it or what it can reach. They need to ask questions and act on the answers, many times, over days or weeks. C2 is that conversation.</p><h3>What the attacker needs from it</h3><ul class="prose"><li><b>Reach:</b> it must work through your firewall.</li><li><b>Stealth:</b> it must look like ordinary traffic.</li><li><b>Resilience:</b> losing one address or server must not end the operation.</li><li><b>Control:</b> one operator must be able to manage many victims.</li></ul><p class="prose">Every design choice in the rest of this guide serves one of those four needs. When you meet a new technique, ask which one.</p>
+  <div class="fig">
+    <svg viewBox="0 0 720 150" role="img" aria-label="Operator controls a team server. The implant on the victim calls out through a redirector to the team server.">
+      <g fill="none" stroke="var(--ink)"><rect x="12" y="45" width="130" height="60"/><rect x="202" y="45" width="140" height="60"/><rect x="402" y="45" width="130" height="60"/><rect x="592" y="45" width="116" height="60" stroke="var(--red)"/></g>
+      <g fill="var(--ink)" font-size="13" text-anchor="middle"><text x="77" y="73">Victim</text><text x="272" y="73">Redirector</text><text x="467" y="73">Team server</text><text x="650" y="73">Operator</text></g>
+      <g fill="var(--dim)" font-size="11" text-anchor="middle"><text x="77" y="92">implant</text><text x="272" y="92">disposable front</text><text x="467" y="92">listener, tasks</text><text x="650" y="92">the human</text></g>
+      <g stroke="var(--red)" fill="none" stroke-width="1.5"><path d="M142 68H202M342 68H402" stroke-dasharray="5 4"/><path d="M592 82H532"/></g>
+      <g fill="var(--red)"><path d="M202 68l-9-4v8z"/><path d="M402 68l-9-4v8z"/><path d="M532 82l9-4v8z"/></g>
+      <text x="270" y="135" fill="var(--dim)" font-size="11" text-anchor="middle">the victim starts every connection; tasks ride back in the replies</text>
+    </svg>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Word</th><th>Meaning</th></tr>
+    <tr><td><b>Implant / agent</b></td><td>The attacker's program on the victim</td></tr>
+    <tr><td><b>Beacon</b></td><td>A periodic check-in; also the name of Cobalt Strike's implant</td></tr>
+    <tr><td><b>Listener</b></td><td>The part of the server that waits for check-ins on one channel</td></tr>
+    <tr><td><b>Team server</b></td><td>Holds sessions and task queues; operators log in to it</td></tr>
+    <tr><td><b>Tasking</b></td><td>An instruction waiting for an implant to collect it</td></tr>
+  </table></div>
+  <h3>What can be asked of an implant</h3><p class="prose">Typical tasks are listing files, reporting the user and machine, taking a screenshot, collecting credentials, moving files in or out, and starting a connection to another internal machine.</p><div class="take"><span class="k">Remember</span><ul><li>C2 turns one foothold into ongoing remote control.</li><li>The victim normally starts the connection; tasks come back in the reply.</li></ul></div>
+</section>
+
+<section class="frame chapter" id="c2" data-title="Where it sits in an attack">
+  <h2>Where C2 sits in an attack</h2>
+  <p class="prose">C2 is the middle of the story. Something gets the implant in, and C2 is then used to do the damage. Click each step of the Northwind intrusion.</p>
+  <p class="prose">Security teams describe attacks as a chain of stages. Lockheed Martin's <b>Cyber Kill Chain</b> lists seven, with command and control sixth. MITRE ATT&amp;CK is more detailed: a <b>tactic</b> is the attacker's goal (why), a <b>technique</b> is the method (how), and a <b>procedure</b> is the exact way one group did it.</p><p class="prose">Real intrusions are not a straight line. Attackers loop back: after gaining control they explore, steal credentials and move to other machines, each needing C2 again. The useful lesson is that you have <b>several chances</b> to stop them, before and after C2 starts.</p>
+  <div class="lab">
+    <span class="k">Try it · the intrusion timeline</span>
+    <div class="row" id="killRow"></div>
+    <div class="out" id="killOut" aria-live="polite">Choose a step.</div>
+  </div>
+  <div class="take"><span class="k">Remember</span><ul><li>Tactic is why, technique is how.</li><li>Breaking any link in the chain stops what depends on it.</li></ul></div>
+</section>
+
+<section class="frame chapter" id="c3" data-title="How the implant gets in">
+  <h2>How the implant gets in</h2>
+  <p class="prose">Every route ends the same way: code runs on your side and calls out. Learn the evidence for each, because that is your first chance to stop it.</p>
+  <p class="prose">Delivery is not C2, but without it there is nothing to control. Attackers choose a route by asking what is cheapest: tricking a person, abusing an exposed system, logging in with a stolen password, or borrowing someone else's trust.</p>
+  <div class="scroll"><table>
+    <tr><th>Route</th><th>How it works</th><th>ATT&amp;CK</th><th>Evidence</th><th>Main defence</th></tr>
+    <tr><td><b>Phishing attachment</b></td><td>A document, archive, disk image or script the user opens</td><td><t>T1566.001</t> <t>T1204.002</t></td><td>Office or archive tool starting a script interpreter</td><td>Sandboxing, blocking risky file types</td></tr>
+    <tr><td><b>Phishing link</b></td><td>A link to a download or a fake sign-in</td><td><t>T1566.002</t> <t>T1204.001</t></td><td>New domain, download soon after a click</td><td>URL filtering</td></tr>
+    <tr><td><b>HTML smuggling</b></td><td>The page assembles the file inside the browser, past network filters</td><td><t>T1027.006</t></td><td>A local HTML file, then an archive or disk image</td><td>Endpoint scanning, Mark-of-the-Web</td></tr>
+    <tr><td><b>ClickFix</b></td><td>A fake CAPTCHA or error talks the user into pasting and running a command</td><td><t>T1204.004</t></td><td><code>explorer.exe</code> starting PowerShell; Run dialog history</td><td>Restrict interpreters, train users</td></tr>
+    <tr><td><b>Fake IT support</b></td><td>A Teams message or phone call leads the user to install a remote tool</td><td><t>T1566.003</t> <t>T1566.004</t> <t>T1219</t></td><td>External chat, then a new remote access tool</td><td>Limit external chat, allowlist remote tools</td></tr>
+    <tr><td><b>Malvertising, SEO poisoning</b></td><td>Fake software downloads rank high in ads or search</td><td><t>T1583.008</t> <t>T1608.006</t> <t>T1189</t></td><td>Installer from a lookalike domain</td><td>Managed software catalogue</td></tr>
+    <tr><td><b>Exposed service</b></td><td>No user needed: a vulnerable VPN, firewall or web app</td><td><t>T1190</t></td><td>Web server or appliance starting a shell</td><td>Patching, less exposure</td></tr>
+    <tr><td><b>Stolen credentials</b></td><td>The attacker simply logs in</td><td><t>T1078</t> <t>T1133</t></td><td>Odd location, device or hour</td><td>Phishing-resistant MFA</td></tr>
+    <tr><td><b>Supply chain</b></td><td>A trusted update, package or provider carries it</td><td><t>T1195</t> <t>T1199</t></td><td>Trusted software behaving unusually</td><td>Dependency pinning, vendor access limits</td></tr>
+    <tr><td><b>USB and hardware</b></td><td>A device is plugged in</td><td><t>T1091</t> <t>T1200</t></td><td>See below</td><td>Device control</td></tr>
+  </table></div>
+
+  <h3>BadUSB</h3>
+  <p class="prose">A computer believes whatever a USB device says it is. A gadget that looks like a flash drive or a charging cable can announce itself as a <b>keyboard</b> and type commands far faster than a person, with the logged-in user's rights. SRLabs publicised attacks on USB firmware in 2014 <span data-src="badusb"></span>.</p>
+  <div class="cards">
+    <div class="card"><h4>Forms it takes</h4><span>USB Rubber Ducky, O.MG cable, Flipper Zero, cheap microcontroller boards.</span></div>
+    <div class="card"><h4>How it arrives</h4><span>Dropped in a car park, posted as a gift, plugged in by a visitor. The FBI warned in January 2022 that FIN7 had been mailing such devices to companies <span data-src="fin7"></span>.</span></div>
+    <div class="card"><h4>Not the same as an infected stick</h4><span>An infected stick carries malicious <b>files</b>, as Raspberry Robin does <t>T1091</t>. BadUSB <b>pretends to be another device</b> <t>T1200</t>.</span></div>
+  </div>
+  <div class="lab">
+    <span class="k">Try it · the device is plugged in</span>
+    <p class="src">Press the button to let events arrive. Then click the <b>earliest</b> event where a defender could realistically catch or stop this.</p>
+    <div class="row"><button class="btn" id="usbPlay" type="button">Plug it in</button></div>
+    <div class="log" id="usbLog"></div>
+    <div class="out" id="usbOut" aria-live="polite">Nothing plugged in yet.</div>
+  </div>
+  <h3>Defending against BadUSB</h3>
+  <ul class="prose">
+    <li><b>Blocking USB storage does not stop it</b>, because it is not acting as storage.</li>
+    <li>Restrict which devices may install: Group Policy, Defender device control, or USBGuard on Linux <t>M1034</t>.</li>
+    <li>Turn on Plug and Play auditing (Windows event 6416) and alert on a second keyboard.</li>
+    <li>Device IDs can be faked, so also use screen locks, least privilege and PowerShell logging.</li>
+    <li>Teach staff to hand in found devices, not plug them in <t>M1017</t>.</li>
+  </ul>
+  <div class="case"><span class="k">At Northwind</span>The route was an email with an archive, opened at reception at 21:01. A filter on that file type, or a rule on script tools started from an archive, would have ended the story here.</div><div class="take"><span class="k">Remember</span><ul><li>Most delivery needs either a person's action or an exposed weakness.</li><li>Watch the moment of first execution: unusual parent and child processes.</li><li>BadUSB is a fake keyboard, so storage blocking does not help.</li></ul></div>
+</section>
+
+<section class="frame chapter" id="c4" data-title="The beacon loop">
+  <h2>The beacon loop</h2>
+  <p class="prose">Most implants repeat four moves: <b>check in → get task → run it → return the result</b>, then sleep. <b>Sleep</b> is the wait between check-ins. <b>Jitter</b> randomises it so the rhythm is harder to spot. A short sleep gives the operator a fast, noisy session; a long one is slow and quiet.</p>
+  <p class="prose">Why not keep a permanent connection open? Because a connection held for days is easy to notice and breaks when a laptop sleeps or changes network. Short, periodic check-ins look like the update checks and telemetry that ordinary software makes all day.</p><p class="prose">This creates a trade-off the attacker cannot escape. <b>Faster</b> check-ins mean a responsive session and more evidence. <b>Slower</b> ones mean less evidence and a frustrating wait. Operators often change sleep during an intrusion: slow while waiting, fast while working, which is itself a visible change in rhythm.</p><h3>One cycle in detail</h3><ol class="prose"><li>The implant wakes and sends its identifier: which victim this is.</li><li>The server looks up that victim's task queue.</li><li>The reply is either “nothing” or an instruction, dressed up as a normal response.</li><li>The implant runs it and sends the output on this or the next check-in.</li><li>It sleeps for the interval, plus or minus jitter.</li></ol>
+  <div class="lab">
+    <span class="k">Try it · beacon simulator, one hour of check-ins</span>
+    <label>Sleep <input type="range" id="sleep" min="15" max="600" step="15" value="60"> <b id="sleepV"></b></label>
+    <label>Jitter <input type="range" id="jit" min="0" max="90" step="5" value="0"> <b id="jitV"></b></label>
+    <div class="fig"><svg id="beat" viewBox="0 0 720 70" role="img" aria-label="Timeline of check-ins"></svg></div>
+    <div class="out" id="beatOut" aria-live="polite"></div>
+  </div>
+  <p class="prose">A small first-stage program may fetch the full implant later (<b>staged</b>), or the implant may arrive whole (<b>stageless</b>). Staging uses <t>T1104</t>; pulling in extra tools afterwards is <t>T1105</t>.</p>
+  <div class="take"><span class="k">Remember</span><ul><li>Periodic behaviour is C2's most persistent weakness.</li><li>Jitter blurs the rhythm but rarely removes it over a long enough window.</li></ul></div>
+  <div class="lab quiz" data-quiz="0"><span class="k">Checkpoint · stage 1</span></div>
+</section>
+
+<div class="stage">Stage 2 · See how it is built</div>
+
+<section class="frame chapter" id="c5" data-title="Channels">
+  <h2>Channels</h2>
+  <p class="prose">A channel is how the messages travel. Attackers pick one that your network already allows and that looks dull.</p>
+  <p class="prose">Choose a button to compare the main options. Notice the pattern: the more a channel resembles normal business traffic, the less you can rely on blocking and the more you rely on knowing what is normal for <b>your</b> machines.</p><p class="prose">Channels can be <b>one-way</b> (the implant only reads instructions, and answers elsewhere) or <b>two-way</b>. They can also be chained: a machine with internet access uses HTTPS, while machines deeper inside pass messages to it over SMB.</p>
+  <div class="row" id="chanRow"></div>
+  <div class="out" id="chanOut" aria-live="polite"></div>
+
+  <h3>Real channels: trusted services, abused</h3>
+  <p class="prose">Using a service the business already trusts is <t>T1102</t>. None of these services is malicious; each is being misused.</p>
+  <div class="scroll"><table>
+    <tr><th>Service</th><th>How it is abused</th><th>Public example</th><th>ATT&amp;CK</th><th>What to look for</th></tr>
+    <tr><td><b>Cloudflare Tunnel</b></td><td>A temporary <code>trycloudflare.com</code> address fronts the attacker's server or reaches into a victim</td><td>Campaigns delivering remote access trojans, 2024 <span data-src="trycf"></span></td><td><t>T1572</t> <t>T1090</t></td><td><code>cloudflared</code> where it should not be; lookups for <code>trycloudflare.com</code></td></tr>
+    <tr><td><b>Cloudflare Workers</b></td><td>A small cloud function redirects to the real server</td><td>BlackWater malware, 2020 <span data-src="blackwater"></span></td><td><t>T1090.002</t> <t>T1583.007</t></td><td>Unfamiliar <code>workers.dev</code> names, especially from non-browser processes</td></tr>
+    <tr><td><b>GitHub</b></td><td>Commands and results sit in gists, issues or files; or a page only points to the real server</td><td>SLUB read commands from a Gist, 2019 <span data-src="slub"></span>; APT29's HAMMERTOSS fetched images hiding commands from GitHub, 2015 <span data-src="hammertoss"></span></td><td><t>T1102.001</t> <t>T1102.002</t></td><td>GitHub API calls from servers or unexpected processes</td></tr>
+    <tr><td><b>Microsoft Teams</b></td><td>Messages carry tasks, or call relay servers tunnel traffic</td><td>Research, not an observed attack: Praetorian's “Ghost Calls” on web conferencing relays, 2025 <span data-src="ghost"></span></td><td><t>T1102.002</t> <t>T1090</t></td><td>Non-Teams processes using Teams endpoints</td></tr>
+    <tr><td><b>Outlook, SharePoint (Graph)</b></td><td>Draft emails or files work as a mailbox for commands</td><td>FINALDRAFT <span data-src="finaldraft"></span>; a modified Havoc using SharePoint <span data-src="havocsp"></span>, 2025</td><td><t>T1102.002</t></td><td>Unknown app registrations, odd Graph API activity</td></tr>
+    <tr><td><b>Slack, Discord, Telegram</b></td><td>Bots and webhooks take commands and stolen data</td><td>SLUB; many information stealers use Telegram bots</td><td><t>T1102.002</t> <t>T1102.003</t></td><td><code>api.telegram.org</code> or Discord webhooks from unapproved processes</td></tr>
+    <tr><td><b>Google Calendar, Drive, Dropbox</b></td><td>Event text or files hold encrypted tasks</td><td>APT41's TOUGHPROGRESS used Calendar, 2025 <span data-src="toughprogress"></span></td><td><t>T1102.002</t></td><td>Cloud API traffic from something that is not the browser or sync client</td></tr>
+  </table></div>
+  <p class="note">You often cannot block these domains. So the question changes from “is this destination bad?” to <b>“should this process, on this machine, be talking to it?”</b> Teams is also better known as a way <b>in</b> (fake IT support) than as a C2 channel. Do not mix the two up.</p>
+  <div class="lab">
+    <span class="k">Try it · five connections to api.github.com. Which would you investigate?</span>
+    <div class="log" id="ghList"></div>
+    <div class="out" id="ghOut" aria-live="polite">Pick a connection.</div>
+  </div>
+  <div class="take"><span class="k">Remember</span><ul><li>A channel is chosen because you already allow it.</li><li>For trusted services, judge the process and the machine, not the domain.</li><li>Keep an inventory of what normally talks to what.</li></ul></div>
+</section>
+
+<section class="frame chapter" id="c6" data-title="Infrastructure">
+  <h2>Infrastructure</h2>
+  <p class="prose">A serious operator never lets the victim talk straight to the valuable server. They build layers, so that what you can see is cheap to lose.</p>
+  <p class="prose">Think of it from the attacker's side. The team server holds their access, tools and stolen data. If you can see its address, you can block it, report it and investigate it. So it sits behind something disposable.</p><p class="prose">A <b>redirector</b> is a small server or cloud function that receives traffic and forwards only what looks like it came from an implant. A curious analyst who visits the same address is shown a harmless page or sent to a real website. This is why “I browsed to it and it looked fine” clears nothing.</p><h3>Preparation takes time, and leaves traces</h3><p class="prose">Domains must be registered, certificates issued and servers configured before the attack. Certificates appear in public <b>Certificate Transparency</b> logs and registrations in public records, so lookalikes of your own name can be spotted before they are used.</p>
+  <div class="cards">
+    <div class="card"><h4>Servers</h4><span>Rented <t>T1583.003</t>, built on serverless or web services <t>T1583.006</t> <t>T1583.007</t>, or stolen from someone else <t>T1584</t>.</span></div>
+    <div class="card"><h4>Domains</h4><span>Bought <t>T1583.001</t>, then often left to age and get a harmless web category, because brand-new unknown names get blocked.</span></div>
+    <div class="card"><h4>Certificates and tools</h4><span>TLS certificates are obtained and installed <t>T1588.004</t> <t>T1608.003</t>; frameworks are downloaded or bought <t>T1588.002</t>.</span></div>
+    <div class="card"><h4>Redirectors</h4><span>Pass real implant traffic onward and send everyone else somewhere boring <t>T1090.002</t> <t>T1090.003</t> <t>T1665</t>.</span></div>
+    <div class="card"><h4>Tiers</h4><span><b>Short-haul</b> handles frequent interactive work and is likely to burn. <b>Long-haul</b> checks in rarely and is kept in reserve to get back in.</span></div>
+  </div>
+  <div class="lab">
+    <span class="k">Try it · block a node and see what survives</span>
+    <div class="row" id="infraRow"></div>
+    <div class="fig"><svg id="infra" viewBox="0 0 720 220" role="img" aria-label="Layered infrastructure with two paths from victim to team server"></svg></div>
+    <div class="out" id="infraOut" aria-live="polite"></div>
+  </div>
+  <div class="take"><span class="k">Remember</span><ul><li>What you see first is usually the cheapest layer.</li><li>Assume there is a second path until you have proved otherwise.</li><li>Monitor new certificates and domains that imitate your organisation.</li></ul></div>
+</section>
+
+<section class="frame chapter" id="c7" data-title="Staying hidden">
+  <h2>Staying hidden and staying alive</h2>
+  <p class="prose">Every trick buys the attacker something and costs them a clue. Learn them in pairs.</p>
+  <p class="prose">Two goals sit behind these. <b>Hiding</b> means the traffic does not stand out. <b>Resilience</b> means blocking one thing does not end control. Read each card as a pair: the benefit to the attacker and the clue it forces them to leave.</p>
+  <div class="cards" id="tricks"></div>
+  <div class="take"><span class="k">Remember</span><ul><li>No trick is free: each adds behaviour that normal software does not have.</li><li>After blocking, watch for the replacement.</li></ul></div>
+</section>
+
+<section class="frame chapter" id="c8" data-title="The frameworks">
+  <h2>The frameworks</h2>
+  <p class="prose">Most intruders do not write their own C2. Know the names, but detect the behaviour: names and defaults change.</p>
+  <p class="prose">A <b>C2 framework</b> is the ready-made kit: a server, a way to generate implants, listeners for several channels and an interface for operators. Defenders use the same kits in authorised <b>red team</b> exercises to test whether detection works.</p><p class="prose">Frameworks allow their traffic to be reshaped, so that URLs, headers and timing imitate something else. A signature on the default settings catches careless operators only.</p>
+  <div class="scroll"><table>
+    <tr><th>Tool</th><th>What it is</th><th>Why a defender cares</th></tr>
+    <tr><td><b>Cobalt Strike</b></td><td>Commercial adversary simulation; cracked copies circulate. ATT&amp;CK <t>S0154</t></td><td>Very common in ransomware intrusions; profiles can reshape its traffic</td></tr>
+    <tr><td><b>Sliver</b></td><td>Open source, by Bishop Fox</td><td>A free alternative that real actors have adopted</td></tr>
+    <tr><td><b>Mythic</b></td><td>Open source platform with swappable agents and channel profiles</td><td>One server, many different-looking implants</td></tr>
+    <tr><td><b>Havoc</b></td><td>Open source framework</td><td>Seen in real campaigns, including the SharePoint case above</td></tr>
+    <tr><td><b>Brute Ratel</b></td><td>Commercial; designed to be hard for EDR to see</td><td>Leaked copies have been misused</td></tr>
+    <tr><td><b>Remote management tools</b></td><td>Legitimate, signed support software <t>T1219</t></td><td>No malware needed. Keep a list of approved ones and alert on the rest</td></tr>
+  </table></div>
+  <p class="note"><b>Botnet</b> C2 gives one command to thousands of machines at once. <b>Hands-on-keyboard</b> C2 is a person working carefully inside one network. The second is slower, quieter and usually more dangerous to an organisation.</p>
+  <div class="take"><span class="k">Remember</span><ul><li>Knowing a tool's defaults helps; detecting what any tool must do helps for longer.</li><li>Unapproved remote management software is C2 until shown otherwise.</li></ul></div>
+  <div class="lab quiz" data-quiz="1"><span class="k">Checkpoint · stage 2</span></div>
+</section>
+
+<div class="stage">Stage 3 · Catch it</div>
+
+<section class="frame chapter" id="c9" data-title="Detection on the network">
+  <h2>Detection on the network</h2>
+  <p class="prose">You will rarely read the contents, so you work from <b>metadata</b>: who talked to whom, when, how often and how much. Good detection asks several weak questions and adds the answers together, since any single one has innocent explanations.</p><h3>How beacon analysis works</h3><ol class="prose"><li>Group connections by source and destination.</li><li>Measure the gaps between them. Software on a timer has gaps that cluster; people do not.</li><li>Measure the sizes. Empty check-ins are nearly identical.</li><li>Check how rare the destination is across your organisation.</li><li>Remove the known good: updates, monitoring, mail and sync clients.</li></ol><h3>Signals</h3>
+  <ul class="prose">
+    <li><b>Beaconing:</b> many similar-sized connections at near-regular gaps, over hours <t>T1071</t>.</li>
+    <li><b>DNS:</b> very long, random-looking subdomains, huge numbers of unique names under one domain, odd record types, many failed lookups <t>T1071.004</t> <t>T1568</t>.</li>
+    <li><b>TLS:</b> fingerprints such as JA4, self-signed or very new certificates <t>T1573</t>.</li>
+    <li><b>Destination:</b> a newly registered domain, or one that only a single machine visits.</li>
+    <li><b>Volume and ports:</b> more going out than coming in; a protocol on the wrong port <t>T1041</t> <t>T1571</t>.</li>
+  </ul>
+  <p class="prose">Sources: Zeek, proxy logs, DNS logs, flow records. RITA scores beaconing from Zeek logs.</p>
+  <div class="lab">
+    <span class="k">Try it · pick the beacon out of one hour of proxy traffic</span>
+    <div class="log" id="netList"></div>
+    <div class="out" id="netOut" aria-live="polite">Each strip is one hour; each mark is a connection. Click the suspicious one.</div>
+  </div>
+  <p class="prose"><b>False positives</b> are normal here. Many honest programs beacon. Keep a reviewed list of them, with an owner and an expiry date, so the list does not become a hiding place.</p><div class="case"><span class="k">At Northwind</span>The proxy log showed PC-03 calling one lookalike domain about once a minute for five hours.</div><div class="take"><span class="k">Remember</span><ul><li>Time, size and rarity survive encryption.</li><li>Combine signals; one alone is weak.</li></ul></div>
+</section>
+
+<section class="frame chapter" id="c10" data-title="Detection on the endpoint">
+  <h2>Detection on the endpoint</h2>
+  <p class="prose">The network shows that something is talking. The endpoint shows <b>what</b> is talking and how it got there.</p>
+  <p class="prose">Endpoint logs answer the questions the network cannot: which program made the connection, what started it, which account it ran as, and what it changed.</p><p class="prose">Attackers prefer to use tools already on the machine, called <b>living off the land</b>, because those are signed and trusted. The name of the program therefore matters less than the <b>context</b>: who started it, with what command line, and what it did next.</p><p class="prose"><b>Process injection</b> means running code inside another process, so that the traffic appears to come from something innocent.</p>
+  <div class="scroll"><table>
+    <tr><th>Look at</th><th>Suspicious sign</th><th>ATT&amp;CK</th></tr>
+    <tr><td><b>Process ancestry</b></td><td>Office, browser or Explorer starting a shell or a system tool</td><td><t>T1059.001</t> <t>T1218</t></td></tr>
+    <tr><td><b>Injection</b></td><td>One process writing into or starting threads in another; a quiet system process making web calls</td><td><t>T1055</t></td></tr>
+    <tr><td><b>Persistence</b></td><td>New Run key, scheduled task or service</td><td><t>T1547.001</t> <t>T1053.005</t> <t>T1543.003</t></td></tr>
+    <tr><td><b>Pipes and spread</b></td><td>Unusual named pipes; files copied to admin shares</td><td><t>T1021.002</t> <t>T1570</t> <t>T1090.001</t></td></tr>
+  </table></div>
+  <p class="prose">Sysmon events worth knowing: 1 (process created), 3 (network connection), 8 (remote thread), 11 (file created), 13 (registry value set), 17 and 18 (named pipes), 22 (DNS query). EDR products collect the same kinds of signal.</p>
+  <div class="lab">
+    <span class="k">Try it · read the process tree and click the first process that should not be there</span>
+    <div class="tree" id="tree"></div>
+    <div class="out" id="treeOut" aria-live="polite">This is a clinic receptionist's laptop.</div>
+  </div>
+  <h3>Logging to switch on first</h3><ul class="prose"><li>Process creation with command lines (Sysmon, or event 4688 with command line auditing).</li><li>PowerShell script block logging (event 4104).</li><li>Scheduled task creation (4698) and service installation (7045).</li><li>Plug and Play device auditing (6416).</li></ul><div class="take"><span class="k">Remember</span><ul><li>Parent, child and command line tell the story.</li><li>You cannot investigate what you did not log.</li></ul></div>
+</section>
+
+<section class="frame chapter" id="c11" data-title="Hunting and intelligence">
+  <h2>Hunting and intelligence</h2>
+  <p class="prose">Hunting means looking before an alert tells you to. Start from a <b>hypothesis</b> (“if someone is beaconing through a cloud service, a non-browser process will be calling it”), test it against logs, and turn what you learn into a rule, often written in <b>Sigma</b>.</p>
+  <p class="prose">An alert waits for a rule to fire. A hunt assumes something may already be inside and goes looking. A hunt that finds nothing still has value if it shows which logs are missing or produces a new rule.</p><h3>The hunting loop</h3><ol class="prose"><li><b>Hypothesis:</b> a specific behaviour you expect to see if an attacker is present.</li><li><b>Data:</b> check you actually collect what would show it.</li><li><b>Search</b> and group; study the rare results.</li><li><b>Decide:</b> explain each one or escalate it.</li><li><b>Keep it:</b> turn the search into a detection, and write down the gaps.</li></ol>
+  <p class="prose">The <b>Pyramid of Pain</b> (David Bianco) ranks what you can detect by how much it costs the attacker to change: file hashes, IP addresses, domain names, network and host artefacts, tools, and at the top, behaviour. Aim high.</p>
+  <p class="prose">Infrastructure <b>pivoting</b> follows what attackers reuse <t>T1583</t> <t>T1584</t> <t>T1608</t>.</p>
+  <div class="lab">
+    <span class="k">Try it · walk a pivot from one address</span>
+    <div class="row"><button class="btn" id="pivNext" type="button">Pivot</button></div>
+    <div class="log" id="pivLog"></div>
+  </div>
+  <div class="lab quiz" data-quiz="2"><span class="k">Checkpoint · stage 3</span></div>
+</section>
+
+<div class="stage">Stage 4 · Stop it and prove you can</div>
+
+<section class="frame chapter" id="c12" data-title="Defence and response">
+  <h2>Defence and response</h2>
+  <p class="prose">No single control wins. Switch controls on and watch where Northwind's intrusion breaks.</p>
+  <p class="prose">Prevention narrows the options; detection catches what gets through; response limits the damage. C2 defence is strongest where your network is strict about <b>outbound</b> traffic.</p><h3>Where to start</h3><ul class="prose"><li>Servers should reach only the destinations they need. Most need very few.</li><li>Send all web traffic through a proxy, and block direct connections out.</li><li>Allow DNS only to your own resolvers, and log it.</li><li>Know which remote access tools are approved.</li><li>Separate workstations from each other, so one cannot easily reach the next.</li></ul><p class="prose"><b>TLS inspection</b> reveals more but has costs: privacy duties, broken applications and a very sensitive system to protect. Decide it deliberately.</p>
+  <div class="lab">
+    <span class="k">Try it · build your defence</span>
+    <div class="row" id="ctlRow"></div>
+    <div class="log" id="ctlLog"></div>
+    <div class="out" id="ctlOut" aria-live="polite"></div>
+  </div>
+  <h3>When you find a live C2</h3>
+  <ol class="prose">
+    <li><b>Confirm</b> it, and keep the evidence: memory, logs, the sample.</li>
+    <li><b>Scope</b> before you act: which hosts, accounts, domains and persistence? Blocking one channel too early tells the attacker and leaves their fallback working.</li>
+    <li><b>Contain</b> everything together: isolate hosts, block all known destinations, disable accounts. If data is leaving or ransomware is starting, contain at once and finish scoping after.</li>
+    <li><b>Evict:</b> remove persistence, rebuild, reset credentials.</li>
+    <li><b>Watch</b> for the return, then fix the way in.</li>
+  </ol>
+  <div class="take"><span class="k">Remember</span><ul><li>Restrict egress, especially from servers.</li><li>Scope first, then contain everything at once, unless damage is already happening.</li></ul></div>
+</section>
+
+<section class="frame chapter" id="c13" data-title="Capstone">
+  <h2>Capstone: the 02:14 alert</h2>
+  <p class="prose">You are on call at Northwind. Work the alert from start to finish.</p>
+  <p class="prose">Use what you have learned. Wrong answers explain why, so try them if you are unsure.</p>
+  <div class="lab">
+    <span class="k">Investigation</span>
+    <div class="out" id="capText" aria-live="polite"></div>
+    <div class="log" id="capOpts"></div>
+  </div>
+</section>
+
+</div>
+
+<section class="frame" id="coverage">
+  <p class="tag">ATT&amp;CK coverage</p>
+  <h2>What you have covered</h2>
+  <p class="lede">Every technique in this guide. Mark a chapter as read (top of each chapter) and its techniques light up.</p>
+  <div class="cov" id="cov"></div>
+</section>
+
+<section class="frame" id="glossary">
+  <p class="tag">Glossary</p>
+  <h2>Words used here</h2>
+  <input type="search" id="find" placeholder="Search the glossary" aria-label="Search the glossary">
+  <dl id="gloss"></dl>
+</section>
+
+<section class="frame" id="next">
+  <p class="tag">Go further</p>
+  <h2>Keep learning</h2>
+  <ul class="prose">
+    <li><a href="https://attack.mitre.org/tactics/TA0011/" target="_blank" rel="noopener">MITRE ATT&amp;CK: Command and Control</a></li>
+    <li><a href="https://thedfirreport.com/" target="_blank" rel="noopener">The DFIR Report</a>: full intrusion timelines</li>
+    <li><a href="https://github.com/bluscreenofjeff/Red-Team-Infrastructure-Wiki" target="_blank" rel="noopener">Red Team Infrastructure Wiki</a>: infrastructure design, partly dated</li>
+    <li><a href="https://www.activecountermeasures.com/" target="_blank" rel="noopener">Active Countermeasures</a> and <a href="https://github.com/activecm/rita" target="_blank" rel="noopener">RITA</a></li>
+    <li><a href="https://www.malware-traffic-analysis.net/" target="_blank" rel="noopener">Malware-Traffic-Analysis.net</a>: practice captures</li>
+    <li><a href="https://lolc2.github.io/" target="_blank" rel="noopener">LOLC2</a>: services abused as C2</li>
+  </ul>
+</section>
+
+<footer>For defence and learning. It explains concepts and detection, not how to build or evade. The Northwind intrusion, hosts and addresses are fictional; addresses come from ranges reserved for documentation. ATT&amp;CK names checked against version 20.1. ATT&amp;CK is a trademark of The MITRE Corporation.</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;if(tag==="button")n.type="button";return n}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* ── ATT&CK names ─────────────────────────────────────────────── */
+var T={TA0011:"Command and Control",
+T1001:"Data Obfuscation",T1008:"Fallback Channels",T1021:"Remote Services","T1021.002":"SMB/Windows Admin Shares","T1027.006":"HTML Smuggling",T1041:"Exfiltration Over C2 Channel",
+"T1053.005":"Scheduled Task",T1055:"Process Injection",T1059:"Command and Scripting Interpreter","T1059.001":"PowerShell",T1071:"Application Layer Protocol","T1071.001":"Web Protocols","T1071.002":"File Transfer Protocols","T1071.003":"Mail Protocols","T1071.004":"DNS","T1071.005":"Publish/Subscribe Protocols",
+T1078:"Valid Accounts",T1090:"Proxy","T1090.001":"Internal Proxy","T1090.002":"External Proxy","T1090.003":"Multi-hop Proxy","T1090.004":"Domain Fronting",T1091:"Replication Through Removable Media",T1095:"Non-Application Layer Protocol",
+T1102:"Web Service","T1102.001":"Dead Drop Resolver","T1102.002":"Bidirectional Communication","T1102.003":"One-Way Communication",T1104:"Multi-Stage Channels",T1105:"Ingress Tool Transfer",T1132:"Data Encoding",T1133:"External Remote Services",
+T1189:"Drive-by Compromise",T1190:"Exploit Public-Facing Application",T1195:"Supply Chain Compromise",T1199:"Trusted Relationship",T1200:"Hardware Additions","T1204.001":"Malicious Link","T1204.002":"Malicious File","T1204.004":"Malicious Copy and Paste",
+T1205:"Traffic Signaling",T1218:"System Binary Proxy Execution",T1219:"Remote Access Tools",T1486:"Data Encrypted for Impact","T1543.003":"Windows Service","T1547.001":"Registry Run Keys / Startup Folder",
+"T1566.001":"Spearphishing Attachment","T1566.002":"Spearphishing Link","T1566.003":"Spearphishing via Service","T1566.004":"Spearphishing Voice",T1568:"Dynamic Resolution","T1568.001":"Fast Flux DNS","T1568.002":"Domain Generation Algorithms",
+T1570:"Lateral Tool Transfer",T1571:"Non-Standard Port",T1572:"Protocol Tunneling",T1573:"Encrypted Channel",T1583:"Acquire Infrastructure","T1583.001":"Domains","T1583.003":"Virtual Private Server","T1583.006":"Web Services","T1583.007":"Serverless","T1583.008":"Malvertising",
+T1584:"Compromise Infrastructure","T1588.002":"Tool","T1588.004":"Digital Certificates",T1608:"Stage Capabilities","T1608.003":"Install Digital Certificate","T1608.006":"SEO Poisoning",T1665:"Hide Infrastructure",
+M1017:"User Training",M1020:"SSL/TLS Inspection",M1021:"Restrict Web-Based Content",M1030:"Network Segmentation",M1031:"Network Intrusion Prevention",M1034:"Limit Hardware Installation",M1037:"Filter Network Traffic",M1038:"Execution Prevention",
+S0154:"Cobalt Strike"};
+function url(id){
+  var base="https://attack.mitre.org/";
+  if(id.indexOf("TA")===0)return base+"tactics/"+id+"/";
+  if(id[0]==="M")return base+"mitigations/"+id+"/";
+  if(id[0]==="S")return base+"software/"+id+"/";
+  return base+"techniques/"+id.replace(".","/")+"/";
+}
+function tag(id){return '<a class="t" href="'+url(id)+'" target="_blank" rel="noopener" title="'+(T[id]||id)+'">'+id+' '+(T[id]||"")+'</a>'}
+function tags(s){return s.split(" ").map(tag).join("")}
+function upgrade(root){[].slice.call(root.querySelectorAll("t")).forEach(function(n){var w=document.createElement("span");w.innerHTML=tag(n.textContent.trim());n.replaceWith(w.firstChild)})}
+
+/* ── sources ──────────────────────────────────────────────────── */
+var SRC={
+trycf:"https://www.proofpoint.com/us/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats",
+blackwater:"https://securityaffairs.com/99640/malware/covid-19-attack-cloudflare-c2.html",
+slub:"https://www.trendmicro.com/en_us/research/19/c/new-slub-backdoor-uses-github-communicates-via-slack.html",
+hammertoss:"https://services.google.com/fh/files/misc/rpt-apt29-hammertoss-stealthy-tactics-define-en.pdf",
+ghost:"https://www.praetorian.com/blog/ghost-calls-abusing-web-conferencing-for-covert-command-control-part-1-of-2/",
+finaldraft:"https://www.elastic.co/security-labs/finaldraft",
+havocsp:"https://www.fortinet.com/blog/threat-research/havoc-sharepoint-with-microsoft-graph-api-turns-into-fud-c2",
+toughprogress:"https://cloud.google.com/blog/topics/threat-intelligence/apt41-innovative-tactics",
+fin7:"https://www.bleepingcomputer.com/news/security/fbi-hackers-target-us-defense-firms-with-malicious-usb-packages/",
+badusb:"https://srlabs.de/blog/usb-peripherals-turn"};
+
+/* ── 0: web request ───────────────────────────────────────────── */
+var REQ=["<b>1. Process.</b> The browser, a program on the laptop, wants a page.","<b>2. DNS.</b> The laptop asks which IP address the name belongs to. The answer is 203.0.113.20.","<b>3. Connection.</b> It opens a TCP connection to that address on port 443.","<b>4. TLS.</b> Both sides agree keys. Watchers can still see the address, timing, size and usually the server name.","<b>5. HTTP.</b> The browser asks for the page; the server replies. An implant uses these very same five steps."];
+var ri=0;
+$("reqNext").onclick=function(){$("reqOut").innerHTML=REQ[ri];ri=(ri+1)%REQ.length;this.textContent=ri?"Next step":"Start again"};
+
+/* ── 2: timeline ──────────────────────────────────────────────── */
+var KILL=[
+["Prepare","TA0042 Resource Development. The attacker rents a server and registers <code>northwind-benefits.example</code>.","T1583.001 T1583.003"],
+["Get in","TA0001 Initial Access. A receptionist gets an email with an archive attached.","T1566.001"],
+["Run","TA0002 Execution. Opening the file starts a script.","T1204.002 T1059"],
+["Stay","TA0003 Persistence. A scheduled task is created so the implant survives a restart.","T1053.005"],
+["Control","TA0011. The implant starts calling out every few minutes. <b>Everything after this depends on it.</b>","T1071.001"],
+["Take","TA0010 Exfiltration. Patient records leave through the same channel.","T1041"],
+["Damage","TA0040 Impact. Ransomware is deployed across the network.","T1486"]];
+KILL.forEach(function(k,i){var b=el("button","btn",(i+1)+" "+k[0]);b.onclick=function(){[].forEach.call($("killRow").children,function(c){c.classList.remove("on")});b.classList.add("on");$("killOut").innerHTML=k[1]+"<br>"+tags(k[2])};$("killRow").appendChild(b)});
+
+/* ── shared "pick one" list ───────────────────────────────────── */
+function picks(listId,outId,items){
+  items.forEach(function(it){
+    var b=el("button","btn plain",it[0]);
+    b.onclick=function(){b.classList.add(it[1]?"good":"bad");$(outId).innerHTML=(it[1]?"<b>Yes.</b> ":"<b>No.</b> ")+it[2]};
+    $(listId).appendChild(b);
+  });
+}
+
+/* ── 3: BadUSB ────────────────────────────────────────────────── */
+var USB=[
+["00.0s","A new USB device connects",0,"Too early to know it is hostile if every device is allowed. A device-control policy that refuses unknown devices would stop everything here, but only if you set it up beforehand."],
+["00.8s","Windows installs it as a <b>keyboard</b> (a second one)",1,"A laptop that already has a keyboard gaining another is the first real signal. Device installation restrictions block it at this point, and event 6416 can raise an alert."],
+["02.1s","The Run box opens",0,"Catchable, but the keyboard appeared before this."],
+["02.6s","PowerShell starts, child of <code>explorer.exe</code>",0,"A good EDR detection, but there was an earlier signal."],
+["05.0s","PowerShell downloads a file",0,"The proxy may block it. Earlier signals existed."],
+["09.0s","First beacon to <code>cdn.northwind-benefits.example</code>",0,"Now you are fighting C2 itself. Look much earlier."]];
+$("usbPlay").onclick=function(){
+  var btn=this,i=0;btn.disabled=true;$("usbLog").innerHTML="";$("usbOut").textContent="Watching…";
+  (function next(){
+    var u=USB[i],b=el("button","btn plain","<span>"+u[0]+"</span><span>"+u[1]+"</span>");
+    b.onclick=function(){b.classList.add(u[2]?"good":"bad");$("usbOut").innerHTML=(u[2]?"<b>Correct.</b> ":"<b>Not the best.</b> ")+u[3]};
+    $("usbLog").appendChild(b);
+    if(++i<USB.length)setTimeout(next,550);else{btn.disabled=false;btn.textContent="Replay";$("usbOut").textContent="Now click the earliest realistic catch."}
+  })();
+};
+
+/* ── 4: beacon simulator ──────────────────────────────────────── */
+var NS="http://www.w3.org/2000/svg";
+function svg(tagName,attrs,parent,text){var n=document.createElementNS(NS,tagName);for(var k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;if(parent)parent.appendChild(n);return n}
+function rng(seed){return function(){seed=(seed*16807)%2147483647;return seed/2147483647}}
+function beat(){
+  var s=+$("sleep").value,j=+$("jit").value,r=rng(7),t=0,n=0,g=$("beat");
+  $("sleepV").textContent=s+" s";$("jitV").textContent=j+" %";g.innerHTML="";
+  svg("line",{x1:10,x2:710,y1:45,y2:45,stroke:"var(--line)"},g);
+  while((t+=s*(1+(r()*2-1)*j/100))<=3600){n++;svg("rect",{x:10+t/3600*700,y:20,width:1.6,height:25,fill:"var(--red)"},g)}
+  ["0","15","30","45","60 min"].forEach(function(l,i){svg("text",{x:10+i*175,y:62,fill:"var(--dim)","font-size":10,"text-anchor":i===0?"start":i===4?"end":"middle"},g,l)});
+  $("beatOut").innerHTML="<b>"+n+"</b> check-ins in an hour. A task waits up to about <b>"+Math.round(s*(1+j/100))+" s</b> before the implant collects it. "+
+    (j<15?"The rhythm is obvious: simple interval analysis finds it.":j<50?"The gaps vary, but their average over hours still stands out.":"Hard to see by interval alone: also use destination rarity, payload sizes and which process is calling.");
+}
+$("sleep").oninput=beat;$("jit").oninput=beat;beat();
+
+/* ── 5: channels ──────────────────────────────────────────────── */
+var CH=[
+["HTTP / HTTPS","Almost always allowed out, and encrypted with HTTPS.","Regular timing, odd URLs or headers, new domains.","T1071.001"],
+["DNS","Works even where web access is blocked, because machines need names resolved. Slow.","Floods of long, unique subdomains under one domain.","T1071.004"],
+["SMB and named pipes","Lets machines with no internet relay through a neighbour.","Unusual pipe names; workstations talking to workstations.","T1071.002 T1090.001"],
+["Mail, publish/subscribe","Blends into mail or device messaging traffic.","Mail or MQTT clients on machines that should not have them.","T1071.003 T1071.005"],
+["Raw protocols, odd ports","Custom or low-level traffic such as ICMP, or a known protocol on a strange port.","Large or frequent ICMP; protocol and port that do not match.","T1095 T1571"],
+["Cloud and social services","Trusted domains with valid certificates.","The wrong process calling a legitimate API.","T1102"],
+["Tunnels","One protocol wrapped inside another to slip through.","Tunnel software, long-lived connections, odd volumes.","T1572"]];
+CH.forEach(function(c,i){var b=el("button","btn",c[0]);b.onclick=function(){[].forEach.call($("chanRow").children,function(x){x.classList.remove("on")});b.classList.add("on");$("chanOut").innerHTML="<span class='k'>Why attackers choose it</span>"+c[1]+"<span class='k'>What it leaves behind</span>"+c[2]+"<br>"+tags(c[3])};$("chanRow").appendChild(b);if(!i)b.click()});
+
+picks("ghList","ghOut",[
+["Developer laptop · <code>git.exe</code>",0,"Normal. This is what git is for."],
+["Build server · CI runner service",0,"Expected for a build server, if it builds from GitHub."],
+["Marketing laptop · <code>chrome.exe</code>",0,"A browser visiting GitHub is ordinary."],
+["Finance PC · <code>rundll32.exe</code>, every 60 s",1,"A system tool with no reason to call GitHub, on a machine that does no development, on a timer."],
+["Domain controller · <code>powershell.exe</code>",1,"A domain controller should barely reach the internet at all."]]);
+
+/* ── 6: infrastructure ────────────────────────────────────────── */
+var NODE={v:[20,90,"Victim"],r1:[210,25,"Redirector A"],r2:[210,155,"Redirector B"],s1:[400,25,"Short-haul"],s2:[400,155,"Long-haul"],ts:[590,90,"Team server"]};
+var EDGE=[["v","r1"],["v","r2"],["r1","s1"],["r2","s2"],["s1","ts"],["s2","ts"]],down={};
+function infra(){
+  var g=$("infra");g.innerHTML="";
+  var a=!down.r1&&!down.s1&&!down.ts,b=!down.r2&&!down.s2&&!down.ts;
+  EDGE.forEach(function(e){
+    var p=NODE[e[0]],q=NODE[e[1]],path=(e[0]+e[1]).indexOf("1")>-1?a:b;
+    svg("line",{x1:p[0]+110,y1:p[1]+20,x2:q[0],y2:q[1]+20,stroke:path?"var(--red)":"var(--line)","stroke-width":path?1.8:1,"stroke-dasharray":path?"6 4":"2 5"},g);
+  });
+  Object.keys(NODE).forEach(function(k){
+    var n=NODE[k];
+    svg("rect",{x:n[0],y:n[1],width:110,height:40,fill:down[k]?"var(--red-soft)":"var(--panel)",stroke:down[k]?"var(--red)":"var(--ink)"},g);
+    svg("text",{x:n[0]+55,y:n[1]+24,fill:"var(--ink)","font-size":11,"text-anchor":"middle","text-decoration":down[k]?"line-through":"none"},g,n[2]);
+  });
+  $("infraOut").innerHTML=down.ts?"<b>Cut.</b> But you rarely find or reach the team server; seizing it usually needs a provider or law enforcement.":
+    a&&b?"Both paths are live.":a||b?"<b>Still controlled</b> through the "+(a?"short-haul":"long-haul")+" path. Blocking one thing you found is not eviction.":
+    "<b>Both paths cut.</b> The server survives, and new redirectors are cheap. Now remove the implant.";
+}
+["r1","r2","s1","s2","ts"].forEach(function(k){var b=el("button","btn","Block "+NODE[k][2]);b.setAttribute("aria-pressed","false");b.onclick=function(){down[k]=!down[k];b.classList.toggle("on",down[k]);b.setAttribute("aria-pressed",!!down[k]);infra()};$("infraRow").appendChild(b)});
+infra();
+
+/* ── 7: tricks and tells ──────────────────────────────────────── */
+[["Encryption and encoding","Contents cannot be read in transit.","Certificate details, TLS fingerprint, high-entropy fields.","T1573 T1132"],
+["Looking like something else","Traffic imitates a popular application or hides data in images.","Fields that do not match the real application; wrong process.","T1001"],
+["Domain fronting","The visible name is a reputable site; the true destination is inside the encrypted request. Many providers now block it.","Name in TLS differs from the HTTP Host header (needs TLS inspection).","T1090.004"],
+["Fast flux","One name, constantly changing addresses.","Very short DNS lifetimes, many unrelated addresses.","T1568.001"],
+["Generated domains (DGA)","The implant computes many names, so blocking one is useless.","Bursts of failed lookups for random-looking names.","T1568.002"],
+["Dead drop","A public post or page holds the current server address.","A process reads a public page, then connects somewhere new.","T1102.001"],
+["Fallback channels","A second route when the first is blocked.","A new destination appears right after you block one.","T1008"],
+["Traffic signalling","Something stays silent until it sees a special packet or sequence.","Unexplained firewall changes or listeners; rare in logs.","T1205"],
+["Peer relays","Only one machine talks outside; the rest talk to it.","One internal host acting like a server for its neighbours.","T1090.001"]]
+.forEach(function(x){$("tricks").appendChild(el("div","card","<h4>"+x[0]+"</h4><span><span class='k'>Buys the attacker</span>"+x[1]+"</span><span><span class='k'>The tell</span>"+x[2]+"</span><span>"+tags(x[3])+"</span>"))});
+
+/* ── 9: spot the beacon ───────────────────────────────────────── */
+(function(){
+  var r=rng(11);
+  function strip(times){var s='<svg viewBox="0 0 600 18" preserveAspectRatio="none" aria-hidden="true">';times.forEach(function(t){s+='<rect x="'+(t*598).toFixed(1)+'" y="2" width="1.6" height="14" fill="var(--red)"/>'});return s+"</svg>"}
+  function many(n,f){var a=[];for(var i=0;i<n;i++)a.push(f(i));return a}
+  picks("netList","netOut",[
+    ["PC-07 → news site"+strip(many(45,function(i){return (i<25?0.1:0.55)+r()*0.12})),0,"Bursts while someone reads, then silence. That is human."],
+    ["PC-12 → antivirus update server"+strip([0.02,0.52]),0,"Regular, but rare, expected and to a known vendor."],
+    ["PC-03 → cdn.northwind-benefits.example"+strip(many(58,function(i){return (i+0.5+(r()-0.5)*0.35)/59})),1,"About once a minute, all hour, slightly uneven (jitter), to a lookalike domain."],
+    ["PC-19 → video meeting service"+strip(many(150,function(){return 0.3+r()*0.4})),0,"Dense traffic for the length of a meeting, to a known service."]]);
+})();
+
+/* ── 10: process tree ─────────────────────────────────────────── */
+[["","explorer.exe",0,"The Windows desktop. Normal."],
+["d1","outlook.exe",0,"The mail client. Normal."],
+["d2","winword.exe  (invoice.docm)",0,"Opening an attachment is risky but happens all day. Look at what it starts."],
+["d3","powershell.exe  -hidden",1,"A word processor has no business starting a hidden shell. This is the break in the story."],
+["d1","chrome.exe",0,"The browser. Normal."],
+["d2","chrome.exe  (renderer)",0,"Browsers start many copies of themselves."],
+["d1","teams.exe",0,"Expected on this laptop."]]
+.forEach(function(p){var b=el("button","btn plain "+p[0],(p[0]?"└ ":"")+p[1]);b.onclick=function(){b.classList.add(p[2]?"good":"bad");$("treeOut").innerHTML=(p[2]?"<b>Found it.</b> ":"<b>Not this one.</b> ")+p[3]};$("tree").appendChild(b)});
+
+/* ── 11: pivot ────────────────────────────────────────────────── */
+var PIV=["<b>Start:</b> the proxy shows PC-03 calling <code>198.51.100.23</code>.","<b>Passive DNS:</b> three domains have pointed there, including <code>cdn.northwind-benefits.example</code>.","<b>Certificate:</b> that server's certificate also appears on <code>203.0.113.77</code>, which your logs have never seen.","<b>Registration:</b> the domains were registered the same day through the same registrar.","<b>Server response:</b> both addresses answer unknown visitors with the same unusual page and headers.","<b>Back to your logs:</b> PC-11 contacted the second address last week. You have found a second victim. A shared address or registrar alone proves little; several matches together do."];
+var pi=0;
+$("pivNext").onclick=function(){if(pi>=PIV.length){$("pivLog").innerHTML="";pi=0;this.textContent="Pivot";return}$("pivLog").appendChild(el("div","out",PIV[pi++]));if(pi===PIV.length)this.textContent="Start again";else this.textContent="Pivot"};
+
+/* ── 12: controls ─────────────────────────────────────────────── */
+var CTL=[["att","Attachment filtering","M1021"],["app","Application allowlisting","M1038"],["eg","Egress through a proxy only","M1037"],["dns","DNS and web filtering","M1021"],["tls","TLS inspection","M1020"],["nips","Network detection and blocking","M1031"],["seg","Network segmentation","M1030"]],on={};
+var STEPS=[["The archive reaches the inbox",["att"]],["The script runs",["app"]],["The beacon calls out directly on an odd port",["eg"]],["It falls back to HTTPS to a new lookalike domain",["dns"]],["The traffic profile is matched",["tls","nips"],1],["The attacker spreads to the records server",["seg"]]];
+function ctl(){
+  var log=$("ctlLog"),broke=-1;log.innerHTML="";
+  STEPS.forEach(function(s,i){
+    var stop=s[2]?s[1].every(function(k){return on[k]}):s[1].some(function(k){return on[k]});
+    if(stop&&broke<0)broke=i;
+    log.appendChild(el("div","out",(broke<0?"▶ ":broke===i?"<b>■ BLOCKED</b> ":"· ")+(broke>=0&&i>broke?"<span class='src'>"+s[0]+"</span>":s[0])));
+  });
+  $("ctlOut").innerHTML=broke<0?"<b>The attack succeeds.</b> Turn something on.":"Stopped at step "+(broke+1)+" of "+STEPS.length+". Add controls earlier and keep the later ones: any single control can fail.";
+}
+CTL.forEach(function(c){var b=el("button","btn",c[1]);b.title=c[2]+" "+T[c[2]];b.setAttribute("aria-pressed","false");b.onclick=function(){on[c[0]]=!on[c[0]];b.classList.toggle("on",on[c[0]]);b.setAttribute("aria-pressed",!!on[c[0]]);ctl()};$("ctlRow").appendChild(b)});
+$("ctlRow").parentNode.insertBefore(el("div","src",CTL.map(function(c){return c[1]+" "+tag(c[2])}).join(" &nbsp; ")),$("ctlLog"));
+ctl();
+
+/* ── 13: capstone ─────────────────────────────────────────────── */
+var CAP=[
+["<b>02:14.</b> Alert: PC-03, the receptionist's laptop, has contacted a 6-day-old domain every 60 seconds for five hours. First move?",
+ [["Block the domain and close the ticket",0,"The implant and any fallback channel remain."],["Find which process is making the connections",1,"The endpoint tells you what is talking."],["Reimage the laptop immediately",0,"You would destroy evidence before knowing the spread."]]],
+["The process is <code>rundll32.exe</code>, started by a scheduled task created yesterday at 21:02. "+tags("T1218 T1053.005")+" Next?",
+ [["Look for how it arrived around 21:02, and keep a memory image",1,"You need the entry route and the evidence."],["Upload your internal documents to a public scanner",0,"That publishes your data."],["Delete the task and watch",0,"You alert the attacker and lose the trail."]]],
+["Mail logs show an archive opened at 21:01 "+tags("T1566.001")+". Now scope it. What do you search for?",
+ [["Only the same file hash",0,"The easiest thing for an attacker to change."],["Every host that contacted the domain or related addresses, has a similar task, or received that mail",1,"Search destinations, behaviour and delivery together."],["Only other receptionists",0,"Attackers do not follow your org chart."]]],
+["PC-11 matches too, and it can reach the records server. No data has left in bulk yet. Containment?",
+ [["Isolate both hosts, block all known destinations and reset the exposed accounts, together",1,"Coordinated containment leaves no easy way back."],["Block one domain now and the rest next week",0,"The attacker moves to another channel."],["Email the attacker's registrar and wait",0,"Worth reporting, but it contains nothing today."]]],
+["<b>Contained.</b> Last step: what stops a repeat?",
+ [["Filter that archive type, restrict script and system tools, and alert on beaconing from non-browser processes",1,"You fixed the way in and the way you would see it next time."],["Add the one domain to a blocklist",0,"Bottom of the Pyramid of Pain."]]]];
+var ci=0;
+function cap(){
+  var o=$("capOpts");o.innerHTML="";
+  if(ci>=CAP.length){$("capText").innerHTML="<b>Case closed.</b> You confirmed, scoped, contained and hardened. That is the job.";var r=el("button","btn","Run it again");r.onclick=function(){ci=0;cap()};o.appendChild(r);return}
+  $("capText").innerHTML=CAP[ci][0];
+  CAP[ci][1].forEach(function(a){var b=el("button","btn plain",a[0]);b.onclick=function(){
+    if(a[1]){$("capText").innerHTML="<b>Good.</b> "+a[2];o.innerHTML="";var n=el("button","btn","Continue");n.onclick=function(){ci++;cap()};o.appendChild(n)}
+    else{b.classList.add("bad");if(!b.dataset.said){b.dataset.said=1;b.innerHTML+="<br>"+a[2]}}
+  };o.appendChild(b)});
+}
+cap();
+
+/* ── quizzes ──────────────────────────────────────────────────── */
+var QUIZ=[
+[["Who usually starts the connection?",["The attacker's server","The implant"],1,"Outbound traffic is more easily allowed."],["What does jitter do?",["Randomises check-in timing","Encrypts traffic"],0,"It blurs the rhythm."],["Why does blocking USB storage not stop BadUSB?",["It acts as a keyboard","It uses Wi-Fi"],0,"It is not presenting itself as storage."]],
+[["Why use a redirector?",["To speed up the network","To hide and protect the team server"],1,"The redirector is the part that is cheap to lose."],["Traffic goes to a trusted cloud API. The best question?",["Is the domain bad?","Should this process be calling it?"],1,"Context beats reputation."],["Fake IT support on Teams is mainly…",["Initial access","A C2 channel"],0,"It is how they get in."]],
+[["Highest on the Pyramid of Pain?",["Behaviour","File hash"],0,"Behaviour is the hardest to change."],["Bursts of failed lookups for random names suggest…",["A DGA","A video call"],0,"The implant is trying generated names."],["The endpoint adds what the network cannot?",["Which process is talking","The destination address"],0,"Ancestry and process give the cause."]]];
+[].forEach.call(document.querySelectorAll(".quiz"),function(box){
+  QUIZ[+box.dataset.quiz].forEach(function(q){
+    var d=el("div","q","<b>"+q[0]+"</b>"),row=el("div","row"),fb=el("p");
+    q[1].forEach(function(opt,i){var b=el("button","btn plain",opt);b.onclick=function(){b.classList.add(i===q[2]?"good":"bad");fb.textContent=(i===q[2]?"Correct. "+q[3]:"Not quite. Try again.")};row.appendChild(b)});
+    d.appendChild(row);d.appendChild(fb);box.appendChild(d);
+  });
+});
+
+/* ── sources, tags ────────────────────────────────────────────── */
+[].forEach.call(document.querySelectorAll("[data-src]"),function(n){var u=SRC[n.dataset.src];if(u)n.innerHTML='<a class="t" href="'+u+'" target="_blank" rel="noopener">source ↗</a>';else n.remove()});
+upgrade(document.body);
+
+/* ── map, progress, coverage ──────────────────────────────────── */
+var chapters=[].slice.call(document.querySelectorAll(".chapter")),read=store("c2guide-read")||{};
+var STAGES=[["Understand it",0,5],["See how it is built",5,9],["Catch it",9,12],["Stop it",12,14]];
+STAGES.forEach(function(s){
+  var d=el("div",null,"<b>"+s[0]+"</b>");
+  chapters.slice(s[1],s[2]).forEach(function(c){var i=chapters.indexOf(c),a=el("a",null,i+". "+c.dataset.title);a.href="#"+c.id;a.dataset.c=c.id;d.appendChild(a)});
+  $("map").appendChild(d);
+});
+/* coverage is taken from the rendered tags, including the ones inside the interactives */
+var EXTRA={c2:KILL.map(function(k){return k[2]}).join(" "),c5:CH.map(function(c){return c[3]}).join(" "),c13:"T1218 T1053.005 T1566.001"};
+var found={};
+chapters.forEach(function(c){
+  var ids=[].map.call(c.querySelectorAll("a.t[title]"),function(a){return a.textContent.split(" ")[0]}).concat((EXTRA[c.id]||"").split(" "));
+  ids.forEach(function(id){if(/^T\d/.test(id))(found[id]=found[id]||{})[c.id]=1});
+});
+function paint(){
+  $("cov").innerHTML="";
+  var lit=0,ids=Object.keys(found).sort(),wrap=el("div");
+  ids.forEach(function(id){
+    wrap.insertAdjacentHTML("beforeend",tag(id));
+    if(Object.keys(found[id]).some(function(c){return read[c]})){wrap.lastChild.classList.add("lit");lit++}
+  });
+  $("cov").appendChild(el("div","out","<b>"+lit+"</b> of "+ids.length+" techniques covered."));
+  $("cov").appendChild(wrap);
+  [].forEach.call(document.querySelectorAll("#map a"),function(a){a.classList.toggle("read",!!read[a.dataset.c])});
+}
+chapters.forEach(function(c,i){
+  var p=el("p","tag","Chapter "+i),b=el("button","btn done");
+  function label(){b.textContent=read[c.id]?"Read ■":"Mark as read";b.classList.toggle("on",!!read[c.id])}
+  b.onclick=function(){read[c.id]=!read[c.id];store("c2guide-read",read);label();paint()};
+  label();p.appendChild(b);c.insertBefore(p,c.firstChild);
+});
+paint();
+
+/* ── glossary ─────────────────────────────────────────────────── */
+var G=[["ATT&CK","MITRE's public catalogue of attacker tactics and techniques."],["Beacon","A periodic check-in from an implant."],["C2 / C&C","Command and control."],["Dead drop","A public location that holds instructions or the next address."],["DGA","Domain generation algorithm."],["DNS","The system that turns names into addresses."],["Domain fronting","Showing one name on the outside while asking for another inside TLS."],["EDR","Endpoint detection and response software."],["Egress","Traffic leaving your network."],["Exfiltration","Taking data out."],["Fast flux","Rapidly changing the addresses behind a name."],["Implant","The attacker's program on a victim machine."],["IOC","Indicator of compromise, such as a hash or address."],["Jitter","Randomness added to the check-in interval."],["Listener","The server component waiting for implants."],["Lateral movement","Spreading from one machine to others."],["Named pipe","A Windows channel for processes to talk, also across machines."],["Persistence","Surviving restarts and logoffs."],["Redirector","A disposable server in front of the real one."],["Sigma","A vendor-neutral format for detection rules."],["Sleep","The wait between check-ins."],["Team server","The C2 server operators log in to."],["TLS fingerprint","A signature of how software negotiates encryption, such as JA4."],["TTP","Tactics, techniques and procedures."]];
+function gloss(){var q=$("find").value.toLowerCase();$("gloss").innerHTML=G.filter(function(g){return (g[0]+" "+g[1]).toLowerCase().indexOf(q)>-1}).map(function(g){return "<div><dt>"+g[0].replace(/&/g,"&amp;")+"</dt><dd>"+g[1]+"</dd></div>"}).join("")||"<div><dd>No match.</dd></div>"}
+$("find").oninput=gloss;gloss();
+
+/* ── mode and reading bar ─────────────────────────────────────── */
+var root=document.documentElement;
+function modeLabel(){$("mode").textContent=root.getAttribute("data-mode")==="light"?"Dark":"Light"}
+$("mode").onclick=function(){var l=root.getAttribute("data-mode")!=="light";if(l)root.setAttribute("data-mode","light");else root.removeAttribute("data-mode");try{localStorage.setItem("aoc-mode",l?"light":"dark")}catch(e){}modeLabel()};
+modeLabel();
+addEventListener("scroll",function(){var h=root.scrollHeight-innerHeight;$("bar").style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
+})();
+</script>
+<script src="../mark.js?v=26"></script>
+<script src="../share.js?v=1" data-auto></script>
+</body>
+</html>
