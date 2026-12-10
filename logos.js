@@ -5,10 +5,10 @@
 // A project picks its logo by name, or by a "logo" key in content.json.
 (function (root) {
   var L = {
-    // a locked box: the keyhole is the part that matters
+    // a box in red chains, locked in the middle
     cipherbox:
-      '<path d="M9 9h30v30H9z"/><path d="M15 15h18v18H15z"/>' +
-      '<path class="af" d="M20.5 19h7v7h-2v5h-3v-5h-2z"/>',
+      '<path d="M10 10h28v28H10z"/><path class="a" stroke-dasharray="6 3" d="M5 5l13 13M43 5L30 18M5 43l13-13M43 43L30 30"/>' +
+      '<path d="M18 18h12v12H18z"/><path class="af" d="M22 21h4v4h-1v3h-2v-3h-1z"/>',
     // a file with a red gene on it
     filedna:
       '<path d="M10 5h20l8 8v30H10z"/><path d="M30 5v8h8"/>' +
@@ -17,10 +17,10 @@
     phishbasket:
       '<path d="M6 21L24 7l18 14"/><path d="M6 21v22h36V21L24 34z"/>' +
       '<path class="a" d="M12 20q9-10 19 0-10 10-19 0zM31 20l7-6v12z"/>',
-    // one machine, the trail, and where it led
+    // a globe, and the trail traced across it
     packetautopsy:
-      '<path d="M6 30h12v12H6z"/><path d="M18 30l4-4M24 24l2-2M28 20l2-2"/>' +
-      '<path class="af" d="M30 6h12v12H30z"/>',
+      '<circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="7.5" ry="17"/><path d="M7 24h34"/>' +
+      '<path class="a" stroke-dasharray="4 3" d="M14 34Q19 8 36 15"/><path class="af" d="M10 31h7v7h-7zM33 11h7v7h-7z"/>',
     // a folder, with one file lifted out of it
     filedeck:
       '<path d="M5 13h14l4 5h20v22H5z"/><path d="M5 24h38"/>' +
