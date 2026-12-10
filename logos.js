@@ -5,6 +5,22 @@
 // A project picks its logo by name, or by a "logo" key in content.json.
 (function (root) {
   var L = {
+    // a locked box: the keyhole is the part that matters
+    cipherbox:
+      '<path d="M9 9h30v30H9z"/><path d="M15 15h18v18H15z"/>' +
+      '<path class="af" d="M20.5 19h7v7h-2v5h-3v-5h-2z"/>',
+    // a file with a red gene on it
+    filedna:
+      '<path d="M10 5h20l8 8v30H10z"/><path d="M30 5v8h8"/>' +
+      '<path class="a" d="M18 18c0 5 12 5 12 10s-12 5-12 10M30 18c0 5-12 5-12 10s12 5 12 10M20 19h8M20 28h8M20 37h8"/>',
+    // a fish caught in an envelope
+    phishbasket:
+      '<path d="M6 21L24 7l18 14"/><path d="M6 21v22h36V21L24 34z"/>' +
+      '<path class="a" d="M12 20q9-10 19 0-10 10-19 0zM31 20l7-6v12z"/>',
+    // one machine, the trail, and where it led
+    packetautopsy:
+      '<path d="M6 30h12v12H6z"/><path d="M18 30l4-4M24 24l2-2M28 20l2-2"/>' +
+      '<path class="af" d="M30 6h12v12H30z"/>',
     // a folder, with one file lifted out of it
     filedeck:
       '<path d="M5 13h14l4 5h20v22H5z"/><path d="M5 24h38"/>' +

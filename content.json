@@ -66,6 +66,58 @@
   },
   "projects": [
     {
+      "name": "Cipher Box",
+      "desc": "Lock files and folders with a password in one web page. Nothing is uploaded; for anything sensitive, download the page and run it on your own computer.",
+      "topics": [
+        "security",
+        "encryption",
+        "offline"
+      ],
+      "url": "https://github.com/offport/CipherBox",
+      "live": "https://offport.github.io/CipherBox/",
+      "lang": "JavaScript",
+      "langColor": "#f1e05a"
+    },
+    {
+      "name": "File DNA",
+      "desc": "Drop in a file and see what it really is: its fingerprints, true type, hidden details and warning signs, without opening it or sending it anywhere.",
+      "topics": [
+        "security",
+        "forensics",
+        "offline"
+      ],
+      "url": "https://github.com/offport/FileDNA",
+      "live": "https://offport.github.io/FileDNA/",
+      "lang": "JavaScript",
+      "langColor": "#f1e05a"
+    },
+    {
+      "name": "Phish Basket",
+      "desc": "Check a saved email for signs of phishing and spoofing: forged senders, links that lead elsewhere, risky attachments and pressure in the wording.",
+      "topics": [
+        "security",
+        "phishing",
+        "email"
+      ],
+      "url": "https://github.com/offport/PhishBasket",
+      "live": "https://offport.github.io/PhishBasket/",
+      "lang": "JavaScript",
+      "langColor": "#f1e05a"
+    },
+    {
+      "name": "Packet Autopsy",
+      "desc": "See who a computer talked to from a saved network recording: names, countries on a map, passwords sent in the clear and other things worth a look.",
+      "topics": [
+        "security",
+        "network",
+        "pcap"
+      ],
+      "url": "https://github.com/offport/PacketAutopsy",
+      "live": "https://offport.github.io/PacketAutopsy/",
+      "lang": "JavaScript",
+      "langColor": "#f1e05a"
+    },
+    {
       "name": "FileDeck",
       "desc": "A file manager for your own computer that opens in a browser: browse, preview, upload and organise files from any device on your network, in four looks.",
       "topics": [
