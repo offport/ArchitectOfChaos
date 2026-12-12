@@ -516,6 +516,13 @@
   ],
   "exhibits": [
     {
+      "title": "Software Testing: Two Maps",
+      "href": "exhibits/software-testing-maps.html",
+      "kind": "Map",
+      "date": "Dec 2026",
+      "dek": "Every common kind of software test on two maps: 44 names sorted along seven axes, then the security line opened into security, privacy, audit, compliance and resilience. 103 names, one line each."
+    },
+    {
       "title": "Command and Control: Zero to Hero",
       "href": "exhibits/command-and-control.html",
       "kind": "Field guide",

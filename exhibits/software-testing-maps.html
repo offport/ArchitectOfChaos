@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Software Testing: Two Maps</title>
+<meta name="description" content="Two maps of software testing on one page: every common type of test sorted along seven axes, then the security line opened into security, privacy, audit, compliance and resilience. Each name with a one-line definition.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('aoc-mode')==='light')document.documentElement.setAttribute('data-mode','light')}catch(e){}</script>
+<style>
+/* Two maps, one rail each: every branch of a map is a card hung off the rail, every name a row in the card.
+   Colours, type and line weights follow the blog's theme (theme.css), in both modes. */
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0b;--panel:#101012;--ink:#eceae6;--dim:#a19e98;--line:#3b3936;
+  --red:#f01818;--red-soft:rgba(240,24,24,.16);--on-red:#0a0a0b;
+  --glow-w:0 0 14px rgba(255,255,255,.55),0 0 34px rgba(255,255,255,.18);
+  --glow-r:0 0 12px rgba(240,24,24,.6);
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --body:var(--mono);
+  --gut:max(16px,env(safe-area-inset-left,0px));
+}
+:root[data-mode="light"]{
+  color-scheme:light;
+  --bg:#f2f0eb;--panel:#e8e5de;--ink:#151517;--dim:#5c5954;--line:#cbc7bf;
+  --red:#d01212;--red-soft:rgba(208,18,18,.1);--on-red:#ffffff;
+  --glow-w:0 3px 12px rgba(0,0,0,.22);
+  --glow-r:0 0 10px rgba(208,18,18,.28);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink)}
+b,strong{font-weight:500}
+:focus-visible{outline:1px solid var(--red);outline-offset:3px}
+::selection{background:var(--red);color:var(--bg)}
+.wrap{max-width:900px;margin:0 auto;padding:0 var(--gut) 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+h1,h2,h3,h4{font-weight:500;text-wrap:balance}
+ul{padding:0;list-style:none}
+
+/* top bar, as on the blog's other standalone pages */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  position:sticky;top:0;z-index:50;background:var(--bg);margin:0 calc(var(--gut) * -1);padding:max(8px,env(safe-area-inset-top,0px)) var(--gut) 8px}
+.top a{text-decoration:none;color:var(--dim);display:inline-flex;align-items:center;min-height:44px;padding-right:14px}
+.top a:hover{color:var(--ink)}
+.mode{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1px solid var(--line);color:var(--dim);cursor:pointer;min-height:40px;min-width:72px;padding:5px 14px}
+.mode:hover{color:var(--ink);border-color:var(--dim)}
+.top a,.mode{touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:1}
+
+/* intro */
+.intro{display:flex;flex-direction:column;gap:14px}
+.tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center}
+.tag::before{content:"";width:8px;height:8px;background:var(--red);box-shadow:var(--glow-r);flex:none}
+h1{font-size:clamp(25px,6.4vw,36px);line-height:1.15;letter-spacing:.04em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red);text-shadow:var(--glow-r)}
+.lede{max-width:66ch;color:var(--dim)}
+.lede strong{color:var(--ink)}
+
+/* jump links and the filter */
+.tools{display:flex;flex-direction:column;gap:10px}
+.jump{display:grid;grid-template-columns:1fr;gap:8px}
+.jump a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);padding:10px 12px;text-decoration:none;min-height:44px}
+.jump a:hover{border-color:var(--dim)}
+.jump b{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.jump span{font-size:12.5px;color:var(--dim)}
+.filter{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:0 12px}
+.filter:focus-within{border-color:var(--red)}
+.filter label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);flex:none}
+.filter input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:none;border:0;outline:0;min-height:44px;padding:0}
+.filter input::placeholder{color:var(--dim);opacity:.7}
+.filter output{font-size:11.5px;color:var(--dim);flex:none;white-space:nowrap}
+.none{border:1px dashed var(--line);padding:14px;color:var(--dim);font-size:13px}
+
+/* a map: title, overview figure, rail of branches */
+.map{display:flex;flex-direction:column;gap:22px}
+.maphead{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:22px}
+.maphead .no{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:500}
+.maphead h2{font-size:clamp(20px,5.2vw,27px);line-height:1.2;letter-spacing:.03em;text-transform:uppercase}
+.maphead p{max-width:66ch;color:var(--dim)}
+.maphead p strong{color:var(--ink)}
+.chart{border:1px solid var(--line);padding:14px 12px 10px}
+.chart h3{font-size:11px;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);padding:0 4px 8px}
+.chart svg{display:block;width:100%;max-width:520px;height:auto}
+.chart svg a{cursor:pointer}
+.chart svg a:hover .lbl{fill:var(--red)}
+.chart .note{padding:8px 4px 2px;font-size:11.5px;color:var(--dim)}
+
+/* rail: the same hairline and square nodes as the blog's timeline */
+.rail{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:30px}
+.rail::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:1px;background:var(--line)}
+.cap{position:relative;font-size:11px;line-height:1;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.cap::before{content:"";position:absolute;left:-27px;top:-1px;width:13px;height:13px;background:var(--red);box-shadow:var(--glow-r)}
+.band{position:relative;border:1px solid var(--line);scroll-margin-top:70px}
+.band:hover{border-color:var(--dim)}
+.band::before{/* node on the rail */
+  content:"";position:absolute;left:-28px;top:20px;width:13px;height:13px;z-index:1;
+  background:var(--ink);box-shadow:var(--glow-w);
+}
+.band::after{content:"";position:absolute;left:-15px;top:26px;width:14px;height:1px;background:var(--line)}
+.head{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:start;padding:14px 14px 12px;border-bottom:1px solid var(--line)}
+.range{font-size:clamp(19px,5.2vw,26px);font-weight:500;line-height:1.15;letter-spacing:.02em;text-wrap:balance}
+.tagline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.label{border:1px solid var(--red);color:var(--red);font-size:10.5px;line-height:1.5;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:1px 8px;white-space:nowrap}
+.share{font-size:12.5px;color:var(--dim)}
+.count{text-align:right;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);line-height:1.3}
+.count b{display:block;font-size:26px;line-height:1;letter-spacing:0;color:var(--ink);font-weight:500}
+.sub{padding:9px 14px;border-bottom:1px solid var(--line);background:var(--red-soft);font-size:10.5px;line-height:1.6;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.items{display:grid;grid-template-columns:1fr}
+.items + .sub{border-top:1px solid var(--line)}
+.it{padding:10px 14px 11px;border-bottom:1px dashed var(--line);min-width:0}
+.it:last-child{border-bottom:0}
+.it dt{font-weight:500;font-size:13.5px;line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.it dt::before{content:"";width:6px;height:6px;background:var(--ink);flex:none}
+.it dd{color:var(--dim);font-size:13px;line-height:1.55;margin-top:3px;padding-left:14px;overflow-wrap:anywhere}
+.it.hot dt{color:var(--red)}
+.it.hot dt::before{background:var(--red);box-shadow:var(--glow-r)}
+.go{font-size:10px;line-height:1.5;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--red);color:var(--red);padding:0 6px;text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--red);color:var(--on-red)}
+
+.foot{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px;color:var(--dim);font-size:12.5px;max-width:70ch}
+.foot strong{color:var(--ink)}
+.back{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.back a{color:var(--dim);text-decoration:none}
+.back a:hover{color:var(--ink)}
+
+@media (min-width:760px){
+  body{font-size:14.5px}
+  .wrap{padding-bottom:72px;gap:36px}
+  .jump{grid-template-columns:1fr 1fr}
+  .rail{padding-left:44px;gap:28px}
+  .rail::before{left:14px}
+  .band::before{left:-36px}
+  .cap::before{left:-36px}
+  .band::after{left:-23px;width:22px}
+  .items{grid-template-columns:1fr 1fr}
+  .it{border-bottom:1px dashed var(--line)}
+  .it:nth-child(odd){border-right:1px dashed var(--line)}
+  .it:last-child,.it:nth-last-child(2):nth-child(odd){border-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a href="../index.html#exhibits">← The Architect of Chaos</a>
+    <button class="mode" id="mode" type="button">Light</button>
+  </div>
+
+  <header class="intro">
+    <p class="tag">Exhibit</p>
+    <h1>Software testing, <em>two maps.</em></h1>
+    <p class="lede">Testing has more than a hundred names, and most of them are not rivals. They answer different questions: how much of the system, who runs it, what is being checked, when. So <strong>one test carries several names at once</strong>. The first map sorts the common names along seven such questions. The second takes a single line of the first, security, and opens it into its own map: security, privacy, audit, compliance and resilience.</p>
+  </header>
+
+  <div class="tools">
+    <nav class="jump" aria-label="The two maps">
+      <a href="#map-1"><b>Map 1</b><span id="j1">All of testing, along seven axes</span></a>
+      <a href="#map-2"><b>Map 2</b><span id="j2">Security and assurance, in five branches</span></a>
+    </nav>
+    <div class="filter">
+      <label for="q">Find</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="smoke, access, audit">
+      <output id="hits" for="q" aria-live="polite"></output>
+    </div>
+    <p class="none" id="none" hidden>No name or definition on either map contains that.</p>
+  </div>
+
+  <div id="maps"></div>
+
+  <footer class="foot">
+    <p><strong>How to read the maps.</strong> Each card is one question you can ask about a test. The names inside a card are the possible answers. Pick one answer from several cards and you have described a real test: an <strong>automated, black-box, functional, system-level regression test</strong> is five answers, not five tests.</p>
+    <p><strong>Find or prove.</strong> On the second map, security and privacy testing go looking for what is wrong. Audit and compliance do the opposite job: they collect evidence that the controls exist and worked, against a control set or a named standard. An organisation needs both, and passing one says little about the other.</p>
+    <p><strong>The names are not law.</strong> Teams use some of them differently, smoke and sanity most of all, and component and integration close behind. The ISTQB glossary is the usual reference when a definition has to be settled. The definitions here are the common ones, cut to a line.</p>
+    <p><strong>What is not a test.</strong> Threat modelling and impact assessments are analysis done before there is anything to run. They are on the map because they decide what gets tested.</p>
+    <p class="back"><a href="../index.html#exhibits">← The Architect of Chaos</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg";
+
+  // A map is a list of branches; a branch is one question, with groups of [name, one-line definition].
+  // An item with a third value links to another branch (used once: Security on map 1 opens map 2).
+  var MAPS=[
+   {id:"map-1",no:"Map 1",title:"All of testing, along seven axes",root:"Software testing",unit:"Axis",
+    intro:"Seven separate questions. A test takes <strong>an answer from several axes at once</strong>, which is why the same test can be called a unit test, a white-box test and a regression test in the same sentence.",
+    start:"Smallest scope first",end:"One line of this map continues below",
+    branches:[
+     {id:"level",name:"Level",short:"Level",q:"How much of the system is under test?",groups:[{items:[
+       ["Unit","One function or class in isolation."],
+       ["Component","One module or service, with its neighbours faked."],
+       ["Integration","Several parts working together, such as code and database, or service and service."],
+       ["System","The whole application, assembled."],
+       ["End-to-end (E2E)","A full user journey across every system involved."],
+       ["Acceptance (UAT)","Does it meet the business need. Done by the customer, or on their behalf."]]}]},
+     {id:"box",name:"Knowledge of the internals",short:"Knowledge of internals",q:"How much of the code does the tester see?",groups:[{items:[
+       ["Black-box","Test from inputs and outputs only, with no view of the code."],
+       ["White-box","Tests designed from the code itself: its branches and paths."],
+       ["Grey-box","Partial knowledge, such as knowing the database schema."]]}]},
+     {id:"functional",name:"Functional",short:"Functional",q:"Does it do what it should?",groups:[{items:[
+       ["Functional","Does each feature do what the specification says."],
+       ["Smoke","A quick check that the build starts and the main paths work."],
+       ["Sanity","A narrow check that one fix or change works."],
+       ["Regression","Did a change break something that used to work."],
+       ["API / contract","Do services honour the agreed shapes of request and response."],
+       ["UI","Does the interface behave correctly when driven like a user."]]}]},
+     {id:"non-functional",name:"Non-functional",short:"Non-functional",q:"How well does it do it?",groups:[{items:[
+       ["Performance","Speed and response time under expected use."],
+       ["Load","Behaviour at the expected peak of traffic."],
+       ["Stress","Behaviour beyond the limit, and the way it fails."],
+       ["Soak (endurance)","Long runs that expose leaks and slow decay."],
+       ["Scalability","Does capacity grow when resources are added."],
+       ["Security","Can it be misused or broken into. This one line is the whole of map 2.","map-2"],
+       ["Usability","Can real people use it without help."],
+       ["Accessibility","Usable with assistive technology, to standards such as WCAG."],
+       ["Compatibility","Works across browsers, devices and operating system versions."],
+       ["Reliability / recovery","Stays up, and comes back after a failure."],
+       ["Localisation","Correct in other languages, formats and regions."]]}]},
+     {id:"run",name:"How it is run",short:"How it is run",q:"Who or what performs the test?",groups:[{items:[
+       ["Manual","A person performs the steps and judges the result."],
+       ["Automated","Scripts perform the steps and check the result."],
+       ["Static","Examine the code without running it: reviews, linters, analysers."],
+       ["Dynamic","Run the code and observe what it does."]]}]},
+     {id:"technique",name:"Technique",short:"Technique",q:"How are the test cases chosen?",groups:[{items:[
+       ["Equivalence partitioning","One test for each group of inputs that should behave alike."],
+       ["Boundary value","Test at the edges of every range, where mistakes collect."],
+       ["Decision table","Cover the combinations of conditions and their outcomes."],
+       ["State transition","Cover the moves from one state to another, allowed and forbidden."],
+       ["Exploratory","Design and run tests at the same time, steered by what turns up."],
+       ["Ad hoc / monkey","Unplanned or random poking, with no script."],
+       ["Property-based","State a rule that must always hold, and let a tool generate inputs to break it."],
+       ["Fuzzing","Feed malformed or random data until something crashes."],
+       ["Mutation","Change the code on purpose and see whether the tests notice."]]}]},
+     {id:"timing",name:"Timing and purpose",short:"Timing and purpose",q:"When is it run, and why?",groups:[{items:[
+       ["Alpha","In-house testing before release."],
+       ["Beta","Real users on a version that is not yet final."],
+       ["Canary / A-B","Release to a small share of users and compare with the rest."],
+       ["Chaos","Break things in production on purpose, to prove the system copes."],
+       ["Confirmation (re-test)","Verify that a reported bug is really fixed."]]}]}
+    ]},
+   {id:"map-2",no:"Map 2",title:"Security and assurance, in five branches",root:"Security (from map 1)",unit:"Branch",
+    intro:"The one line called security, opened up. The first branches <strong>go looking for weaknesses</strong>. Audit and compliance <strong>prove that controls exist and work</strong>. Resilience asks what happens on the day everything else failed.",
+    start:"Closest to the code first",end:"End of the map",
+    branches:[
+     {id:"security",name:"Security testing",short:"Security testing",q:"Where can it be broken?",role:"Finds weaknesses",groups:[
+      {title:"In the code and the build",items:[
+       ["SAST (static analysis)","Scan the source code for flaws without running it."],
+       ["Secure code review","A person reads the code for security mistakes."],
+       ["SCA (software composition analysis)","Find third-party libraries with known vulnerabilities or unsuitable licences."],
+       ["SBOM check","Verify the list of every component shipped inside the software."],
+       ["Secrets scanning","Find passwords, keys and tokens left in the code or its history."],
+       ["Infrastructure-as-code scanning","Check deployment scripts and templates for insecure settings."],
+       ["Container / image scanning","Check images for vulnerable packages and bad defaults."]]},
+      {title:"Against the running system",items:[
+       ["DAST (dynamic analysis)","Attack the running application from the outside."],
+       ["IAST (interactive analysis)","Watch from inside the application while it is being exercised."],
+       ["Vulnerability scanning","An automated sweep of hosts and services for known weaknesses."],
+       ["Penetration testing","A skilled person tries to break in, inside an agreed scope."],
+       ["API security testing","Probe the APIs for broken authorisation, injection and data that should not be returned."],
+       ["Fuzzing","Feed malformed input to find crashes and memory errors."],
+       ["Authentication and session testing","Login, password reset, multi-factor and the handling of tokens."],
+       ["Authorisation testing","Can a user reach data or actions beyond their role."],
+       ["Cryptography testing","Sound algorithms, key handling, certificates and TLS settings."],
+       ["Configuration / hardening review","Compare the settings with a secure baseline, such as the CIS Benchmarks."],
+       ["Network security testing","Firewall rules, segmentation and services that should not be exposed."],
+       ["Cloud security posture review","Misconfigured storage, identities and permissions in cloud accounts."],
+       ["Mobile / client testing","Local storage, reverse engineering and tampering on the device."]]},
+      {title:"Against people and the organisation",items:[
+       ["Red team","A simulated attack with a goal, across technology, people and premises."],
+       ["Purple team","Attackers and defenders working together to improve detection."],
+       ["Social engineering / phishing tests","Do the staff fall for deception."],
+       ["Physical security testing","Can someone walk in, or plug something in."],
+       ["Detection testing","Replay attack techniques and confirm that the alerts really fire."],
+       ["Threat modelling","A review at design time of what could go wrong, and where. It decides what to test."]]}]},
+     {id:"privacy",name:"Privacy testing",short:"Privacy testing",q:"Is personal data handled as promised?",role:"Checks promises",groups:[{items:[
+       ["Data mapping / discovery","Find where personal data is stored and where it flows."],
+       ["Privacy impact assessment (DPIA)","A structured review of the risk a feature creates for individuals."],
+       ["Consent testing","Is consent collected, recorded and honoured, cookies and trackers included."],
+       ["Data minimisation check","Is only the data that is needed collected and kept."],
+       ["Data subject rights testing","Do requests to see, correct, export and delete really work from end to end."],
+       ["Retention and deletion testing","Is data removed on schedule, from backups and logs as well."],
+       ["Anonymisation / pseudonymisation testing","Can the anonymous data be linked back to a person."],
+       ["Data leakage testing","Does personal data escape into logs, URLs, analytics, error messages or third parties."],
+       ["Cross-border transfer check","Does data leave the regions it is allowed in."],
+       ["Test-data check","Is real personal data being used outside production."]]}]},
+     {id:"audit",name:"Audit",short:"Audit",q:"Is there independent proof that the controls exist and work?",role:"Proves controls",groups:[{items:[
+       ["Test of design","Is the control, as written, able to meet its objective."],
+       ["Test of operating effectiveness","Did the control really operate over the period. Proven by sampling."],
+       ["Walkthrough","Trace one transaction from start to finish to confirm the process."],
+       ["Re-performance","The auditor repeats the control and compares the result."],
+       ["IT general controls (ITGC) testing","Access, change management, operations and backups."],
+       ["User access review","Who has access, should they, and have the leavers been removed."],
+       ["Segregation of duties testing","No single person can both make and approve a risky change."],
+       ["Change management testing","Were changes approved, tested and traceable."],
+       ["Logging and audit trail testing","Are events recorded, complete, protected from tampering and kept long enough."],
+       ["Internal and external audit","Done by the organisation itself, or by an independent outside party."]]}]},
+     {id:"compliance",name:"Compliance",short:"Compliance",q:"Does it meet a named standard or law?",role:"Measures against a rule",groups:[{items:[
+       ["Gap assessment","Compare current practice with the requirement and list what is missing."],
+       ["Readiness assessment","A dry run before the formal audit."],
+       ["Certification / attestation audit","The formal one, by an accredited body: ISO 27001, SOC 2, PCI DSS."],
+       ["Regulatory compliance testing","Against laws such as GDPR, HIPAA or SOX."],
+       ["Policy compliance testing","Do people and systems follow the organisation's own policies."],
+       ["Licence compliance","Is software used within the terms of its licence."],
+       ["Third-party / vendor assessment","Do the suppliers meet the same requirements."],
+       ["Continuous compliance monitoring","Automated, ongoing checks of controls in place of one check a year."]]}]},
+     {id:"resilience",name:"Resilience",short:"Resilience",q:"Can it survive, and recover?",role:"Proves recovery",groups:[{items:[
+       ["Backup and restore testing","Can the data really be recovered, and how fast."],
+       ["Disaster recovery testing","Fail over to the standby site or region."],
+       ["Business continuity exercise","Can the organisation keep working during an outage."],
+       ["Incident response tabletop","Talk through a simulated incident to test the plan."],
+       ["DDoS resilience testing","Does the service survive a flood of traffic. Run only under strict authorisation."]]}]}
+    ]}
+  ];
+
+  function el(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    for(var k in attrs){n.setAttribute(k,attrs[k]);}
+    if(parent){parent.appendChild(n);}
+    return n;
+  }
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function size(br){return br.groups.reduce(function(n,g){return n+g.items.length;},0);}
+
+  // Overview: a trunk from the root, one row per branch, a bar as long as the number of names in it.
+  function overview(map){
+    var rows=map.branches,RH=24,top=34,H=top+rows.length*RH+4;
+    var max=Math.max.apply(null,rows.map(size)),total=rows.reduce(function(n,b){return n+size(b);},0);
+    var svg=document.createElementNS(NS,"svg");
+    svg.setAttribute("viewBox","0 0 300 "+H);
+    svg.setAttribute("role","img");
+    svg.setAttribute("aria-label",map.root+" splits into "+rows.map(function(b){return b.short+", "+size(b)+" names";}).join("; ")+".");
+    el("rect",{x:8,y:6,width:11,height:11,fill:"var(--red)"},svg);
+    var r=el("text",{x:26,y:15.5,"font-size":10,"font-family":"var(--body)","font-weight":700,fill:"var(--ink)","letter-spacing":.6},svg);
+    r.textContent=map.root.toUpperCase();
+    var c=el("text",{x:292,y:15.5,"text-anchor":"end","font-size":8,"font-family":"var(--body)",fill:"var(--dim)","letter-spacing":1},svg);
+    c.textContent=total+" NAMES";
+    el("line",{x1:13.5,x2:13.5,y1:17,y2:top+(rows.length-1)*RH+RH/2,stroke:"var(--dim)","stroke-width":0.8},svg);
+    rows.forEach(function(b,i){
+      var y=top+i*RH+RH/2,n=size(b),w=Math.max(6,84*n/max);
+      var a=el("a",{href:"#"+b.id},svg);
+      el("rect",{x:0,y:y-RH/2,width:300,height:RH,fill:"transparent"},a);
+      el("line",{x1:13.5,x2:30,y1:y,y2:y,stroke:"var(--dim)","stroke-width":0.8},a);
+      el("rect",{x:30,y:y-4.5,width:9,height:9,fill:"var(--ink)"},a);
+      var t=el("text",{x:46,y:y+3.3,"font-size":9.5,"font-family":"var(--body)","font-weight":500,fill:"var(--ink)","class":"lbl"},a);
+      t.textContent=b.short;
+      el("rect",{x:182,y:y-4,width:w.toFixed(1),height:8,fill:"var(--red)","fill-opacity":(0.35+0.65*n/max).toFixed(2)},a);
+      var k=el("text",{x:182+w+6,y:y+3.3,"font-size":9.5,"font-family":"var(--body)","font-weight":500,fill:"var(--ink)"},a);
+      k.textContent=n;
+    });
+    return {svg:svg,total:total};
+  }
+
+  var host=document.getElementById("maps"),totalAll=0;
+  host.style.cssText="display:flex;flex-direction:column;gap:44px";
+  MAPS.forEach(function(map,mi){
+    var sec=document.createElement("section");
+    sec.className="map";sec.id=map.id;
+    sec.style.scrollMarginTop="70px";
+    var ov=overview(map);
+    totalAll+=ov.total;
+    sec.innerHTML=
+      '<header class="maphead"><span class="no">'+esc(map.no)+'</span><h2>'+esc(map.title)+'</h2><p>'+map.intro+'</p></header>'+
+      '<div class="chart"><h3>The map</h3><div class="fig"></div><p class="note">The bar is the number of names in the branch. Pick a branch to go to it.</p></div>'+
+      '<div class="rail"><div class="cap">'+esc(map.start)+'</div></div>';
+    sec.querySelector(".fig").appendChild(ov.svg);
+    var rail=sec.querySelector(".rail");
+    map.branches.forEach(function(br,bi){
+      var art=document.createElement("article");
+      art.className="band";art.id=br.id;
+      var body=br.groups.map(function(g){
+        return (g.title?'<h4 class="sub">'+esc(g.title)+'</h4>':'')+'<dl class="items">'+g.items.map(function(it){
+          var link=it[2]?' <a class="go" href="#'+it[2]+'">Map 2 ↓</a>':'';
+          return '<div class="it'+(it[2]?' hot':'')+'" data-t="'+esc((it[0]+" "+it[1]).toLowerCase())+'"><dt>'+esc(it[0])+link+'</dt><dd>'+esc(it[1])+'</dd></div>';
+        }).join("")+'</dl>';
+      }).join("");
+      art.innerHTML=
+        '<div class="head"><div><h3 class="range">'+esc(br.name)+'</h3>'+
+        '<div class="tagline"><span class="label">'+esc(br.role||(map.unit+" "+(bi+1)+" of "+map.branches.length))+'</span><span class="share">'+esc(br.q)+'</span></div></div>'+
+        '<div class="count"><b>'+size(br)+'</b>names</div></div>'+body;
+      rail.appendChild(art);
+    });
+    var end=document.createElement("div");
+    end.className="cap";end.textContent=map.end;
+    rail.appendChild(end);
+    host.appendChild(sec);
+  });
+
+  // Find: hide the rows that do not contain the words typed, then the groups, cards and maps left empty.
+  var q=document.getElementById("q"),hits=document.getElementById("hits"),none=document.getElementById("none");
+  var rows=[].slice.call(document.querySelectorAll(".it"));
+  function apply(){
+    var words=q.value.toLowerCase().split(/\s+/).filter(Boolean),shown=0;
+    rows.forEach(function(r){
+      var t=r.getAttribute("data-t"),ok=words.every(function(w){return t.indexOf(w)>=0;});
+      r.hidden=!ok;if(ok){shown++;}
+    });
+    [].forEach.call(document.querySelectorAll(".items"),function(d){
+      var empty=!d.querySelector(".it:not([hidden])");
+      d.hidden=empty;
+      var h=d.previousElementSibling;
+      if(h&&h.classList.contains("sub")){h.hidden=empty;}
+    });
+    [].forEach.call(document.querySelectorAll(".band"),function(b){b.hidden=!b.querySelector(".it:not([hidden])");});
+    [].forEach.call(document.querySelectorAll(".map"),function(m){m.hidden=!m.querySelector(".it:not([hidden])");});
+    hits.textContent=words.length?shown+" of "+totalAll:totalAll+" names";
+    none.hidden=shown>0;
+  }
+  q.addEventListener("input",apply);
+  apply();
+
+  // Light and dark: shares the blog's setting
+  var root=document.documentElement,btn=document.getElementById("mode");
+  function label(){btn.textContent=root.getAttribute("data-mode")==="light"?"Dark":"Light";}
+  btn.addEventListener("click",function(){
+    var light=root.getAttribute("data-mode")!=="light";
+    if(light){root.setAttribute("data-mode","light");}else{root.removeAttribute("data-mode");}
+    try{localStorage.setItem("aoc-mode",light?"light":"dark");}catch(e){}
+    label();
+  });
+  label();
+})();
+</script>
+<script src="../mark.js?v=26"></script>
+<script src="../share.js?v=1" data-auto></script>
+</body>
+</html>
