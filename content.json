@@ -558,6 +558,13 @@
   ],
   "exhibits": [
     {
+      "title": "Plug and Prey Stick",
+      "href": "exhibits/usb-toolkit.html",
+      "kind": "Field index",
+      "date": "Dec 2026",
+      "dek": "One 120 GB Ventoy stick as one page: 13 bootable systems, 34 portable tools and 5 remote-access tools for repair, rescue, forensics, networking and recovery — what each is and when to reach for it. Use the cracking and scanning tools only on systems you are authorised to test."
+    },
+    {
       "title": "Black Hat PowerShell",
       "href": "exhibits/black-hat-powershell.html",
       "kind": "Field manual",
