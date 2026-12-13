@@ -558,6 +558,13 @@
   ],
   "exhibits": [
     {
+      "title": "Black Hat PowerShell",
+      "href": "exhibits/black-hat-powershell.html",
+      "kind": "Field manual",
+      "date": "Dec 2026",
+      "dek": "The Windows shell that runs everything, as one searchable page: admin, data, networking, blue team, red team and pranks — 33 sections of PowerShell 7, an arsenal of real tools and the long scripts. For systems you own or have written permission to test."
+    },
+    {
       "title": "Software Testing: Two Maps",
       "href": "exhibits/software-testing-maps.html",
       "kind": "Map",

