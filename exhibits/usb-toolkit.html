@@ -145,10 +145,18 @@ footer .red{color:var(--red)}
 
   <div class="facts" id="facts"></div>
 
+  <section id="about">
+    <p class="tag">The drive</p>
+    <h2>What it is, and why carry one</h2>
+    <p class="sec-p">This is a <b>multiboot USB stick</b>: one drive that can start a computer into any of several operating systems and rescue environments, and that also carries a kit of standalone Windows tools. It is built with <b>Ventoy</b>, which shows a boot menu of every system image on the stick — so one drive replaces a drawer of discs and single-purpose installers.</p>
+    <p class="sec-p">Its purpose is simple: <b>walk up to almost any computer and take control of it</b> — one that will not boot, is locked out, is riddled with malware, has lost its files, or is bare metal with no operating system at all — and repair, rescue, investigate or rebuild it. Because everything runs from the stick, none of it depends on the target machine working, being online, or having anything installed.</p>
+    <p class="sec-p">It earns a place in a toolkit because it is <b>one object that does many jobs</b>: reinstall or repair Windows, pull files off a dead PC, reset a forgotten local password, scan for infection, image a failing disk before it goes, map a strange network, or recover deleted photos — offline, in your pocket, the same stick every time. The rest of this page is what it carries, grouped by how each part is used.</p>
+  </section>
+
   <section id="boot">
     <p class="tag">Bootable images<span class="side" id="bootSide"></span></p>
     <h2>Bootables</h2>
-    <p class="sec-p">ISOs in the drive root. Boot from the stick and the Ventoy menu lists them; pick one to run live or install.</p>
+    <p class="sec-p">Whole systems that start the computer in place of its own: operating systems and rescue environments. Pick one from the Ventoy boot menu and run it live or install it. Reach for these when the machine will not boot, needs reimaging, or you want to work on its disk without starting the software that lives there.</p>
     <div class="tbl"><table>
       <thead><tr><th>Image</th><th>What it is</th><th>Best use</th><th>Size</th></tr></thead>
       <tbody id="bootBody"></tbody>
@@ -158,7 +166,7 @@ footer .red{color:var(--red)}
   <section id="tools">
     <p class="tag">Portable tools<span class="side" id="toolSide"></span></p>
     <h2>Tools</h2>
-    <p class="sec-p">In <code>\Tools</code> on the drive. Suites with several utilities open into their own table. <span class="badge">archive</span> is kept zipped so antivirus leaves it alone: unzip before use. <span class="badge">installer</span> is a setup program, not a run‑from‑USB build.</p>
+    <p class="sec-p">Programs that run straight from the stick on a working Windows, with nothing to install. Suites with several utilities open into their own table. <span class="badge">archive</span> is kept zipped so antivirus leaves it alone: unzip before use. <span class="badge">installer</span> is a setup program, not a run‑from‑USB build.</p>
     <div class="tbl"><table>
       <thead><tr><th>Tool</th><th>What it does</th><th>Best use / example</th><th>Size</th></tr></thead>
       <tbody id="toolBody"></tbody>
@@ -168,7 +176,7 @@ footer .red{color:var(--red)}
   <section id="remote">
     <p class="tag">Remote access<span class="side" id="remoteSide"></span></p>
     <h2>Remote access</h2>
-    <p class="sec-p">In <code>\RemoteAccess</code> on the drive. Each runs without installing. AnyDesk and TeamViewer are free for personal use only. <code>Remote-Access-Guide.html</code> in that folder compares them and says when to use which.</p>
+    <p class="sec-p">Tools to control another computer over the internet, or to let a trusted person control yours. Each runs on the spot without installing. AnyDesk and TeamViewer are free for personal use only.</p>
     <div class="tbl"><table>
       <thead><tr><th>Tool</th><th>What it does</th><th>Best use / example</th><th>Size</th></tr></thead>
       <tbody id="remoteBody"></tbody>
