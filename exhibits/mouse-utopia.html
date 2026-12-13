@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Mouse Utopia Experiment</title>
+<meta name="description" content="John B. Calhoun's Universe 25, the mouse utopia experiment, on one page: eight mice, unlimited food, four phases, a peak of 2,200 and then nothing, plus what it does and does not prove.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('aoc-mode')==='light')document.documentElement.setAttribute('data-mode','light')}catch(e){}</script>
+<style>
+/* One vertical rail, day 0 first and the last mouse last; each phase is a card hung off the rail.
+   Colours, type and line weights follow the blog's theme (theme.css), in both modes. */
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0b;--panel:#101012;--ink:#eceae6;--dim:#8f8c87;--line:#3b3936;
+  --red:#f01818;--red-soft:rgba(240,24,24,.16);--on-red:#0a0a0b;
+  --glow-w:0 0 14px rgba(255,255,255,.55),0 0 34px rgba(255,255,255,.18);
+  --glow-r:0 0 12px rgba(240,24,24,.6);
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --body:var(--mono);
+  --gut:max(16px,env(safe-area-inset-left,0px));
+}
+:root[data-mode="light"]{
+  color-scheme:light;
+  --bg:#f2f0eb;--panel:#e8e5de;--ink:#151517;--dim:#66635e;--line:#cbc7bf;
+  --red:#d01212;--red-soft:rgba(208,18,18,.1);--on-red:#ffffff;
+  --glow-w:0 3px 12px rgba(0,0,0,.22);
+  --glow-r:0 0 10px rgba(208,18,18,.28);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink)}
+b,strong{font-weight:500}
+:focus-visible{outline:1px solid var(--red);outline-offset:3px}
+::selection{background:var(--red);color:var(--bg)}
+.wrap{max-width:900px;margin:0 auto;padding:0 var(--gut) 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+ul{padding:0;list-style:none}
+
+/* top bar, as on the blog's other standalone pages */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.top a{text-decoration:none;color:var(--dim)}
+.top a:hover{color:var(--ink)}
+.mode{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1px solid var(--line);color:var(--dim);cursor:pointer}
+.mode:hover{color:var(--ink);border-color:var(--dim)}
+.top{position:sticky;top:0;z-index:50;background:var(--bg);margin:0 calc(var(--gut) * -1);padding:max(8px,env(safe-area-inset-top,0px)) var(--gut) 8px}
+.top a{display:inline-flex;align-items:center;min-height:44px;padding-right:14px}
+.mode{min-height:40px;min-width:72px;padding:5px 14px}
+.top a,.mode{touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:1}
+
+/* intro */
+.intro{display:flex;flex-direction:column;gap:14px}
+.tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center}
+.tag::before{content:"";width:8px;height:8px;background:var(--red);box-shadow:var(--glow-r);flex:none}
+h1{font-size:clamp(25px,6.4vw,36px);line-height:1.15;letter-spacing:.04em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red);text-shadow:var(--glow-r)}
+.lede{max-width:64ch;color:var(--dim)}
+.lede strong{color:var(--ink)}
+
+/* the setup, in numbers */
+.facts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.facts div{padding:11px 14px 12px;border-bottom:1px dashed var(--line);min-width:0}
+.facts div:nth-child(odd){border-right:1px dashed var(--line)}
+.facts div:nth-last-child(-n+2){border-bottom:0}
+.facts b{display:block;font-size:clamp(20px,5.4vw,28px);line-height:1.15;font-weight:500}
+.facts span{font-size:12px;color:var(--dim)}
+
+/* overview chart */
+.chart{border:1px solid var(--line);padding:14px 12px 10px}
+.chart h2,.block > h2{font-size:11px;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);padding:0 4px 8px}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 4px 2px;font-size:11px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border:1px solid var(--dim);display:inline-block}
+.sw.dot{border-radius:50%;background:var(--ink);border-color:var(--ink)}
+
+/* rail: the same hairline and square nodes as the blog's timeline */
+.rail{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:30px}
+.rail::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:1px;background:var(--line)}
+.cap{position:relative;font-size:11px;line-height:1;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.cap::before{content:"";position:absolute;left:-27px;top:-1px;width:13px;height:13px;background:var(--red);box-shadow:var(--glow-r)}
+.band{position:relative;border:1px solid var(--line)}
+.band:hover{border-color:var(--dim)}
+.band::before{content:"";position:absolute;left:-28px;top:20px;width:13px;height:13px;z-index:1;background:var(--ink);box-shadow:var(--glow-w)}
+.band::after{content:"";position:absolute;left:-15px;top:26px;width:14px;height:1px;background:var(--line)}
+.head{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;padding:14px 14px 12px;border-bottom:1px solid var(--line)}
+.range{font-size:clamp(20px,5.6vw,30px);font-weight:500;line-height:1.1;letter-spacing:.02em;text-wrap:balance}
+.tagline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.label{border:1px solid var(--red);color:var(--red);font-size:10.5px;line-height:1.5;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:1px 8px}
+.share{font-size:12px;color:var(--dim)}
+.mini{width:118px;height:auto;display:block}
+.grid{display:grid;grid-template-columns:1fr;gap:0}
+.sec{padding:12px 14px 14px;border-bottom:1px dashed var(--line);min-width:0}
+.sec:last-child{border-bottom:0}
+.sec h3{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:9px}
+.sec h3 svg{width:12px;height:12px;flex:none}
+.sec li{position:relative;padding-left:14px;overflow-wrap:anywhere;font-size:13px}
+.sec li + li{margin-top:5px}
+.sec li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:1px;background:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips li{padding:2px 8px;border:1px solid var(--line);font-size:12px}
+.chips li + li{margin-top:0}
+.chips li::before{display:none}
+
+/* the cast, and the two columns of claims */
+.block{display:flex;flex-direction:column}
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+.card{border:1px solid var(--line);padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--dim)}
+.card h3{font-size:15px;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3 span{font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red);text-align:right}
+.card p{font-size:13px;color:var(--dim)}
+.card p strong{color:var(--ink)}
+.card.hot{border-color:var(--red)}
+.claim{border:1px solid var(--line)}
+.claim + .claim{margin-top:12px}
+.claim .say{padding:10px 14px;border-bottom:1px solid var(--line);background:var(--red-soft);font-size:13.5px;font-weight:500}
+.claim .say small{display:block;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.claim .but{padding:10px 14px 12px;font-size:13px;color:var(--dim)}
+.claim .but small{display:block;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.claim .but strong{color:var(--ink)}
+.claim.ok .say{background:none}
+.claim.ok .say small{color:var(--dim)}
+
+.foot{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px;color:var(--dim);font-size:12px;max-width:70ch}
+.foot strong{color:var(--ink)}
+.back{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.back a{color:var(--dim);text-decoration:none}
+.back a:hover{color:var(--ink)}
+
+@media (min-width:760px){
+  body{font-size:14.5px}
+  .wrap{padding-bottom:72px;gap:36px}
+  .rail{padding-left:44px;gap:28px}
+  .rail::before{left:14px}
+  .band::before{left:-36px}
+  .cap::before{left:-36px}
+  .band::after{left:-23px;width:22px}
+  .grid{grid-template-columns:1fr 1fr}
+  .sec:nth-child(odd){border-right:1px dashed var(--line)}
+  .sec:nth-last-child(-n+2){border-bottom:0}
+  .mini{width:170px}
+  .cards{grid-template-columns:1fr 1fr}
+  .cards .wide{grid-column:1 / -1}
+  .facts{grid-template-columns:repeat(4,1fr)}
+  .facts div{border-bottom:0;border-right:1px dashed var(--line)}
+  .facts div:last-child{border-right:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a href="../index.html#exhibits">← The Architect of Chaos</a>
+    <button class="mode" id="mode" type="button">Light</button>
+  </div>
+
+  <header class="intro">
+    <p class="tag">Exhibit</p>
+    <h1>Everything provided, <em>nothing left.</em></h1>
+    <p class="lede">In July 1968 a researcher named <strong>John B. Calhoun</strong> put eight mice into a pen he had built to be a paradise: unlimited food, unlimited water, no predators, no disease, no bad weather. He called it <strong>Universe 25</strong>. The colony grew to 2,200 mice, stopped breeding, and died out to the last animal. Nothing ran out. The line below follows it from day 0 to the end, then looks at what the experiment proves and what it only gets blamed for.</p>
+  </header>
+
+  <section class="facts" aria-label="The setup in numbers">
+    <div><b>8</b><span>mice at the start: four males, four females</span></div>
+    <div><b>256</b><span>nest boxes, reached by wire-mesh tunnels up the walls</span></div>
+    <div><b>3,840</b><span>mice the pen was built to hold</span></div>
+    <div><b>2,200</b><span>the most it ever held</span></div>
+  </section>
+
+  <section class="chart" aria-label="Population of Universe 25 over time">
+    <h2>The population, day 0 to the end</h2>
+    <svg id="overview" viewBox="0 0 360 206" role="img" aria-label="Line chart of the mouse population. It starts at 8 on day 0, reaches 620 on day 315, peaks at 2,200 on day 560, falls to 122 by day 1,444 and is projected to reach zero on day 1,780. A line at 3,840 marks the room available; the population never comes near it."></svg>
+    <div class="legend">
+      <span><i class="sw dot"></i>Figures from Calhoun's 1973 paper</span>
+      <span><i class="sw" style="border:0;border-top:1px solid var(--ink);height:1px"></i>Between the dots the line is drawn by eye</span>
+      <span><i class="sw" style="border:0;border-top:1px dashed var(--red);height:1px"></i>Room for 3,840</span>
+    </div>
+  </section>
+
+  <main class="rail" id="rail">
+    <div class="cap">Day 0 · 9 July 1968</div>
+  </main>
+
+  <section class="block" aria-label="The roles the mice fell into">
+    <h2>The cast, once the order broke</h2>
+    <div class="cards" id="cast"></div>
+  </section>
+
+  <section class="block" aria-label="What the experiment does and does not prove">
+    <h2>What it gets blamed for, and what it shows</h2>
+    <div id="claims"></div>
+  </section>
+
+  <footer class="foot">
+    <p><strong>Where it comes from.</strong> John B. Calhoun (1917–1995) studied rodent populations for the US National Institute of Mental Health. Universe 25 ran at the institute's site in Poolesville, Maryland. He wrote it up as <em>Death Squared: The Explosive Growth and Demise of a Mouse Population</em>, in the Proceedings of the Royal Society of Medicine, January 1973. The numbers on this page are from that paper.</p>
+    <p><strong>Before the mice.</strong> Calhoun had been building rodent cities since 1947, first with rats in a pen behind his house. His 1962 article in Scientific American, <em>Population Density and Social Pathology</em>, gave the world the phrase <strong>behavioral sink</strong>: the point where crowding makes animals gather compulsively and normal behaviour falls apart. Universe 25 was, as the name says, far from his first try.</p>
+    <p><strong>The two deaths.</strong> The title of the paper is the argument. Calhoun, borrowing from the Book of Revelation, said the mice died twice. The first death was of the spirit: the animals lost the complex behaviours that make a mouse a mouse. The second death, of the body, only took longer.</p>
+    <p><strong>What the author thought.</strong> Calhoun is remembered as a prophet of doom and did not see himself as one. He spent the years afterwards designing pens that would let mice cope with density, and he believed people, who can invent new roles and redesign their own pen, had a way out that mice did not.</p>
+    <p><strong>What came after.</strong> The rats of his earlier work are widely held to have inspired the children's novel <em>Mrs. Frisby and the Rats of NIMH</em> (1971). Historians Edmund Ramsden and Jon Adams traced how the experiments escaped the laboratory and became a story people tell about cities, in a 2009 paper in the Journal of Social History.</p>
+    <p class="back"><a href="../index.html#exhibits">← The Architect of Chaos</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    for(var k in attrs){n.setAttribute(k,attrs[k]);}
+    if(parent){parent.appendChild(n);}
+    return n;
+  }
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  var LAST=1780,ROOM=3840,TOP=4200;
+  // [day, mice, from the paper?]. The points marked false only shape the line between the ones that are.
+  var CURVE=[[0,8,true],[104,20,false],[210,160,false],[315,620,true],[440,1450,false],[560,2200,true],[700,2120,false],[900,1750,false],[1100,1150,false],[1300,450,false],[1444,122,true],[1780,0,true]];
+  var PHASES=[
+    {key:"A",name:"Settling in",from:0,to:104,label:"Slow start",stat:"8 mice, then the first litters",
+     happened:["Four pairs of mice are released into the empty pen","The first weeks are rough: strangers in a strange place, sorting out who is who","They pick territories, build nests and start to breed"],
+     numbers:["Day 0: 8 mice","First litters born around day 104","Pen 2.57 m square","Walls 1.37 m high","About 20 °C all year"],
+     behaviour:["Normal mouse society forms: males stake out patches, females nest inside them","Nothing here hints at what comes later"],
+     reading:["A healthy colony needs a starting fight. The turmoil ends when every animal has a place"]},
+    {key:"B",name:"The boom",from:104,to:315,label:"Fast growth",stat:"Doubling every 55 days",
+     happened:["With food, water and nesting material free, nothing holds the numbers back","The population doubles roughly every 55 days"],
+     numbers:["Day 315: 620 mice","Doubling time: about 55 days","Capacity: 3,840"],
+     behaviour:["Dominant males hold territories, and litters are born and raised inside them","Births bunch up in some corners of the pen more than others","The mice do not spread out evenly; some parts of the pen fill up while others stay quiet"],
+     reading:["This is the phase everyone would have called success. Every measure was going up"]},
+    {key:"C",name:"The stall",from:315,to:560,label:"Breakdown",stat:"Doubling slows to 145 days",
+     happened:["Growth slows to a third of its earlier pace","Far more young reach adulthood than there are places for in the social order","The order gives way under the pressure"],
+     numbers:["Day 560: 2,200 mice, the peak","Doubling time: about 145 days","Still barely over half of capacity"],
+     behaviour:["Males with no territory withdraw and pile up on the floor in the middle of the pen, idle between sudden attacks on each other","Territorial males wear themselves out against endless challengers and give up defending","Mothers, now unprotected, turn aggressive, push their young out early and lose pups when they move nests"],
+     reading:["Calhoun's point: the pen did not run out of space. It ran out of roles. A young mouse with nowhere to fit does not leave, because it cannot. It stays, and stops behaving like a mouse"]},
+    {key:"D",name:"The die-off",from:560,to:LAST,label:"No recovery",stat:"Zero births that live",
+     happened:["Breeding all but stops, while the pen is still full of healthy-looking adults","The population ages and shrinks, with no young to replace the dead","Numbers fall back below the level where the colony had once been thriving, and nothing restarts"],
+     numbers:["Last birth to survive: about day 600","Last conception: about day 920","Day 1,444: 122 left, 100 of them female","Projected end: day 1,780, May 1973"],
+     behaviour:["The generation raised in the chaos never learned to court, mate, hold a territory or raise young","Many of the males become what Calhoun called the beautiful ones: they eat, drink, sleep and groom, and do nothing else","Mice moved out to fresh, uncrowded pens did not recover either"],
+     reading:["The damage outlived its cause. By the time there was room again, there was no mouse left that knew what to do with it"]}
+  ];
+
+  // Chart geometry, shared by the overview and the minis
+  function scale(x0,x1,y0,y1){
+    return {x:function(d){return x0+(x1-x0)*d/LAST;},y:function(v){return y1-(y1-y0)*v/TOP;}};
+  }
+  // A smooth line through the points, one path per segment so that the projected tail can be dashed
+  function segments(sc){
+    var p=CURVE.map(function(c){return [sc.x(c[0]),sc.y(c[1])];}),base=sc.y(0),out=[];
+    for(var i=0;i<p.length-1;i++){
+      var a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;
+      var c1=[b[0]+(c[0]-a[0])/6,Math.min(base,b[1]+(c[1]-a[1])/6)];
+      var c2=[c[0]-(d[0]-b[0])/6,Math.min(base,c[1]-(d[1]-b[1])/6)];
+      out.push({d:"M"+b[0].toFixed(1)+" "+b[1].toFixed(1)+" C"+c1[0].toFixed(1)+" "+c1[1].toFixed(1)+" "+c2[0].toFixed(1)+" "+c2[1].toFixed(1)+" "+c[0].toFixed(1)+" "+c[1].toFixed(1),projected:CURVE[i][0]>=1444});
+    }
+    return out;
+  }
+
+  // Overview
+  (function(){
+    var svg=document.getElementById("overview"),x0=8,x1=352,y0=22,y1=172,sc=scale(x0,x1,y0,y1);
+    function text(x,y,s,o){
+      o=o||{};
+      var t=el("text",{x:x,y:y,"text-anchor":o.anchor||"start","font-size":o.size||8,"font-weight":o.weight||400,"font-family":"var(--body)",fill:o.fill||"var(--dim)","letter-spacing":o.track||0},svg);
+      t.textContent=s;
+      return t;
+    }
+    PHASES.forEach(function(ph,i){
+      var a=sc.x(ph.from),b=sc.x(ph.to);
+      if(i%2===1){el("rect",{x:a,y:y0,width:b-a,height:y1-y0,fill:"var(--red-soft)"},svg);}
+      if(i>0){el("line",{x1:a,x2:a,y1:y0,y2:y1,stroke:"var(--line)","stroke-width":1},svg);}
+      text((a+b)/2,y0-8,ph.key,{anchor:"middle",size:10,weight:700,fill:"var(--red)"});
+    });
+    el("line",{x1:x0,x2:x1,y1:y1,y2:y1,stroke:"var(--dim)","stroke-width":1},svg);
+    var room=sc.y(ROOM);
+    el("line",{x1:x0,x2:x1,y1:room,y2:room,stroke:"var(--red)","stroke-width":1,"stroke-dasharray":"4 3"},svg);
+    text(x1,room+11,"ROOM FOR 3,840",{anchor:"end",fill:"var(--red)",track:.8});
+    segments(sc).forEach(function(s){
+      el("path",{d:s.d,fill:"none",stroke:"var(--ink)","stroke-width":1.8,"stroke-linecap":"round","stroke-dasharray":s.projected?"1 4":"none"},svg);
+    });
+    var notes={0:["8",0,-7,"start"],315:["620",-6,-4,"end"],560:["2,200 PEAK",0,-8,"middle"],1444:["122",5,-6,"start"],1780:["0",0,-7,"end"]};
+    CURVE.forEach(function(c){
+      if(!c[2]){return;}
+      var x=sc.x(c[0]),y=sc.y(c[1]),n=notes[c[0]],end=c[0]===LAST;
+      el("circle",{cx:x,cy:y,r:3,fill:end?"var(--bg)":"var(--ink)",stroke:"var(--ink)","stroke-width":1.2},svg);
+      text(x+n[1],y+n[2],n[0],{anchor:n[3],size:9,weight:c[0]===560?700:500,fill:"var(--ink)"});
+    });
+    [[0,"DAY 0","start"],[315,"315","middle"],[560,"560","middle"],[1444,"1,444","middle"],[LAST,"1,780","end"]].forEach(function(t){
+      var x=sc.x(t[0]);
+      el("line",{x1:x,x2:x,y1:y1,y2:y1+4,stroke:"var(--dim)","stroke-width":1},svg);
+      text(x,y1+14,t[1],{anchor:t[2]});
+    });
+    text(x0,y1+28,"A settling in · B the boom · C the stall · D the die-off",{size:8});
+  })();
+
+  // Mini chart per phase: the whole curve, this phase lit
+  function mini(ph){
+    var svg=document.createElementNS(NS,"svg"),sc=scale(3,117,-22,56);
+    svg.setAttribute("viewBox","0 0 120 60");
+    svg.setAttribute("class","mini");
+    svg.setAttribute("role","img");
+    svg.setAttribute("aria-label","Phase "+ph.key+" on the population curve: day "+ph.from+" to day "+ph.to);
+    el("rect",{x:sc.x(ph.from),y:2,width:Math.max(4,sc.x(ph.to)-sc.x(ph.from)),height:54,fill:"var(--red)","fill-opacity":.85},svg);
+    el("line",{x1:3,x2:117,y1:56,y2:56,stroke:"var(--dim)","stroke-width":.8},svg);
+    segments(sc).forEach(function(s){
+      el("path",{d:s.d,fill:"none",stroke:"var(--ink)","stroke-width":1.4,"stroke-linecap":"round","stroke-dasharray":s.projected?"1 3":"none"},svg);
+    });
+    return svg;
+  }
+
+  var ICONS={
+    happened:'<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>',
+    numbers:'<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" fill="currentColor"/><rect x="8" y="1" width="5" height="5" fill="currentColor"/><rect x="1" y="8" width="5" height="5" fill="currentColor"/><rect x="8" y="8" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    behaviour:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 L1 9 L5 9 L5 5 L9 5 L9 1 L13 1 L13 13 Z" fill="currentColor"/></svg>',
+    reading:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1 L13 7 L7 13 L1 7 Z" fill="currentColor"/></svg>'
+  };
+  function list(items,cls){return '<ul'+(cls?' class="'+cls+'"':'')+'>'+items.map(function(i){return "<li>"+esc(i)+"</li>";}).join("")+"</ul>";}
+  function sec(key,title,inner){return '<section class="sec"><h3>'+ICONS[key]+title+'</h3>'+inner+'</section>';}
+
+  var rail=document.getElementById("rail");
+  PHASES.forEach(function(ph){
+    var art=document.createElement("article");
+    art.className="band";
+    art.innerHTML=
+      '<div class="head"><div><div class="range">'+ph.key+'. '+esc(ph.name)+'</div>'+
+      '<div class="tagline"><span class="label">'+esc(ph.label)+'</span><span class="share">Day '+ph.from.toLocaleString("en")+' to '+ph.to.toLocaleString("en")+' · '+esc(ph.stat)+'</span></div></div>'+
+      '<div class="fig"></div></div>'+
+      '<div class="grid">'+
+        sec("happened","What happened",list(ph.happened))+
+        sec("numbers","The numbers",list(ph.numbers,"chips"))+
+        sec("behaviour","How the mice behaved",list(ph.behaviour))+
+        sec("reading","How to read it",list(ph.reading))+
+      '</div>';
+    art.querySelector(".fig").appendChild(mini(ph));
+    rail.appendChild(art);
+  });
+  var end=document.createElement("div");
+  end.className="cap";
+  end.textContent="Day 1,780 · the last mouse";
+  rail.appendChild(end);
+
+  // The cast
+  var CAST=[
+    ["The beautiful ones","Phase D",true,"Males who never fought and never courted. They ate, drank, slept and groomed themselves, and that was the whole of their lives. Their coats were perfect because nothing had ever touched them. <strong>No scars, no offspring, no interest.</strong> They are the image everyone remembers from the experiment, and the reason it is still quoted."],
+    ["Territorial males","Worn out",false,"The ones who did it properly: held a patch, guarded the females in it. With hundreds of young challengers and no way for the losers to leave, the fight never ended. <strong>They did not lose. They quit.</strong>"],
+    ["Withdrawn males","The pile",false,"Losers of the territory fights, or mice who never got to try. They gathered on the open floor in the middle, barely moving, and now and then tore into each other for no reason. Most carried bite scars."],
+    ["Nursing females","On their own",false,"When the males stopped defending the nests, mothers took over the fighting. The aggression did not stay pointed outwards. <strong>They drove out their own young before weaning</strong> and dropped pups while carrying them between nests."],
+    ["Withdrawn females","The top boxes",false,"Females who retreated to the highest, least visited nest boxes and stayed there. They did not fight and they did not breed. The female version of the beautiful ones."]
+  ];
+  document.getElementById("cast").innerHTML=CAST.map(function(c){
+    return '<article class="card'+(c[2]?' hot wide':'')+'"><h3>'+esc(c[0])+'<span>'+esc(c[1])+'</span></h3><p>'+c[3]+'</p></article>';
+  }).join("");
+
+  // Claims: what people say it proves, then what the experiment supports
+  var CLAIMS=[
+    [false,"“Overpopulation will destroy us.”","The pen was built for 3,840 mice and never held more than 2,200. The colony collapsed at a little over half full. <strong>Whatever killed it, it was not a shortage of room</strong>, and the lesson cannot be a simple head count."],
+    [false,"“Comfort makes a species weak.”","The experiment had no second pen with hardship in it to compare against. It tested one thing: what happens when the numbers rise and nobody can leave. <strong>Free food was a condition, not the cause.</strong> Using it against welfare, cities or any group of people you dislike is a reading the data never offered."],
+    [false,"“This is what is happening to humans.”","Mice in a sealed box cannot emigrate, cannot invent a new kind of job and cannot rebuild the box. People do all three. Studies of human crowding since the 1970s keep finding that density alone does not do this to us. <strong>What matters is whether a person has privacy, control and a place.</strong>"],
+    [false,"“The science is settled.”","It was one pen, written up by the man who built it, and the mice came from a single inbred laboratory strain. It is a striking observation, not a law. Treat it as a question worth asking, which is how Calhoun treated it."],
+    [true,"An animal needs a role as well as a ration.","Feed and house a social animal perfectly and it can still fail, if there is no place for it in the group. <strong>The mice were not starved of food. They were starved of something to be.</strong>"],
+    [true,"Behaviour is inherited by being shown it.","Courtship, parenting and defending a home were passed from adults to young. One generation raised by adults who had stopped doing them, and the knowledge was gone."],
+    [true,"Some damage does not undo itself.","Removing the pressure did not bring the behaviour back. The population fell to numbers it had once thrived at and kept falling. <strong>Fixing the conditions late is not the same as fixing them in time.</strong>"]
+  ];
+  document.getElementById("claims").innerHTML=CLAIMS.map(function(c){
+    return '<article class="claim'+(c[0]?' ok':'')+'"><p class="say"><small>'+(c[0]?"What it does show":"What it gets blamed for")+'</small>'+esc(c[1])+'</p>'+
+      '<p class="but"><small>'+(c[0]?"Why":"The problem")+'</small>'+c[2]+'</p></article>';
+  }).join("");
+
+  // Light and dark: shares the blog's setting
+  var root=document.documentElement,btn=document.getElementById("mode");
+  function label(){btn.textContent=root.getAttribute("data-mode")==="light"?"Dark":"Light";}
+  btn.addEventListener("click",function(){
+    var light=root.getAttribute("data-mode")!=="light";
+    if(light){root.setAttribute("data-mode","light");}else{root.removeAttribute("data-mode");}
+    try{localStorage.setItem("aoc-mode",light?"light":"dark");}catch(e){}
+    label();
+  });
+  label();
+})();
+</script>
+<script src="../mark.js?v=26"></script>
+<script src="../share.js?v=1" data-auto></script>
+</body>
+</html>
