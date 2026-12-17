@@ -66,6 +66,18 @@
   },
   "projects": [
     {
+      "name": "Utility Beyond",
+      "desc": "One external SSD that boots 33 operating systems and rescue environments, carries 40 portable tools and explains itself with an offline, searchable field guide. The repository holds the docs, the boot menu theme and the build recipe, with a prompt that lets an AI agent build the drive; no images or tools are hosted.",
+      "topics": [
+        "multiboot",
+        "rescue",
+        "ventoy"
+      ],
+      "url": "https://github.com/offport/UtilityBeyond",
+      "lang": "HTML",
+      "langColor": "#e34c26"
+    },
+    {
       "name": "Voidbloom",
       "desc": "An original wave shooter in one HTML file, built for a controller: three weapons, a boss every five waves, and every graphic and sound made in code. The README lists the psychological tricks it uses to keep you playing.",
       "topics": [
