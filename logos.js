@@ -5,6 +5,19 @@
 // A project picks its logo by name, or by a "logo" key in content.json.
 (function (root) {
   var L = {
+    // a NAS with three bays worn as a belt buckle, two of its lights red
+    oraclenas:
+      '<path d="M14 10h20v28H14z"/><path d="M14 19.3h20M14 28.7h20"/><path d="M3 20h11M3 28h11M34 20h11M34 28h11"/>' +
+      '<path d="M18 14.6h7M18 24h7M18 33.4h7"/><path class="af" d="M28 13h3v3h-3zM28 22.5h3v3h-3z"/><path d="M28 32h3v3h-3z"/>',
+    // a belt buckle with a lit hub, and a gadget pod on each side
+    utilitybeyond:
+      '<circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="4.5"/><path d="M24 9v5M24 34v5"/>' +
+      '<path d="M3 16h8v16H3zM37 16h8v16h-8z"/><path d="M11 24h3M34 24h3M40 20h5M40 28h5M3 28h5"/>' +
+      '<path class="a" d="M3 20h5"/><circle class="af" cx="24" cy="24" r="2"/>',
+    // a ship under a red bloom in the dark
+    voidbloom:
+      '<path d="M24 27l8 15H16z"/><path d="M24 34v4"/><path d="M6 24h2M40 31h2M9 38h2M39 8h2M7 9h2"/>' +
+      '<path class="a" d="M24 4v16M16 12h16M18.3 6.3l11.4 11.4M29.7 6.3L18.3 17.7"/><circle class="af" cx="24" cy="12" r="2.5"/>',
     // a box in red chains, locked in the middle
     cipherbox:
       '<path d="M10 10h28v28H10z"/><path class="a" stroke-dasharray="6 3" d="M5 5l13 13M43 5L30 18M5 43l13-13M43 43L30 30"/>' +

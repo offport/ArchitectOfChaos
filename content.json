@@ -66,6 +66,18 @@
   },
   "projects": [
     {
+      "name": "Oracle NAS",
+      "desc": "A cleaner, phone-friendly web interface and a real file explorer for a home NAS running openmediavault 8: a redesigned menu, go to any page by typing, a live dashboard, and previews, uploads and ZIP downloads in the browser. A layer on top of openmediavault that can be removed again.",
+      "topics": [
+        "nas",
+        "openmediavault",
+        "self-hosted"
+      ],
+      "url": "https://github.com/offport/OracleNAS",
+      "lang": "PHP",
+      "langColor": "#4F5D95"
+    },
+    {
       "name": "Utility Beyond",
       "desc": "One external SSD that boots 33 operating systems and rescue environments, carries 40 portable tools and explains itself with an offline, searchable field guide. The repository holds the docs, the boot menu theme and the build recipe, with a prompt that lets an AI agent build the drive; no images or tools are hosted.",
       "topics": [
