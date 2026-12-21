@@ -66,6 +66,45 @@
   },
   "projects": [
     {
+      "name": "Vitals",
+      "desc": "Live and recorded statistics for a rooted Android phone in seven tabs: processor, memory, battery, per-app battery use, network, heat and which programs are listening for connections. A background recorder keeps the last day of readings. The demo runs the app's real screen in the browser with sample data.",
+      "topics": [
+        "android",
+        "root",
+        "monitoring"
+      ],
+      "url": "https://github.com/offport/Vitals",
+      "live": "https://offport.github.io/Vitals/",
+      "lang": "Java",
+      "langColor": "#b07219"
+    },
+    {
+      "name": "KeyLink",
+      "desc": "Turns an Android phone into a keyboard, trackpad and media keys for a computer: over a USB cable on a rooted phone, where it also works at login screens and in the BIOS, or over Bluetooth without root. Nothing is installed on the computer. The demo runs the app's real screen in the browser.",
+      "topics": [
+        "android",
+        "keyboard",
+        "usb-hid"
+      ],
+      "url": "https://github.com/offport/KeyLink",
+      "live": "https://offport.github.io/KeyLink/",
+      "lang": "Java",
+      "langColor": "#b07219"
+    },
+    {
+      "name": "SSH",
+      "desc": "One screen and one switch for the SSH server on a rooted Android phone running Termux: whether it is online, its address and port, open sessions, and a start and stop button. The demo runs the app's real screen in the browser with sample data.",
+      "topics": [
+        "android",
+        "root",
+        "termux"
+      ],
+      "url": "https://github.com/offport/SSH",
+      "live": "https://offport.github.io/SSH/",
+      "lang": "Java",
+      "langColor": "#b07219"
+    },
+    {
       "name": "Oracle NAS",
       "desc": "A cleaner, phone-friendly web interface and a real file explorer for a home NAS running openmediavault 8: a redesigned menu, go to any page by typing, a live dashboard, and previews, uploads and ZIP downloads in the browser. A layer on top of openmediavault that can be removed again.",
       "topics": [

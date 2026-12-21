@@ -9,6 +9,19 @@
     oraclenas:
       '<path d="M14 10h20v28H14z"/><path d="M14 19.3h20M14 28.7h20"/><path d="M3 20h11M3 28h11M34 20h11M34 28h11"/>' +
       '<path d="M18 14.6h7M18 24h7M18 33.4h7"/><path class="af" d="M28 13h3v3h-3zM28 22.5h3v3h-3z"/><path d="M28 32h3v3h-3z"/>',
+    // a terminal prompt with a red cursor and a status lamp
+    ssh:
+      '<path d="M5 9h38v30H5z"/><path d="M5 16h38"/><path d="M12 23l6 5-6 5"/>' +
+      '<path class="a" d="M22 33h9"/><path class="af" d="M36 11h3v3h-3z"/>',
+    // a keyboard on a cable, the space bar lit
+    keylink:
+      '<path d="M4 17h40v21H4z"/><path d="M24 17v-6h11V4"/>' +
+      '<path d="M9 23h3M15 23h3M21 23h3M27 23h3M33 23h3M39 23h1M9 28h3M15 28h3M21 28h3M27 28h3M33 28h3M39 28h1"/>' +
+      '<path class="a" d="M14 33h20"/>',
+    // a pulse line on a chart
+    vitals:
+      '<path d="M5 8h38v32H5z"/><path d="M5 34h3M5 14h3M12 40v3M24 40v3M36 40v3"/>' +
+      '<path class="a" d="M5 25h9l4-9 6 18 4-12 3 3h12"/><circle class="af" cx="43" cy="25" r="2"/>',
     // a belt buckle with a lit hub, and a gadget pod on each side
     utilitybeyond:
       '<circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="4.5"/><path d="M24 9v5M24 34v5"/>' +
