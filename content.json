@@ -66,6 +66,56 @@
   },
   "projects": [
     {
+      "name": "Ghost Portal",
+      "desc": "A dual-band Wi-Fi kit on a USB stick, driven from an Android phone over Bluetooth. It scans 2.4 and 5 GHz, captures a WPA handshake without knocking anyone off their network, serves a captive portal page, and can fill the air with invented network names.",
+      "topics": [
+        "wifi",
+        "esp32",
+        "security"
+      ],
+      "url": "https://github.com/offport/GhostPortal",
+      "lang": "C++",
+      "langColor": "#f34b7d"
+    },
+    {
+      "name": "Ghost Hand",
+      "desc": "Turns an Android phone into a mouse, keyboard and game controller for any computer, through a USB stick that needs no driver and nothing installed on the machine. It also types scripts from your pocket, and the phone's own motion can steer the pointer.",
+      "topics": [
+        "esp32",
+        "usb-hid",
+        "android"
+      ],
+      "url": "https://github.com/offport/GhostHand",
+      "lang": "C++",
+      "langColor": "#f34b7d"
+    },
+    {
+      "name": "Macro",
+      "desc": "A meal planner that runs entirely in the browser: build your own food list, plan two kinds of day, and track protein, carbs, fat and calories against your targets. There is no account and no server, so the food you enter stays on your device.",
+      "topics": [
+        "nutrition",
+        "planner",
+        "offline"
+      ],
+      "url": "https://github.com/offport/Macro",
+      "live": "https://offport.github.io/Macro/",
+      "lang": "HTML",
+      "langColor": "#e34c26"
+    },
+    {
+      "name": "Train",
+      "desc": "A workout tracker for three rotating training days: set-by-set logging with a rest timer, and dashboards that show whether the weight on the bar is actually going up over the weeks. There is no account and no server, so the log stays on your device.",
+      "topics": [
+        "fitness",
+        "workouts",
+        "offline"
+      ],
+      "url": "https://github.com/offport/Train",
+      "live": "https://offport.github.io/Train/",
+      "lang": "HTML",
+      "langColor": "#e34c26"
+    },
+    {
       "name": "Vitals",
       "desc": "Live and recorded statistics for a rooted Android phone in seven tabs: processor, memory, battery, per-app battery use, network, heat and which programs are listening for connections. A background recorder keeps the last day of readings. The demo runs the app's real screen in the browser with sample data.",
       "topics": [

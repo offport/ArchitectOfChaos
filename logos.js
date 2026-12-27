@@ -5,6 +5,26 @@
 // A project picks its logo by name, or by a "logo" key in content.json.
 (function (root) {
   var L = {
+    // a ghost under a Wi-Fi arc, the signal dot red
+    ghostportal:
+      '<path d="M14 14a14 14 0 0 1 20 0"/><path d="M19 19a7 7 0 0 1 10 0"/>' +
+      '<circle class="af" cx="24" cy="22.3" r="1.7"/>' +
+      '<path d="M14 42V35a10 10 0 0 1 20 0v7l-2.5-3-2.5 3-2.5-3-2.5 3-2.5-3-2.5 3-2.5-3-2.5 3z"/>' +
+      '<circle cx="20.5" cy="33" r="1.7"/><circle cx="27.5" cy="33" r="1.7"/>',
+    // a phone doing the pointing, its cursor red
+    ghosthand:
+      '<path d="M13 4h22v40H13z"/><path d="M20 8h8"/><path d="M19 40.5h10"/>' +
+      '<path class="a" d="M19.5 16l9.5 10-4.2.4 2.3 5.2-2.3 1-2.3-5.2-3 3.1z"/>',
+    // a plate between a fork and a knife, the knife red
+    macro:
+      '<circle cx="24" cy="24" r="11"/>' +
+      '<path d="M6 7v8h7V7M9.5 7v8M9.5 15v26"/>' +
+      '<path class="a" d="M38 7h5v13h-5zM40.5 20v21"/>',
+    // bars climbing week by week, the newest one red
+    train:
+      '<path d="M6 42h36"/>' +
+      '<path d="M9 42V31h5v11zM18 42V25h5v17zM27 42V19h5v23z"/>' +
+      '<path class="a" d="M36 42V11h5v31z"/>',
     // a NAS with three bays worn as a belt buckle, two of its lights red
     oraclenas:
       '<path d="M14 10h20v28H14z"/><path d="M14 19.3h20M14 28.7h20"/><path d="M3 20h11M3 28h11M34 20h11M34 28h11"/>' +
