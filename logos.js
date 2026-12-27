@@ -20,11 +20,11 @@
       '<circle cx="24" cy="24" r="11"/>' +
       '<path d="M6 7v8h7V7M9.5 7v8M9.5 15v26"/>' +
       '<path class="a" d="M38 7h5v13h-5zM40.5 20v21"/>',
-    // bars climbing week by week, the newest one red
+    // a dumbbell, its grip red. Solid weights, so it does not read as the
+    // thin-plate barbell already used for muscledeck.
     train:
-      '<path d="M6 42h36"/>' +
-      '<path d="M9 42V31h5v11zM18 42V25h5v17zM27 42V19h5v23z"/>' +
-      '<path class="a" d="M36 42V11h5v31z"/>',
+      '<path d="M8 13h8v22H8zM32 13h8v22h-8z"/>' +
+      '<path class="a" d="M16 21h16v6H16z"/>',
     // a NAS with three bays worn as a belt buckle, two of its lights red
     oraclenas:
       '<path d="M14 10h20v28H14z"/><path d="M14 19.3h20M14 28.7h20"/><path d="M3 20h11M3 28h11M34 20h11M34 28h11"/>' +
