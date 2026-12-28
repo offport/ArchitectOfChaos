@@ -5,16 +5,6 @@
 // A project picks its logo by name, or by a "logo" key in content.json.
 (function (root) {
   var L = {
-    // a ghost under a Wi-Fi arc, the signal dot red
-    ghostportal:
-      '<path d="M14 14a14 14 0 0 1 20 0"/><path d="M19 19a7 7 0 0 1 10 0"/>' +
-      '<circle class="af" cx="24" cy="22.3" r="1.7"/>' +
-      '<path d="M14 42V35a10 10 0 0 1 20 0v7l-2.5-3-2.5 3-2.5-3-2.5 3-2.5-3-2.5 3-2.5-3-2.5 3z"/>' +
-      '<circle cx="20.5" cy="33" r="1.7"/><circle cx="27.5" cy="33" r="1.7"/>',
-    // a phone doing the pointing, its cursor red
-    ghosthand:
-      '<path d="M13 4h22v40H13z"/><path d="M20 8h8"/><path d="M19 40.5h10"/>' +
-      '<path class="a" d="M19.5 16l9.5 10-4.2.4 2.3 5.2-2.3 1-2.3-5.2-3 3.1z"/>',
     // a plate between a fork and a knife, the knife red
     macro:
       '<circle cx="24" cy="24" r="11"/>' +
