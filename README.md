@@ -17,7 +17,9 @@ shows from `content.json`.
 | `mark.js` | The logo, drawn in code. |
 | `logos.js` | The small line logos on the project cards. |
 | `img/` | Pictures used inside articles. |
+| `img/attack/` | One SVG per MITRE ATT&CK tactic and technique. Generated, do not edit by hand. |
 | `exhibits/`, `comics/` | Standalone pages listed under Exhibits. |
+| `exhibits/attack-illustrated/` | Data and pictures for the ATT&CK page. Generated, do not edit by hand. Contains MITRE ATT&CK® data, © 2026 The MITRE Corporation, reproduced with permission; the license is on the page. |
 
 ## Section pages
 

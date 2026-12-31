@@ -660,6 +660,13 @@
   ],
   "exhibits": [
     {
+      "title": "MITRE ATT&CK, Illustrated",
+      "href": "exhibits/attack-illustrated.html",
+      "kind": "Map",
+      "date": "Dec 2026",
+      "dek": "How attackers work, one picture at a time: all 15 tactics and 227 techniques of ATT&CK for Enterprise, each drawn and explained in plain words. Search it, filter by platform or attacker group, or see the whole matrix on one screen."
+    },
+    {
       "title": "Black Hat PowerShell",
       "href": "exhibits/black-hat-powershell.html",
       "kind": "Field manual",
